@@ -11,3 +11,14 @@
 	color: #f87171 !important;
 	content: "*" !important;
 }
+
+/* 横向表单保持 label 与控件同一行，超长内容在控件内部换行。 */
+.ant-form-item-row {
+	flex-wrap: nowrap !important;
+}
+
+.ant-form-item-control,
+.ant-form-item-control-input,
+.ant-form-item-control-input-content {
+	min-width: 0;
+}

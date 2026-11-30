@@ -1,13 +1,14 @@
 import { forwardRef, memo, useCallback, useImperativeHandle, useMemo, useState } from "react";
 import { Button, Drawer, Form, Input, Select } from "antd";
 
-import { AttributeType } from "../../../../card_story_game_types/index.ts";
-import type { AttributeDefinition } from "../../../../card_story_game_types/index.ts";
+import { AttributeType, FormulaOp } from "../../../../card_story_game_types/index.ts";
+import type { AttributeDefinition, CardTemplate, TagItem } from "../../../../card_story_game_types/index.ts";
 import { FormMode } from "../../../../../../utils/form_mode.ts";
 import { AttributeTypeOptions } from "../attribute_type_meta.ts";
 import CustomInput from "../../../../../../components/custom_input/custom_input.tsx";
 import CustomTextArea from "../../../../../../components/custom_text_area/custom_text_area.tsx";
-import JsonFieldTextArea from "../../../../../../components/json_field_text_area/json_field_text_area.tsx";
+import FormulaExpression from "../../../components/formula_expression/formula_expression.tsx";
+import { useAttributeDrawer } from "./use_attribute_drawer.ts";
 import style from "./attribute_drawer.module.scss";
 
 export interface AttributeDrawerHandle {
@@ -19,6 +20,8 @@ export interface AttributeDrawerHandle {
 
 interface AttributeDrawerProps {
 	attributes: AttributeDefinition[];
+	allTags: TagItem[];
+	cardTemplates: CardTemplate[];
 	nextId: number;
 	finishCreate: (values: AttributeDefinition) => boolean;
 	finishCopy: (values: AttributeDefinition, attribute: AttributeDefinition) => boolean;
@@ -28,11 +31,12 @@ interface AttributeDrawerProps {
 /** 新建 / 编辑 / 复制属性抽屉。 */
 const AttributeDrawer = memo(
 	forwardRef<AttributeDrawerHandle, AttributeDrawerProps>(function AttributeDrawer(
-		{ attributes, nextId, finishCreate, finishCopy, finishEdit },
+		{ attributes, allTags, cardTemplates, nextId, finishCreate, finishCopy, finishEdit },
 		ref,
 	) {
 		const [form] = Form.useForm<AttributeDefinition>();
-		const [open, setOpen] = useState(false);
+		const attributeType = Form.useWatch("type", form);
+		const { open, setOpen } = useAttributeDrawer();
 		const [mode, setMode] = useState<FormMode>(FormMode.CREATE);
 		const [attribute, setAttribute] = useState<AttributeDefinition | null>(null);
 
@@ -54,9 +58,19 @@ const AttributeDrawer = memo(
 		}, [attribute, mode]);
 
 		const handleClose = useCallback(() => {
-			form.resetFields();
 			setOpen(false);
-		}, [form]);
+			form.resetFields();
+		}, [form, setOpen]);
+
+		const handleTypeChange = useCallback(
+			(type: AttributeType) => {
+				if (type !== AttributeType.DERIVED_NUMBER) return;
+				if (!form.getFieldValue("formula")) {
+					form.setFieldValue("formula", { op: FormulaOp.LITERAL, value: 0 });
+				}
+			},
+			[form],
+		);
 
 		const handleConfirm = useCallback(async () => {
 			try {
@@ -102,7 +116,7 @@ const AttributeDrawer = memo(
 					handleClose();
 				},
 			}),
-			[form, handleClose, nextId],
+			[form, handleClose, nextId, setOpen],
 		);
 
 		return (
@@ -111,7 +125,6 @@ const AttributeDrawer = memo(
 				open={open}
 				onClose={handleClose}
 				size={520}
-				forceRender
 				footer={
 					<div className={style.footer}>
 						<Button onClick={handleClose}>取消</Button>
@@ -123,6 +136,7 @@ const AttributeDrawer = memo(
 			>
 				<Form<AttributeDefinition>
 					form={form}
+					initialValues={{ id: nextId }}
 					layout="horizontal"
 					labelAlign="left"
 					labelCol={{ flex: "72px" }}
@@ -150,8 +164,14 @@ const AttributeDrawer = memo(
 					</Form.Item>
 
 					<Form.Item name="type" label="type" rules={[{ required: true }]}>
-						<Select options={AttributeTypeOptions} />
+						<Select options={AttributeTypeOptions} onChange={handleTypeChange} />
 					</Form.Item>
+
+					{attributeType === AttributeType.DERIVED_NUMBER && (
+						<Form.Item name="formula" label="formula" rules={[{ required: true, message: "派生属性必须提供 formula" }]}>
+							<FormulaExpression attributes={attributes} tags={allTags} cardTemplates={cardTemplates} />
+						</Form.Item>
+					)}
 
 					<Form.Item name="label" label="label">
 						<CustomInput placeholder="例如 饱食" />
@@ -159,25 +179,6 @@ const AttributeDrawer = memo(
 
 					<Form.Item name="desc" label="desc">
 						<CustomTextArea rows={3} placeholder="给编辑者看的说明" />
-					</Form.Item>
-
-					<Form.Item noStyle shouldUpdate={(prev, next) => prev.type !== next.type}>
-						{({ getFieldValue }) => {
-							if (getFieldValue("type") !== AttributeType.DERIVED_NUMBER) return null;
-							return (
-								<Form.Item
-									name="formula"
-									label="formula"
-									preserve={false}
-									extra={
-										<span className={style.formulaHint}>使用 Formula JSON，例如 {`{"op":"literal","value":0}`}</span>
-									}
-									rules={[{ required: true, message: "派生属性必须提供 formula" }]}
-								>
-									<JsonFieldTextArea />
-								</Form.Item>
-							);
-						}}
 					</Form.Item>
 				</Form>
 			</Drawer>

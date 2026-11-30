@@ -36,7 +36,14 @@ const EditorSection = memo(function EditorSection({
 	switch (activeKey) {
 		case EditorMenuKey.ATTRIBUTES:
 			if (!config) return <EmptySection title="配置未加载" />;
-			return <AttributePage attributes={config.allAttributes} onAttributesChange={onAttributesChange} />;
+			return (
+				<AttributePage
+					attributes={config.allAttributes}
+					allTags={config.allTags}
+					cardTemplates={config.cardTemplates}
+					onAttributesChange={onAttributesChange}
+				/>
+			);
 		default:
 			return <EmptySection title={`${pageTitle}模块尚未接入`} />;
 	}

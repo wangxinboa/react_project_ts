@@ -1,0 +1,48 @@
+.formulaAddExpression {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0 0.04rem;
+	min-width: 0;
+	line-height: 0.34rem;
+	font-weight: bold;
+
+	> .formulaToken {
+		color: #8a8276;
+		font-size: 0.12rem;
+	}
+
+	> .formulaParen {
+		color: #8a8276;
+		font-size: 0.12rem;
+	}
+
+	&:hover > .formulaOperationToken,
+	&:hover > .formulaParen {
+		color: #58c8d8;
+	}
+
+	> .formulaArgument {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.04rem;
+
+		> .formulaToken {
+			color: #8a8276;
+			font-size: 0.12rem;
+		}
+	}
+
+	> .formulaAddMore {
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: #c9a227;
+		font-size: 0.12rem;
+		cursor: pointer;
+
+		&:hover {
+			color: #f0c94a;
+		}
+	}
+}

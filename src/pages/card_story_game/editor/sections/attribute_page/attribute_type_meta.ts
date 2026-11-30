@@ -11,24 +11,9 @@ export const AttributeTypeLabel: Record<AttributeType, string> = {
 
 /** 属性类型下拉选项。 */
 export const AttributeTypeOptions = [
-	{
-		value: AttributeType.BASE_NUMBER,
-		label: AttributeTypeLabel[AttributeType.BASE_NUMBER],
-	},
-	{
-		value: AttributeType.DERIVED_NUMBER,
-		label: AttributeTypeLabel[AttributeType.DERIVED_NUMBER],
-	},
-	{
-		value: AttributeType.CARD_REF,
-		label: AttributeTypeLabel[AttributeType.CARD_REF],
-	},
-	{
-		value: AttributeType.CARD_REF_LIST,
-		label: AttributeTypeLabel[AttributeType.CARD_REF_LIST],
-	},
-	{
-		value: AttributeType.RELATIONSHIP_NUMBER,
-		label: AttributeTypeLabel[AttributeType.RELATIONSHIP_NUMBER],
-	},
+	{ value: AttributeType.BASE_NUMBER, label: AttributeTypeLabel[AttributeType.BASE_NUMBER] },
+	{ value: AttributeType.DERIVED_NUMBER, label: AttributeTypeLabel[AttributeType.DERIVED_NUMBER] },
+	{ value: AttributeType.CARD_REF, label: AttributeTypeLabel[AttributeType.CARD_REF] },
+	{ value: AttributeType.CARD_REF_LIST, label: AttributeTypeLabel[AttributeType.CARD_REF_LIST] },
+	{ value: AttributeType.RELATIONSHIP_NUMBER, label: AttributeTypeLabel[AttributeType.RELATIONSHIP_NUMBER] },
 ];

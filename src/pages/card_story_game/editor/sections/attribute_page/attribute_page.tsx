@@ -2,7 +2,7 @@ import { memo, useCallback, useRef } from "react";
 import { App, Button } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
 
-import type { AttributeDefinition } from "../../../card_story_game_types/index.ts";
+import type { AttributeDefinition, CardTemplate, TagItem } from "../../../card_story_game_types/index.ts";
 import AttributeDrawer from "./attribute_drawer/attribute_drawer.tsx";
 import AttributeTable from "./attribute_table/attribute_table.tsx";
 import type { AttributeDrawerHandle } from "./attribute_drawer/attribute_drawer.tsx";
@@ -11,6 +11,8 @@ import style from "./attribute_page.module.scss";
 
 interface AttributePageProps {
 	attributes: AttributeDefinition[];
+	allTags: TagItem[];
+	cardTemplates: CardTemplate[];
 	onAttributesChange: (updater: (prev: AttributeDefinition[]) => AttributeDefinition[]) => void;
 }
 
@@ -23,7 +25,12 @@ function getNextId(attributes: AttributeDefinition[]): number {
 }
 
 /** 属性定义列表与编辑入口。 */
-const AttributePage = memo(function AttributePage({ attributes, onAttributesChange }: AttributePageProps) {
+const AttributePage = memo(function AttributePage({
+	attributes,
+	allTags,
+	cardTemplates,
+	onAttributesChange,
+}: AttributePageProps) {
 	const { message } = App.useApp();
 	const drawerRef = useRef<AttributeDrawerHandle>(null);
 	const {
@@ -97,6 +104,8 @@ const AttributePage = memo(function AttributePage({ attributes, onAttributesChan
 			<AttributeDrawer
 				ref={drawerRef}
 				attributes={attributes}
+				allTags={allTags}
+				cardTemplates={cardTemplates}
 				nextId={getNextId(attributes)}
 				finishCreate={handleFinishCreate}
 				finishCopy={handleFinishCreate}

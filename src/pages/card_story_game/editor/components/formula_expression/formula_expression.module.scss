@@ -1,0 +1,12 @@
+.formulaExpression {
+	display: inline-flex;
+	align-items: center;
+	gap: 0 0.04rem;
+	min-width: 0;
+	line-height: 0.34rem;
+
+	> .formulaToken {
+		color: #8a8276;
+		font-size: 0.12rem;
+	}
+}

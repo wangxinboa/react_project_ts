@@ -18,7 +18,7 @@ interface AttributeDefinitionBase {
 	id: number;
 	key: string;
 	label?: string;
-	desc: string;
+	desc?: string;
 }
 
 /** 全局属性定义，卡牌模板和标签共用。 */

@@ -1,0 +1,22 @@
+.formulaLiteralExpression {
+	display: inline-flex;
+	align-items: center;
+	gap: 0 0.04rem;
+	min-width: 0;
+	line-height: 0.34rem;
+	font-weight: bold;
+
+	> .formulaParen {
+		color: #8a8276;
+		font-size: 0.12rem;
+	}
+
+	&:hover > .formulaOperationToken,
+	&:hover > .formulaParen {
+		color: #58c8d8;
+	}
+
+	> .formulaLiteralInput {
+		width: 0.9rem;
+	}
+}
