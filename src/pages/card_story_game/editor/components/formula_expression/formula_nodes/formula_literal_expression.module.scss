@@ -1,18 +1,22 @@
 .formulaLiteralExpression {
-	display: inline-flex;
-	align-items: center;
-	gap: 0 0.04rem;
 	min-width: 0;
-	line-height: 0.34rem;
 	font-weight: bold;
 
-	> .formulaParen {
+	> .formulaOpenParen {
+		padding-right: 0.02rem;
+		color: #8a8276;
+		font-size: 0.12rem;
+	}
+
+	> .formulaCloseParen {
+		padding-left: 0.02rem;
 		color: #8a8276;
 		font-size: 0.12rem;
 	}
 
 	&:hover > .formulaOperationToken,
-	&:hover > .formulaParen {
+	&:hover > .formulaOpenParen,
+	&:hover > .formulaCloseParen {
 		color: #58c8d8;
 	}
 

@@ -1,9 +1,9 @@
 import { memo, useCallback } from "react";
 
-import type { AttributeDefinition, CardTemplate, Formula, TagItem } from "../../../card_story_game_types/index.ts";
-import { FormulaOp } from "../../../card_story_game_types/index.ts";
-import FormulaExpression from "./formula_expression.tsx";
-import FormulaTypeSelect from "./formula_type_select.tsx";
+import type { AttributeDefinition, CardTemplate, Formula, TagItem } from "../../../../card_story_game_types/index.ts";
+import { FormulaOp } from "../../../../card_story_game_types/index.ts";
+import FormulaExpression from "../formula_expression.tsx";
+import FormulaTypeSelect from "../formula_type_select.tsx";
 import style from "./formula_add_expression.module.scss";
 
 type AddFormula = Formula & { op: typeof FormulaOp.ADD; args: Formula[] };
@@ -16,6 +16,8 @@ interface FormulaAddExpressionProps {
 	onChange?: (value: Formula) => void;
 	onTypeChange: (op: FormulaOp) => void;
 	onDelete?: () => void;
+	hasCondition?: boolean;
+	onConditionClick?: () => void;
 }
 
 const FormulaAddExpression = memo(function FormulaAddExpression({
@@ -26,6 +28,8 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 	onChange,
 	onTypeChange,
 	onDelete,
+	hasCondition,
+	onConditionClick,
 }: FormulaAddExpressionProps) {
 	const args = value.args;
 
@@ -36,17 +40,27 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 		});
 	}, [args, onChange, value]);
 
-	const deleteArgument = useCallback((index: number) => {
-		onChange?.({
-			...value,
-			args: args.filter((_, itemIndex) => itemIndex !== index),
-		});
-	}, [args, onChange, value]);
+	const deleteArgument = useCallback(
+		(index: number) => {
+			onChange?.({
+				...value,
+				args: args.filter((_, itemIndex) => itemIndex !== index),
+			});
+		},
+		[args, onChange, value],
+	);
 
 	return (
-		<div className={style.formulaAddExpression}>
-			<FormulaTypeSelect className={style.formulaOperationToken} value={FormulaOp.ADD} onChange={onTypeChange} onDelete={onDelete} />
-			<span className={style.formulaParen}>(</span>
+		<span className={style.formulaAddExpression}>
+			<FormulaTypeSelect
+				className={style.formulaOperationToken}
+				value={FormulaOp.ADD}
+				onChange={onTypeChange}
+				onDelete={onDelete}
+				hasCondition={hasCondition}
+				onConditionClick={onConditionClick}
+			/>
+			<span className={style.formulaOpenParen}>(</span>
 			{args.map((arg, index) => (
 				<span className={style.formulaArgument} key={index}>
 					<FormulaExpression
@@ -65,17 +79,11 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 				</span>
 			))}
 			{args.length > 0 ? <span className={style.formulaToken}>,</span> : null}
-			<button
-				type="button"
-				className={style.formulaAddMore}
-				onClick={addArgument}
-				title="添加参数"
-				aria-label="添加参数"
-			>
+			<span className={style.formulaAddMore} onClick={addArgument} title="添加参数" aria-label="添加参数">
 				...
-			</button>
-			<span className={style.formulaParen}>)</span>
-		</div>
+			</span>
+			<span className={style.formulaCloseParen}>)</span>
+		</span>
 	);
 });
 

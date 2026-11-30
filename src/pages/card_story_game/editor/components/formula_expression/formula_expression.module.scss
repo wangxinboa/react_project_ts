@@ -1,12 +1,59 @@
 .formulaExpression {
-	display: inline-flex;
-	align-items: center;
-	gap: 0 0.04rem;
 	min-width: 0;
-	line-height: 0.34rem;
 
 	> .formulaToken {
 		color: #8a8276;
 		font-size: 0.12rem;
+	}
+}
+
+.formulaNode {
+	min-width: 0;
+	display: inline-flex;
+	flex-direction: row;
+	justify-content: flex-start;
+	align-items: start;
+
+	line-height: 0.34rem;
+
+	> .formulaConditionHeader {
+		> .formulaNodeOpenBracket {
+			padding-right: 0.02rem;
+		}
+
+		> .formulaNodeOpenBracket,
+		> .formulaCondition > .formulaNodeCloseBracket {
+			color: #8a8276;
+			font-size: 0.12rem;
+			font-weight: bold;
+		}
+
+		> .formulaCondition {
+			white-space: nowrap;
+
+			> .formulaNodeCloseBracket {
+				padding-left: 0.02rem;
+			}
+
+			> .formulaConditionKeyword {
+				padding: 0 0.02rem;
+				color: #8a8276;
+				font-size: 0.12rem;
+				font-weight: bold;
+			}
+		}
+
+		> .formulaConditionEmpty {
+			display: inline-flex;
+			width: 1rem;
+			min-height: 0.08rem;
+		}
+
+		> .formulaConditionClose {
+			padding-left: 0.02rem;
+			color: #8a8276;
+			font-size: 0.12rem;
+			font-weight: bold;
+		}
 	}
 }

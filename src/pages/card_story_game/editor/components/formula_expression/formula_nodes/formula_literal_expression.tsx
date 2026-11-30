@@ -1,9 +1,9 @@
 import { memo, useCallback } from "react";
 import { InputNumber } from "antd";
 
-import type { Formula } from "../../../card_story_game_types/index.ts";
-import { FormulaOp } from "../../../card_story_game_types/index.ts";
-import FormulaTypeSelect from "./formula_type_select.tsx";
+import type { Formula } from "../../../../card_story_game_types/index.ts";
+import { FormulaOp } from "../../../../card_story_game_types/index.ts";
+import FormulaTypeSelect from "../formula_type_select.tsx";
 import style from "./formula_literal_expression.module.scss";
 
 type LiteralFormula = Extract<Formula, { op: typeof FormulaOp.LITERAL }>;
@@ -13,6 +13,8 @@ interface FormulaLiteralExpressionProps {
 	onChange?: (value: Formula) => void;
 	onTypeChange: (op: FormulaOp) => void;
 	onDelete?: () => void;
+	hasCondition?: boolean;
+	onConditionClick?: () => void;
 }
 
 const FormulaLiteralExpression = memo(function FormulaLiteralExpression({
@@ -20,6 +22,8 @@ const FormulaLiteralExpression = memo(function FormulaLiteralExpression({
 	onChange,
 	onTypeChange,
 	onDelete,
+	hasCondition,
+	onConditionClick,
 }: FormulaLiteralExpressionProps) {
 	const width = `${Math.max(2, String(value.value).length)}ch`;
 
@@ -29,9 +33,9 @@ const FormulaLiteralExpression = memo(function FormulaLiteralExpression({
 	}, [onChange, value]);
 
 	return (
-		<div className={style.formulaLiteralExpression}>
-			<FormulaTypeSelect className={style.formulaOperationToken} value={FormulaOp.LITERAL} onChange={onTypeChange} onDelete={onDelete} />
-			<span className={style.formulaParen}>(</span>
+		<span className={style.formulaLiteralExpression}>
+			<FormulaTypeSelect className={style.formulaOperationToken} value={FormulaOp.LITERAL} onChange={onTypeChange} onDelete={onDelete} hasCondition={hasCondition} onConditionClick={onConditionClick} />
+			<span className={style.formulaOpenParen}>(</span>
 			<InputNumber
 				size="small"
 				controls={false}
@@ -40,8 +44,8 @@ const FormulaLiteralExpression = memo(function FormulaLiteralExpression({
 				value={value.value}
 				onChange={handleChange}
 			/>
-			<span className={style.formulaParen}>)</span>
-		</div>
+			<span className={style.formulaCloseParen}>)</span>
+		</span>
 	);
 });
 

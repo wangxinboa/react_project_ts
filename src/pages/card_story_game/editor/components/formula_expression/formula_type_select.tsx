@@ -1,6 +1,6 @@
 import { memo, useCallback, useState } from "react";
 import type { MouseEvent } from "react";
-import { DeleteOutlined } from "@ant-design/icons";
+import { DeleteOutlined, FlagOutlined } from "@ant-design/icons";
 import { Popover } from "antd";
 
 import { FormulaOpLabel, FormulaOpOptions } from "./formula_op_meta.ts";
@@ -12,21 +12,44 @@ interface FormulaTypeSelectProps {
 	onChange: (value: FormulaOp) => void;
 	className?: string;
 	onDelete?: () => void;
+	hasCondition?: boolean;
+	onConditionClick?: () => void;
 }
 
 /** 点击公式类型 token 后，在气泡里切换公式类型。 */
-const FormulaTypeSelect = memo(function FormulaTypeSelect({ value, onChange, className, onDelete }: FormulaTypeSelectProps) {
+const FormulaTypeSelect = memo(function FormulaTypeSelect({
+	value,
+	onChange,
+	className,
+	onDelete,
+	hasCondition = false,
+	onConditionClick,
+}: FormulaTypeSelectProps) {
 	const [open, setOpen] = useState(false);
 
-	const handleOptionClick = useCallback((event: MouseEvent<HTMLButtonElement>) => {
-		onChange(event.currentTarget.value as FormulaOp);
-		setOpen(false);
-	}, [onChange]);
+	const handleOptionClick = useCallback(
+		(event: MouseEvent<HTMLButtonElement>) => {
+			onChange(event.currentTarget.value as FormulaOp);
+			setOpen(false);
+		},
+		[onChange],
+	);
 
-	const handleDelete = useCallback((event: MouseEvent<HTMLButtonElement>) => {
-		event.stopPropagation();
-		onDelete?.();
-	}, [onDelete]);
+	const handleDelete = useCallback(
+		(event: MouseEvent<HTMLButtonElement>) => {
+			event.stopPropagation();
+			onDelete?.();
+		},
+		[onDelete],
+	);
+
+	const handleConditionClick = useCallback(
+		(event: MouseEvent<HTMLButtonElement>) => {
+			event.stopPropagation();
+			onConditionClick?.();
+		},
+		[onConditionClick],
+	);
 
 	return (
 		<Popover
@@ -58,17 +81,32 @@ const FormulaTypeSelect = memo(function FormulaTypeSelect({ value, onChange, cla
 				>
 					{value}
 				</span>
-				{onDelete ? (
-					<button
-						type="button"
-						className={style.formulaTypeDelete}
-						onClick={handleDelete}
-						title="删除此参数"
-						aria-label="删除此参数"
-					>
-						<DeleteOutlined />
-					</button>
-				) : null}
+				{(onConditionClick || onDelete) && (
+					<span className={style.formulaTypeActions}>
+						{onConditionClick && (
+							<button
+								type="button"
+								className={hasCondition ? style.formulaTypeConditionActive : style.formulaTypeCondition}
+								onClick={handleConditionClick}
+								title={hasCondition ? "编辑条件" : "添加条件"}
+								aria-label={hasCondition ? "编辑条件" : "添加条件"}
+							>
+								<FlagOutlined />
+							</button>
+						)}
+						{onDelete && (
+							<button
+								type="button"
+								className={style.formulaTypeDelete}
+								onClick={handleDelete}
+								title="删除此参数"
+								aria-label="删除此参数"
+							>
+								<DeleteOutlined />
+							</button>
+						)}
+					</span>
+				)}
 			</span>
 		</Popover>
 	);

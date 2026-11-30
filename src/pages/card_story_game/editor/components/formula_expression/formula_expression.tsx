@@ -1,11 +1,11 @@
-import { memo, useCallback } from "react";
+import { memo, useCallback, useRef } from "react";
 
 import type { AttributeDefinition, CardTemplate, Formula, TagItem } from "../../../card_story_game_types/index.ts";
 import { FormulaOp } from "../../../card_story_game_types/index.ts";
-import FormulaAddExpression from "./formula_add_expression.tsx";
-import FormulaLiteralExpression from "./formula_literal_expression.tsx";
-import FormulaTypeSelect from "./formula_type_select.tsx";
-import { FormulaOpLabel, createFormula } from "./formula_op_meta.ts";
+import ConditionExpressionDrawer from "../condition_expression/condition_expression_drawer.tsx";
+import type { ConditionExpressionDrawerHandle } from "../condition_expression/condition_expression_drawer.tsx";
+import FormulaExpressionNode from "./formula_expression_node.tsx";
+import { createFormula } from "./formula_op_meta.ts";
 import style from "./formula_expression.module.scss";
 
 interface FormulaExpressionProps {
@@ -17,7 +17,7 @@ interface FormulaExpressionProps {
 	onDelete?: () => void;
 }
 
-/** 公式表达式入口；第一版只实现 literal。 */
+/** 公式表达式入口；条件当前只展示空骨架。 */
 const FormulaExpression = memo(function FormulaExpression({
 	attributes,
 	tags,
@@ -26,6 +26,10 @@ const FormulaExpression = memo(function FormulaExpression({
 	onChange,
 	onDelete,
 }: FormulaExpressionProps) {
+	console.log("FormulaExpression render", JSON.stringify(value, null, 2));
+
+	const conditionDrawerRef = useRef<ConditionExpressionDrawerHandle>(null);
+
 	const handleTypeChange = useCallback(
 		(op: FormulaOp) => {
 			const next = createFormula(op);
@@ -35,35 +39,64 @@ const FormulaExpression = memo(function FormulaExpression({
 		[onChange, value],
 	);
 
+	const hasCondition = Boolean(value?.condition);
+
+	const handleOpenCondition = useCallback(() => {
+		if (value?.condition) {
+			conditionDrawerRef.current?.edit();
+			return;
+		}
+
+		conditionDrawerRef.current?.create();
+	}, [value?.condition]);
+
 	if (!value) {
-		return <div className={style.formulaExpression}>暂无公式</div>;
+		return <span className={style.formulaExpression}>暂无公式</span>;
 	}
 
-	switch (value.op) {
-		case FormulaOp.LITERAL:
-			return <FormulaLiteralExpression value={value} onChange={onChange} onTypeChange={handleTypeChange} onDelete={onDelete} />;
-		case FormulaOp.ADD:
-			return (
-				<FormulaAddExpression
-					attributes={attributes}
-					tags={tags}
-					cardTemplates={cardTemplates}
-					value={value as Formula & { op: typeof FormulaOp.ADD; args: Formula[] }}
-					onChange={onChange}
-					onTypeChange={handleTypeChange}
-					onDelete={onDelete}
-				/>
-			);
-		default:
-			return (
-				<div className={style.formulaExpression}>
-					<FormulaTypeSelect value={value.op} onChange={handleTypeChange} onDelete={onDelete} />
-					<span className={style.formulaToken}>(</span>
-					<span className={style.formulaToken}>暂不支持 {FormulaOpLabel[value.op]}</span>
-					<span className={style.formulaToken}>)</span>
-				</div>
-			);
-	}
+	return (
+		<>
+			{value?.condition ? (
+				<span className={style.formulaNode}>
+					<span className={style.formulaConditionHeader}>
+						<span className={style.formulaNodeOpenBracket}>[</span>
+						<FormulaExpressionNode
+							attributes={attributes}
+							tags={tags}
+							cardTemplates={cardTemplates}
+							value={value}
+							onChange={onChange}
+							onDelete={onDelete}
+							hasCondition={hasCondition}
+							onConditionClick={handleOpenCondition}
+							onTypeChange={handleTypeChange}
+						/>
+						<span className={style.formulaCondition}>
+							<span className={style.formulaNodeCloseBracket}>]</span>
+							<span className={style.formulaConditionKeyword}>condition (</span>
+						</span>
+						<span className={style.formulaConditionEmpty} />
+						<span className={style.formulaConditionClose}>)</span>
+					</span>
+				</span>
+			) : (
+				<span className={style.formulaNode}>
+					<FormulaExpressionNode
+						attributes={attributes}
+						tags={tags}
+						cardTemplates={cardTemplates}
+						value={value}
+						onChange={onChange}
+						onDelete={onDelete}
+						hasCondition={hasCondition}
+						onConditionClick={handleOpenCondition}
+						onTypeChange={handleTypeChange}
+					/>
+				</span>
+			)}
+			<ConditionExpressionDrawer ref={conditionDrawerRef} />
+		</>
+	);
 });
 
 export default FormulaExpression;
