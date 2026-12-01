@@ -72,8 +72,8 @@ const FormulaTypeSelect = memo(function FormulaTypeSelect({
 			}
 			placement="bottomLeft"
 		>
-			<span className={style.formulaTypeControl}>
-				<span className={style.formulaTypeTrigger} title={FormulaOpLabel[value]}>
+			<span className={style.formulaTypeControl} data-formula-type-control>
+				<span className={style.formulaTypeTrigger} data-formula-type-trigger title={FormulaOpLabel[value]}>
 					{value}
 				</span>
 				{(onConditionClick || onDelete) && (

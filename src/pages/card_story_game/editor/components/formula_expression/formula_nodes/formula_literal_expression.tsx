@@ -4,6 +4,7 @@ import { InputNumber } from "antd";
 import type { Formula } from "../../../../card_story_game_types/index.ts";
 import { FormulaOp } from "../../../../card_story_game_types/index.ts";
 import FormulaTypeSelect from "../formula_type_select.tsx";
+import formulaStyle from "../formula_expression.module.scss";
 import style from "./formula_literal_expression.module.scss";
 
 type LiteralFormula = Extract<Formula, { op: typeof FormulaOp.LITERAL }>;
@@ -36,7 +37,7 @@ const FormulaLiteralExpression = memo(function FormulaLiteralExpression({
 	);
 
 	return (
-		<span className={style.formulaLiteralExpression}>
+		<span className={formulaStyle.formulaExpression}>
 			<FormulaTypeSelect
 				value={FormulaOp.LITERAL}
 				onChange={onTypeChange}
@@ -44,7 +45,7 @@ const FormulaLiteralExpression = memo(function FormulaLiteralExpression({
 				hasCondition={hasCondition}
 				onConditionClick={onConditionClick}
 			/>
-			<span className={style.formulaOpenParen}>(</span>
+			<span className={`${formulaStyle.formulaExpressionParen} ${formulaStyle.formulaExpressionOpenParen}`}>(</span>
 			<InputNumber
 				size="small"
 				controls={false}
@@ -53,7 +54,7 @@ const FormulaLiteralExpression = memo(function FormulaLiteralExpression({
 				value={value.value}
 				onChange={handleChange}
 			/>
-			<span className={style.formulaCloseParen}>)</span>
+			<span className={formulaStyle.formulaExpressionParen}>)</span>
 		</span>
 	);
 });

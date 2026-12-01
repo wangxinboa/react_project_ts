@@ -17,8 +17,69 @@
 	}
 }
 
+/*
+ * 所有公式节点共用的根容器和括号样式。
+ * 新增公式节点时直接复用 formulaExpression / formulaExpressionParen，
+ * 不需要再复制左右括号和 hover 规则。
+ */
+.formulaExpression {
+	min-width: 0;
+}
+
+.formulaExpressionParen {
+	position: relative;
+	bottom: 0.01rem;
+	display: inline-block;
+	padding-right: 0.02rem;
+	color: var(--formula-paren-color, #8a8276);
+	width: 0.08rem;
+	max-width: 0.08rem;
+	text-align: center;
+	transform: scale(var(--formula-paren-scale, 1));
+	transform-origin: center;
+	transition:
+		color 0.15s,
+		transform 0.15s;
+}
+
+.formulaExpressionOpenParen {
+	padding-left: 0.01rem;
+}
+
+/*
+ * 只高亮当前公式节点自己的括号。
+ * 内部有任意子公式节点 hover 时，当前节点只作为容器，不参与高亮。
+ */
+.formulaExpression:hover {
+	/* 当前公式节点自己的左右括号 */
+	> .formulaExpressionParen {
+		color: #58c8d8;
+		transform: scale(1.5);
+	}
+}
+
+/*
+ * 父级公式节点的 type trigger 跟随子节点 hover 变青色。
+ * 当前被悬浮的节点内部没有 hovered 的 .formulaExpression，
+ * 所以不会命中，保持自身颜色。
+ */
+.formulaExpression:has(.formulaNode:hover) {
+	> [data-formula-type-control] > [data-formula-type-trigger] {
+		color: #58c8d8;
+	}
+}
+
 /* 条件公式节点的外层：单行排列公式、条件标记和条件括号 */
 .formulaNode {
+	/*
+	 * 供节点内部的公式括号/类型文字读取：
+	 * - 非激活状态使用默认灰色；
+	 * - 当前 hover 的条件节点会覆盖成青色/金色。
+	 */
+	--formula-paren-color: #8a8276;
+	--formula-paren-scale: 1;
+	--formula-type-color: #8a8276;
+
 	min-width: 0;
 	display: inline-flex;
 	flex-direction: row;
@@ -65,30 +126,6 @@
 			bottom: 0.01rem;
 		}
 
-		/*
-		 * 悬浮 condition 区域，或悬浮任意一个条件括号/方括号时：
-		 * - condition 文字变金色；
-		 * - [] () 变青色并放大。
-		 * 使用 transform 缩放，不改变布局尺寸，避免抖动。
-		 */
-		&:has(> .formulaCondition:hover),
-		&:has(> .formulaNodeOpenBracket:hover),
-		&:has(> .formulaCondition > .formulaNodeCloseBracket:hover),
-		&:has(> .formulaCondition > .formulaConditionOpenParen:hover),
-		&:has(> .formulaConditionCloseParen:hover) {
-			> .formulaNodeOpenBracket,
-			> .formulaCondition > .formulaNodeCloseBracket,
-			> .formulaCondition > .formulaConditionOpenParen,
-			> .formulaConditionCloseParen {
-				color: #58c8d8;
-				transform: scale(1.5);
-			}
-
-			> .formulaCondition > .formulaConditionKeyword {
-				color: #c9a227;
-			}
-		}
-
 		/* 右方括号、condition 文字和左圆括号的组合 */
 		> .formulaCondition {
 			white-space: nowrap;
@@ -106,7 +143,7 @@
 			}
 		}
 
-		/* 条件内容占位：目前条件内容为空，用固定宽度撑开条件区域 */
+		/* 条件内容占位：目前条件内容为空 */
 		> .formulaConditionEmpty {
 			display: inline-flex;
 		}
@@ -114,6 +151,35 @@
 		/* 条件块最后的右圆括号 */
 		> .formulaConditionCloseParen {
 			padding-left: 0.02rem;
+		}
+	}
+	/*
+	 * 只命中“当前正在 hover 的条件节点”：
+	 * 父级内部只要有子公式节点处于 hover，就会被排除。
+	 *
+	 * 当前条件节点自身 hover 时：
+	 * - condition 文字变金色；
+	 * - [] () 变青色并放大；
+	 * - 当前节点 type value 变金色，公式 () 变大（通过 CSS 变量传递）。
+	 */
+	&:hover:not(:has(.formulaNode:hover)) {
+		/* 只有父级被直接悬浮时才生效 */
+		--formula-paren-color: #58c8d8;
+		--formula-paren-scale: 1.5;
+		--formula-type-color: #c9a227;
+
+		> .formulaConditionHeader {
+			> .formulaNodeOpenBracket,
+			> .formulaCondition > .formulaNodeCloseBracket,
+			> .formulaCondition > .formulaConditionOpenParen,
+			> .formulaConditionCloseParen {
+				color: #58c8d8;
+				transform: scale(1.5);
+			}
+
+			> .formulaCondition > .formulaConditionKeyword {
+				color: #c9a227 !important;
+			}
 		}
 	}
 }

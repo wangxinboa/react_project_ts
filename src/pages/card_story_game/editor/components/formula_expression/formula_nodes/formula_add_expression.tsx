@@ -4,6 +4,7 @@ import type { AttributeDefinition, CardTemplate, Formula, TagItem } from "../../
 import { FormulaOp } from "../../../../card_story_game_types/index.ts";
 import FormulaExpression from "../formula_expression.tsx";
 import FormulaTypeSelect from "../formula_type_select.tsx";
+import formulaStyle from "../formula_expression.module.scss";
 import style from "./formula_add_expression.module.scss";
 
 type AddFormula = Formula & { op: typeof FormulaOp.ADD; args: Formula[] };
@@ -51,7 +52,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 	);
 
 	return (
-		<span className={style.formulaAddExpression}>
+		<span className={formulaStyle.formulaExpression}>
 			<FormulaTypeSelect
 				value={FormulaOp.ADD}
 				onChange={onTypeChange}
@@ -59,7 +60,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 				hasCondition={hasCondition}
 				onConditionClick={onConditionClick}
 			/>
-			<span className={style.formulaOpenParen}>(</span>
+			<span className={`${formulaStyle.formulaExpressionParen} ${formulaStyle.formulaExpressionOpenParen}`}>(</span>
 			{args.map((arg, index) => (
 				<React.Fragment key={index}>
 					<FormulaExpression
@@ -74,14 +75,14 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 						}}
 						onDelete={args.length > 2 ? () => deleteArgument(index) : undefined}
 					/>
-					{index < args.length - 1 ? <span className={style.formulaToken}>,</span> : null}
+					{index < args.length - 1 ? <span className={style.formulaAddExpressionComma}>,</span> : null}
 				</React.Fragment>
 			))}
-			{args.length > 0 ? <span className={style.formulaToken}>,</span> : null}
+			{args.length > 0 ? <span className={style.formulaAddExpressionComma}>,</span> : null}
 			<span className={style.formulaAddMore} onClick={addArgument} title="添加参数" aria-label="添加参数">
 				...
 			</span>
-			<span className={style.formulaCloseParen}>)</span>
+			<span className={formulaStyle.formulaExpressionParen}>)</span>
 		</span>
 	);
 });

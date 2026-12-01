@@ -2,14 +2,10 @@
 	position: relative;
 
 	> .formulaTypeTrigger {
-		color: #8a8276;
+		color: var(--formula-type-color, #8a8276);
 		cursor: pointer;
 		border-radius: 0.02rem;
 		transition: color 0.15s;
-
-		&:hover {
-			color: #c9a227 !important;
-		}
 	}
 
 	> .formulaTypeActions {
