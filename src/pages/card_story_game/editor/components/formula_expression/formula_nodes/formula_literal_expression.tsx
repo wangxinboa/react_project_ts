@@ -27,14 +27,23 @@ const FormulaLiteralExpression = memo(function FormulaLiteralExpression({
 }: FormulaLiteralExpressionProps) {
 	const width = `${Math.max(2, String(value.value).length)}ch`;
 
-	const handleChange = useCallback((next: number | null) => {
-		if (typeof next !== "number") return;
-		onChange?.({ ...value, value: next });
-	}, [onChange, value]);
+	const handleChange = useCallback(
+		(next: number | null) => {
+			if (typeof next !== "number") return;
+			onChange?.({ ...value, value: next });
+		},
+		[onChange, value],
+	);
 
 	return (
 		<span className={style.formulaLiteralExpression}>
-			<FormulaTypeSelect className={style.formulaOperationToken} value={FormulaOp.LITERAL} onChange={onTypeChange} onDelete={onDelete} hasCondition={hasCondition} onConditionClick={onConditionClick} />
+			<FormulaTypeSelect
+				value={FormulaOp.LITERAL}
+				onChange={onTypeChange}
+				onDelete={onDelete}
+				hasCondition={hasCondition}
+				onConditionClick={onConditionClick}
+			/>
 			<span className={style.formulaOpenParen}>(</span>
 			<InputNumber
 				size="small"

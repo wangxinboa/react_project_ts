@@ -1,4 +1,4 @@
-import { memo, useCallback } from "react";
+import React, { memo, useCallback } from "react";
 
 import type { AttributeDefinition, CardTemplate, Formula, TagItem } from "../../../../card_story_game_types/index.ts";
 import { FormulaOp } from "../../../../card_story_game_types/index.ts";
@@ -53,7 +53,6 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 	return (
 		<span className={style.formulaAddExpression}>
 			<FormulaTypeSelect
-				className={style.formulaOperationToken}
 				value={FormulaOp.ADD}
 				onChange={onTypeChange}
 				onDelete={onDelete}
@@ -62,7 +61,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 			/>
 			<span className={style.formulaOpenParen}>(</span>
 			{args.map((arg, index) => (
-				<span className={style.formulaArgument} key={index}>
+				<React.Fragment key={index}>
 					<FormulaExpression
 						attributes={attributes}
 						tags={tags}
@@ -76,7 +75,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 						onDelete={args.length > 2 ? () => deleteArgument(index) : undefined}
 					/>
 					{index < args.length - 1 ? <span className={style.formulaToken}>,</span> : null}
-				</span>
+				</React.Fragment>
 			))}
 			{args.length > 0 ? <span className={style.formulaToken}>,</span> : null}
 			<span className={style.formulaAddMore} onClick={addArgument} title="添加参数" aria-label="添加参数">

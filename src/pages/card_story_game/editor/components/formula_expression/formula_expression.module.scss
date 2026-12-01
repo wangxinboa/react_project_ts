@@ -1,33 +1,95 @@
-.formulaExpression {
+/*
+ * 公式表达式的条件展示样式。
+ * 带条件的节点结构： [ FormulaNode ] condition ( ... )
+ */
+.formulaEmpty {
+	min-width: 0;
+	color: #8a8276;
+}
+
+/* 未实现公式类型的占位展示 */
+.formulaUnsupported {
 	min-width: 0;
 
-	> .formulaToken {
+	> .formulaUnsupportedText {
 		color: #8a8276;
 		font-size: 0.12rem;
 	}
 }
 
+/* 条件公式节点的外层：单行排列公式、条件标记和条件括号 */
 .formulaNode {
 	min-width: 0;
 	display: inline-flex;
 	flex-direction: row;
 	justify-content: flex-start;
 	align-items: start;
-
 	line-height: 0.34rem;
+	font-weight: bold;
+	font-size: 0.12rem;
 
+	/* 条件头部：[ FormulaNode ] condition ( ) */
 	> .formulaConditionHeader {
+		/* 条件相关的结构符号：左右方括号、condition 的左右圆括号 */
+		> .formulaNodeOpenBracket,
+		> .formulaCondition > .formulaNodeCloseBracket,
+		> .formulaCondition > .formulaConditionOpenParen,
+		> .formulaConditionCloseParen {
+			display: inline-block;
+			color: #8a8276;
+			font-weight: bold;
+			transform: scale(1);
+			transform-origin: center;
+			transition:
+				color 0.15s,
+				transform 0.15s;
+		}
+
+		/* condition 关键字：hover 时只变色，不缩放 */
+		> .formulaCondition > .formulaConditionKeyword {
+			color: #8a8276;
+			font-weight: bold;
+			transition: color 0.15s;
+		}
+
 		> .formulaNodeOpenBracket {
 			padding-right: 0.02rem;
 		}
 
+		/* 结构符号整体略微上移，和公式文字基线对齐 */
 		> .formulaNodeOpenBracket,
-		> .formulaCondition > .formulaNodeCloseBracket {
-			color: #8a8276;
-			font-size: 0.12rem;
-			font-weight: bold;
+		> .formulaCondition > .formulaNodeCloseBracket,
+		> .formulaCondition > .formulaConditionOpenParen,
+		> .formulaConditionCloseParen {
+			position: relative;
+			bottom: 0.01rem;
 		}
 
+		/*
+		 * 悬浮 condition 区域，或悬浮任意一个条件括号/方括号时：
+		 * - condition 文字变金色；
+		 * - [] () 变青色并放大。
+		 * 使用 transform 缩放，不改变布局尺寸，避免抖动。
+		 */
+		&:has(> .formulaCondition:hover),
+		&:has(> .formulaNodeOpenBracket:hover),
+		&:has(> .formulaCondition > .formulaNodeCloseBracket:hover),
+		&:has(> .formulaCondition > .formulaConditionOpenParen:hover),
+		&:has(> .formulaConditionCloseParen:hover) {
+			> .formulaNodeOpenBracket,
+			> .formulaCondition > .formulaNodeCloseBracket,
+			> .formulaCondition > .formulaConditionOpenParen,
+			> .formulaConditionCloseParen {
+				color: #58c8d8;
+				transform: scale(1.5);
+			}
+
+			> .formulaCondition > .formulaConditionKeyword {
+				color: #c9a227;
+			}
+		}
+
+		/* 右方括号、condition 文字和左圆括号的组合 */
 		> .formulaCondition {
 			white-space: nowrap;
 
@@ -36,24 +98,22 @@
 			}
 
 			> .formulaConditionKeyword {
-				padding: 0 0.02rem;
-				color: #8a8276;
-				font-size: 0.12rem;
-				font-weight: bold;
+				padding: 0 0.02rem 0 0.04rem;
+			}
+
+			> .formulaConditionOpenParen {
+				padding-right: 0.02rem;
 			}
 		}
 
+		/* 条件内容占位：目前条件内容为空，用固定宽度撑开条件区域 */
 		> .formulaConditionEmpty {
 			display: inline-flex;
-			width: 1rem;
-			min-height: 0.08rem;
 		}
 
-		> .formulaConditionClose {
+		/* 条件块最后的右圆括号 */
+		> .formulaConditionCloseParen {
 			padding-left: 0.02rem;
-			color: #8a8276;
-			font-size: 0.12rem;
-			font-weight: bold;
 		}
 	}
 }

@@ -3,9 +3,8 @@
 
 	> .formulaTypeTrigger {
 		color: #8a8276;
-		font-size: 0.12rem;
 		cursor: pointer;
-		border-radius: 2px;
+		border-radius: 0.02rem;
 		transition: color 0.15s;
 
 		&:hover {
@@ -34,11 +33,10 @@
 			width: 0.18rem;
 			height: 0.18rem;
 			padding: 0;
-			border: 1px solid rgba(248, 113, 113, 0.35);
+			border: 0.01rem solid rgba(248, 113, 113, 0.35);
 			border-radius: 0.02rem;
 			background: #2a1b1b;
 			color: #f87171;
-			font-size: 0.13rem;
 			cursor: pointer;
 			transition:
 				background 0.15s,
@@ -92,7 +90,7 @@
 		width: 100%;
 		padding: 0.06rem 0.08rem;
 		border: 0;
-		border-radius: 3px;
+		border-radius: 0.03rem;
 		background: transparent;
 		color: #d9d2c7;
 		font-size: 0.12rem;

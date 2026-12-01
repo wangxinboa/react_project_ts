@@ -65,7 +65,7 @@ const FormulaExpressionNode = memo(function FormulaExpressionNode({
 			);
 		default:
 			return (
-				<div className={style.formulaExpression}>
+				<span className={style.formulaUnsupported}>
 					<FormulaTypeSelect
 						value={value.op}
 						onChange={onTypeChange}
@@ -73,10 +73,10 @@ const FormulaExpressionNode = memo(function FormulaExpressionNode({
 						hasCondition={hasCondition}
 						onConditionClick={onConditionClick}
 					/>
-					<span className={style.formulaToken}>(</span>
-					<span className={style.formulaToken}>暂不支持 {FormulaOpLabel[value.op]}</span>
-					<span className={style.formulaToken}>)</span>
-				</div>
+					<span className={style.formulaUnsupportedText}>(</span>
+					<span className={style.formulaUnsupportedText}>暂不支持 {FormulaOpLabel[value.op]}</span>
+					<span className={style.formulaUnsupportedText}>)</span>
+				</span>
 			);
 	}
 });

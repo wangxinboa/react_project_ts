@@ -1,23 +1,31 @@
 .formulaLiteralExpression {
 	min-width: 0;
-	font-weight: bold;
 
 	> .formulaOpenParen {
+		padding-left: 0.01rem;
+	}
+
+	> .formulaOpenParen,
+	> .formulaCloseParen {
+		position: relative;
+		bottom: 0.01rem;
+		display: inline-block;
 		padding-right: 0.02rem;
 		color: #8a8276;
-		font-size: 0.12rem;
+		width: 0.08rem;
+		max-width: 0.08rem;
+		text-align: center;
+		transform: scale(1);
+		transform-origin: center;
+		transition:
+			color 0.15s,
+			transform 0.15s;
 	}
 
-	> .formulaCloseParen {
-		padding-left: 0.02rem;
-		color: #8a8276;
-		font-size: 0.12rem;
-	}
-
-	&:hover > .formulaOperationToken,
 	&:hover > .formulaOpenParen,
 	&:hover > .formulaCloseParen {
 		color: #58c8d8;
+		transform: scale(1.5);
 	}
 
 	> .formulaLiteralInput {

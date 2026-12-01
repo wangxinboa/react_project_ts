@@ -51,7 +51,7 @@ const FormulaExpression = memo(function FormulaExpression({
 	}, [value?.condition]);
 
 	if (!value) {
-		return <span className={style.formulaExpression}>暂无公式</span>;
+		return <span className={style.formulaEmpty}>暂无公式</span>;
 	}
 
 	return (
@@ -73,10 +73,11 @@ const FormulaExpression = memo(function FormulaExpression({
 						/>
 						<span className={style.formulaCondition}>
 							<span className={style.formulaNodeCloseBracket}>]</span>
-							<span className={style.formulaConditionKeyword}>condition (</span>
+							<span className={style.formulaConditionKeyword}>condition</span>
+							<span className={style.formulaConditionOpenParen}>(</span>
 						</span>
 						<span className={style.formulaConditionEmpty} />
-						<span className={style.formulaConditionClose}>)</span>
+						<span className={style.formulaConditionCloseParen}>)</span>
 					</span>
 				</span>
 			) : (

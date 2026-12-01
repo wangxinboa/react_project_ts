@@ -10,7 +10,6 @@ import style from "./formula_type_select.module.scss";
 interface FormulaTypeSelectProps {
 	value: FormulaOp;
 	onChange: (value: FormulaOp) => void;
-	className?: string;
 	onDelete?: () => void;
 	hasCondition?: boolean;
 	onConditionClick?: () => void;
@@ -20,7 +19,6 @@ interface FormulaTypeSelectProps {
 const FormulaTypeSelect = memo(function FormulaTypeSelect({
 	value,
 	onChange,
-	className,
 	onDelete,
 	hasCondition = false,
 	onConditionClick,
@@ -75,10 +73,7 @@ const FormulaTypeSelect = memo(function FormulaTypeSelect({
 			placement="bottomLeft"
 		>
 			<span className={style.formulaTypeControl}>
-				<span
-					className={className ? `${style.formulaTypeTrigger} ${className}` : style.formulaTypeTrigger}
-					title={FormulaOpLabel[value]}
-				>
+				<span className={style.formulaTypeTrigger} title={FormulaOpLabel[value]}>
 					{value}
 				</span>
 				{(onConditionClick || onDelete) && (
