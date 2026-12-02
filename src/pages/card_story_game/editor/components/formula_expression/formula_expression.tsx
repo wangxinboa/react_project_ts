@@ -1,4 +1,5 @@
 import { memo, useCallback, useRef } from "react";
+import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 
 import type { AttributeDefinition, CardTemplate, Formula, TagItem } from "../../../card_story_game_types/index.ts";
 import { FormulaOp } from "../../../card_story_game_types/index.ts";
@@ -26,8 +27,6 @@ const FormulaExpression = memo(function FormulaExpression({
 	onChange,
 	onDelete,
 }: FormulaExpressionProps) {
-	console.log("FormulaExpression render", JSON.stringify(value, null, 2));
-
 	const conditionDrawerRef = useRef<ConditionExpressionDrawerHandle>(null);
 
 	const handleTypeChange = useCallback(
@@ -49,6 +48,13 @@ const FormulaExpression = memo(function FormulaExpression({
 
 		conditionDrawerRef.current?.create();
 	}, [value?.condition]);
+
+	const handleDeleteCondition = useCallback(() => {
+		if (!value) return;
+		const next = { ...value };
+		delete next.condition;
+		onChange?.(next);
+	}, [onChange, value]);
 
 	if (!value) {
 		return <span className={style.formulaEmpty}>暂无公式</span>;
@@ -73,7 +79,29 @@ const FormulaExpression = memo(function FormulaExpression({
 						/>
 						<span className={style.formulaCondition}>
 							<span className={style.formulaNodeCloseBracket}>]</span>
-							<span className={style.formulaConditionKeyword}>condition</span>
+							<span className={style.formulaConditionKeywordControl} data-formula-condition-control>
+								<span className={style.formulaConditionKeyword}>condition</span>
+								<span className={style.formulaConditionActions}>
+									<button
+										type="button"
+										className={style.formulaConditionEdit}
+										onClick={handleOpenCondition}
+										title="编辑条件"
+										aria-label="编辑条件"
+									>
+										<EditOutlined />
+									</button>
+									<button
+										type="button"
+										className={style.formulaConditionDelete}
+										onClick={handleDeleteCondition}
+										title="删除条件"
+										aria-label="删除条件"
+									>
+										<DeleteOutlined />
+									</button>
+								</span>
+							</span>
 							<span className={style.formulaConditionOpenParen}>(</span>
 						</span>
 						<span className={style.formulaConditionEmpty} />

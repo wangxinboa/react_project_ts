@@ -41,6 +41,15 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 		});
 	}, [args, onChange, value]);
 
+	const updateArgument = useCallback(
+		(index: number, next: Formula) => {
+			const nextArgs = [...args];
+			nextArgs[index] = next;
+			onChange?.({ ...value, args: nextArgs });
+		},
+		[args, onChange, value],
+	);
+
 	const deleteArgument = useCallback(
 		(index: number) => {
 			onChange?.({
@@ -68,11 +77,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 						tags={tags}
 						cardTemplates={cardTemplates}
 						value={arg}
-						onChange={(next) => {
-							const nextArgs = [...args];
-							nextArgs[index] = next;
-							onChange?.({ ...value, args: nextArgs });
-						}}
+						onChange={(next) => updateArgument(index, next)}
 						onDelete={args.length > 2 ? () => deleteArgument(index) : undefined}
 					/>
 					{index < args.length - 1 ? <span className={style.formulaAddExpressionComma}>,</span> : null}
