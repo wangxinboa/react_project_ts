@@ -33,7 +33,7 @@ const ConditionAttributeCheckRow = memo(function ConditionAttributeCheckRow({
 	const handleAttributeChange = useCallback(
 		(attributeId?: number) => {
 			if (!attributeId) return;
-			const attribute = attributeInfo.attributeById.get(attributeId);
+			const attribute = attributeInfo.attributeById[attributeId];
 			if (!attribute) return;
 
 			const type =

@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef } from "react";
+import { memo, useCallback, useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import { DeleteOutlined, PlusOutlined } from "@ant-design/icons";
 import { Button, Form, Select } from "antd";
@@ -60,6 +60,31 @@ const ComparisonErrorsReporter = memo(function ComparisonErrorsReporter({
 	return null;
 });
 
+
+interface AddComparisonButtonProps {
+	onAdd: (value: BaseNumberCheck) => void;
+}
+
+const AddComparisonButton = memo(function AddComparisonButton({ onAdd }: AddComparisonButtonProps) {
+	const handleClick = useCallback(() => {
+		onAdd({
+			comparator: NumberComparator.GT,
+			value: createFormula(FormulaOp.LITERAL),
+		});
+	}, [onAdd]);
+
+	return (
+		<Button
+			className={style.addComparisonButton}
+			type="text"
+			icon={<PlusOutlined />}
+			onClick={handleClick}
+		>
+			添加比较
+		</Button>
+	);
+});
+
 const ConditionAttributeComparisonsFormList = memo(function ConditionAttributeComparisonsFormList({
 	index,
 	attributes,
@@ -113,19 +138,7 @@ const ConditionAttributeComparisonsFormList = memo(function ConditionAttributeCo
 
 					<ComparisonErrorsReporter errors={errors} onErrorsChange={onErrorsChange} />
 
-					<Button
-						className={style.addComparisonButton}
-						type="text"
-						icon={<PlusOutlined />}
-						onClick={() => {
-							add({
-								comparator: NumberComparator.GT,
-								value: createFormula(FormulaOp.LITERAL),
-							});
-						}}
-					>
-						添加比较
-					</Button>
+					<AddComparisonButton onAdd={add} />
 				</>
 			)}
 		</Form.List>

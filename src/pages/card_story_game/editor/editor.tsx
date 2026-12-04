@@ -1,10 +1,10 @@
 import { memo, useCallback, useEffect, useState } from "react";
 
-import EditorHeader from "./components/editor_header.tsx";
+import EditorHeader from "./editor_header/editor_header.tsx";
 import EditorMenu from "./components/editor_menu/editor_menu.tsx";
 import { useEditorMenu } from "./components/editor_menu/use_editor_menu.ts";
 import type { AttributeDefinition, GameConfig } from "../card_story_game_types/index.ts";
-import EditorSection from "./sections/editor_section.tsx";
+import EditorSection from "./sections/editor_section/editor_section.tsx";
 import { serviceLoadEditorDefaultConfig } from "../../../services/editor_config.ts";
 import { useEditorAttributeInfo } from "./use_editor_attribute_info.ts";
 import { downloadJSON } from "../../../utils/file_download.ts";
@@ -39,7 +39,6 @@ const Editor = memo(function Editor() {
 				const loadedConfig = await serviceLoadEditorDefaultConfig();
 				if (cancelled) return;
 				setConfig(loadedConfig);
-				console.log("[editor] 默认配置加载成功", loadedConfig);
 			} catch (error) {
 				console.error("[editor] 默认配置加载失败", error);
 			}

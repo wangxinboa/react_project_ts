@@ -9,6 +9,7 @@
 	> .attributeField {
 		min-width: 0;
 
+		/* attributeSelect 位于 antd Form.Item 包装层内，这里有意使用后代选择器 */
 		.attributeSelect {
 			width: 100%;
 		}

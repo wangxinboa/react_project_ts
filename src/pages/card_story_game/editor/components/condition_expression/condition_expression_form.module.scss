@@ -1,6 +1,7 @@
 .conditionForm {
 	min-height: 100%;
 
+	/* targetPlaceholder 位于 antd Form.Item 的内容层内，这里有意使用后代选择器 */
 	.targetPlaceholder {
 		color: #8a8276;
 	}

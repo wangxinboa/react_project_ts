@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useCallback } from "react";
 import { PlusOutlined } from "@ant-design/icons";
 import { Button, Form } from "antd";
 
@@ -20,6 +20,30 @@ interface ConditionAttributesFormListProps {
 }
 
 /** 条件的属性检查列表：草稿选择、Form.List 和增删逻辑。 */
+
+interface AddAttributeButtonProps {
+	disabled: boolean;
+	onAdd: (value: AttributeCheck) => void;
+}
+
+const AddAttributeButton = memo(function AddAttributeButton({ disabled, onAdd }: AddAttributeButtonProps) {
+	const handleClick = useCallback(() => {
+		onAdd({} as AttributeCheck);
+	}, [onAdd]);
+
+	return (
+		<Button
+			className={style.addAttributeButton}
+			type="text"
+			icon={<PlusOutlined />}
+			disabled={disabled}
+			onClick={handleClick}
+		>
+			添加属性条件
+		</Button>
+	);
+});
+
 const ConditionAttributesFormList = memo(function ConditionAttributesFormList({
 	attributes,
 	tags,
@@ -49,15 +73,10 @@ const ConditionAttributesFormList = memo(function ConditionAttributesFormList({
 							/>
 						))}
 
-						<Button
-							className={style.addAttributeButton}
-							type="text"
-							icon={<PlusOutlined />}
+						<AddAttributeButton
 							disabled={attributeInfo.numericOptions.length === 0}
-							onClick={() => add({} as AttributeCheck)}
-						>
-							添加属性条件
-						</Button>
+							onAdd={add}
+						/>
 					</>
 				)}
 			</Form.List>

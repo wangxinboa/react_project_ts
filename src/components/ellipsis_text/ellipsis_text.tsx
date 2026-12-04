@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Typography } from "antd";
 
 import style from "./ellipsis_text.module.scss";
@@ -6,7 +7,7 @@ interface EllipsisTextProps {
 	text: string;
 }
 
-export default function EllipsisText({ text }: EllipsisTextProps) {
+const EllipsisText = memo(function EllipsisText({ text }: EllipsisTextProps) {
 	return (
 		<div className={style.container}>
 			<Typography.Text className={style.text} ellipsis={{ tooltip: text }}>
@@ -14,4 +15,5 @@ export default function EllipsisText({ text }: EllipsisTextProps) {
 			</Typography.Text>
 		</div>
 	);
-}
+});
+export default EllipsisText;

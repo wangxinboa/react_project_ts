@@ -1,9 +1,9 @@
 import { memo } from "react";
 
-import type { AttributeDefinition, GameConfig } from "../../card_story_game_types/index.ts";
-import { EditorMenuKey } from "../components/editor_menu/editor_menu_meta.ts";
-import AttributePage from "./attribute_page/attribute_page.tsx";
-import type { EditorAttributeInfo } from "../use_editor_attribute_info.ts";
+import type { AttributeDefinition, GameConfig } from "../../../card_story_game_types/index.ts";
+import { EditorMenuKey } from "../../components/editor_menu/editor_menu_meta.ts";
+import AttributePage from "../attribute_page/attribute_page.tsx";
+import type { EditorAttributeInfo } from "../../use_editor_attribute_info.ts";
 import style from "./editor_section.module.scss";
 
 interface EmptySectionProps {

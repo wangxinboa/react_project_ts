@@ -18,7 +18,7 @@ export interface EditorAttributeInfo {
 	cardRefOptions: AttributeSelectOption[];
 	cardRefListOptions: AttributeSelectOption[];
 	relationshipNumberOptions: AttributeSelectOption[];
-	attributeById: Map<number, AttributeSelectOption>;
+	attributeById: Record<number, AttributeSelectOption>;
 }
 
 /** 在 editor 层集中生成各类型属性的下拉数据。 */
@@ -29,7 +29,7 @@ export function useEditorAttributeInfo(attributes: AttributeDefinition[]): Edito
 		const cardRefOptions: AttributeSelectOption[] = [];
 		const cardRefListOptions: AttributeSelectOption[] = [];
 		const relationshipNumberOptions: AttributeSelectOption[] = [];
-		const attributeById = new Map<number, AttributeSelectOption>();
+		const attributeById: Record<number, AttributeSelectOption> = {};
 
 		for (const attribute of attributes) {
 			const option: AttributeSelectOption = {
@@ -37,7 +37,7 @@ export function useEditorAttributeInfo(attributes: AttributeDefinition[]): Edito
 				label: attributeLabel(attribute),
 				type: attribute.type,
 			};
-			attributeById.set(attribute.id, option);
+			attributeById[attribute.id] = option;
 
 			switch (attribute.type) {
 				case AttributeType.BASE_NUMBER:

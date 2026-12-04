@@ -1,4 +1,4 @@
-import { useRef, useCallback } from "react";
+import { memo, useRef, useCallback } from "react";
 import type { ReactNode, ChangeEvent } from "react";
 import styles from "./file_import.module.scss";
 
@@ -17,7 +17,7 @@ interface FileImportProps {
 	children: ReactNode;
 }
 
-export default function FileImport({ accept = ".json", onFileLoaded, onError, className, disabled = false, children }: FileImportProps) {
+const FileImport = memo(function FileImport({ accept = ".json", onFileLoaded, onError, className, disabled = false, children }: FileImportProps) {
 	const inputRef = useRef<HTMLInputElement>(null);
 
 	// 1. 处理文件读取成功的回调
@@ -74,4 +74,5 @@ export default function FileImport({ accept = ".json", onFileLoaded, onError, cl
 			{children}
 		</div>
 	);
-}
+});
+export default FileImport;
