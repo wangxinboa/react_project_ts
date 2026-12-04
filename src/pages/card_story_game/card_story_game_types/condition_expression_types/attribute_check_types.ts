@@ -31,22 +31,25 @@ export interface AttributeExistenceFields {
 }
 
 /** 卡牌基础数值属性比较。 */
-export type BaseNumberAttributeCheck = BaseNumberCheck & AttributeExistenceFields & {
+export type BaseNumberAttributeCheck = AttributeExistenceFields & {
 	type: typeof AttributeCheckType.BASE_NUMBER;
 	attributeId: number;
+	comparisons: BaseNumberCheck[];
 };
 
 /** 卡牌派生数值属性比较。 */
-export type DerivedNumberAttributeCheck = BaseNumberCheck & AttributeExistenceFields & {
+export type DerivedNumberAttributeCheck = AttributeExistenceFields & {
 	type: typeof AttributeCheckType.DERIVED_NUMBER;
 	attributeId: number;
+	comparisons: BaseNumberCheck[];
 };
 
 /** 关系边数值属性比较。 */
-export type RelationshipNumberAttributeCheck = BaseNumberCheck & AttributeExistenceFields & {
+export type RelationshipNumberAttributeCheck = AttributeExistenceFields & {
 	type: typeof AttributeCheckType.RELATIONSHIP_NUMBER;
 	attributeId: number;
 	relationship: RelationshipRef;
+	comparisons: BaseNumberCheck[];
 };
 
 /** 卡牌引用属性存在性比较。 */

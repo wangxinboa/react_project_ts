@@ -6,24 +6,20 @@ import type { InputProps } from "antd";
 export interface CustomInputProps extends Omit<InputProps, "value" | "onChange"> {
 	value?: string;
 	onChange?: (value: string) => void;
+	isTrim?: boolean;
 }
 
-/** antd Input 封装：受控值自动去除首尾空白。 */
-const CustomInput = memo(function CustomInput({ value, onChange, ...rest }: CustomInputProps) {
+/** antd Input 封装：可通过 isTrim 控制是否去除首尾空白。 */
+const CustomInput = memo(function CustomInput({ value, onChange, isTrim = true, ...rest }: CustomInputProps) {
 	const handleChange = useCallback(
 		(event: ChangeEvent<HTMLInputElement>) => {
-			onChange?.(event.target.value.trim());
+			const nextValue = event.target.value;
+			onChange?.(isTrim ? nextValue.trim() : nextValue);
 		},
-		[onChange],
+		[isTrim, onChange],
 	);
 
-	return (
-		<Input
-			{...rest}
-			value={value}
-			onChange={handleChange}
-		/>
-	);
+	return <Input {...rest} value={value} onChange={handleChange} />;
 });
 
 export default CustomInput;

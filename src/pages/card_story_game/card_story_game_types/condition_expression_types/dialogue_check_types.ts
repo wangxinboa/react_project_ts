@@ -1,7 +1,7 @@
 import type { TargetRef } from "../target_types/target_ref.ts";
 import type { BaseNumberCheck } from "./base_number_check_types.ts";
 
-export type DialogueCountCheck = BaseNumberCheck;
+export type DialogueCountCheck = BaseNumberCheck[];
 
 /** 单卡对话历史判定。 */
 export interface DialogueCheck {

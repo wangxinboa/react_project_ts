@@ -1,0 +1,35 @@
+.attributeRow {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) 0.34rem;
+	align-items: flex-start;
+	gap: 0.06rem;
+	width: 100%;
+
+	> .attributeField {
+		min-width: 0;
+
+		.attributeSelect {
+			width: 100%;
+		}
+
+		> .attributeRowErrors {
+			position: absolute;
+			left: 0;
+			bottom: 0;
+			padding-left: 0.04rem;
+			color: #f87171;
+			font-size: 0.1rem;
+			line-height: 0.14rem;
+			overflow: hidden;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+		}
+	}
+
+	> .attributeComparisons {
+		display: flex;
+		flex-direction: column;
+		min-width: 0;
+	}
+}

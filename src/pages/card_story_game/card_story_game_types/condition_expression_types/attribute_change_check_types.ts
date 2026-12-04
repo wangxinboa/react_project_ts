@@ -10,7 +10,7 @@ export interface BaseNumberAttributeChangeCheck {
 	/** 变化后属性是否存在 */
 	newExists?: boolean;
 	/** 变化前值 */
-	oldValue?: BaseNumberCheck;
+	oldValue?: BaseNumberCheck[];
 	/** 变化后值 */
-	newValue?: BaseNumberCheck;
+	newValue?: BaseNumberCheck[];
 }

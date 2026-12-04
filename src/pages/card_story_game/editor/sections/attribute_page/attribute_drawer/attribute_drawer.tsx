@@ -8,6 +8,7 @@ import { AttributeTypeOptions } from "../attribute_type_meta.ts";
 import CustomInput from "../../../../../../components/custom_input/custom_input.tsx";
 import CustomTextArea from "../../../../../../components/custom_text_area/custom_text_area.tsx";
 import FormulaExpression from "../../../components/formula_expression/formula_expression.tsx";
+import type { EditorAttributeInfo } from "../../../use_editor_attribute_info.ts";
 import { useAttributeDrawer } from "./use_attribute_drawer.ts";
 import style from "./attribute_drawer.module.scss";
 
@@ -23,6 +24,7 @@ interface AttributeDrawerProps {
 	allTags: TagItem[];
 	cardTemplates: CardTemplate[];
 	nextId: number;
+	attributeInfo: EditorAttributeInfo;
 	finishCreate: (values: AttributeDefinition) => boolean;
 	finishCopy: (values: AttributeDefinition, attribute: AttributeDefinition) => boolean;
 	finishEdit: (values: AttributeDefinition, attribute: AttributeDefinition) => boolean;
@@ -31,7 +33,7 @@ interface AttributeDrawerProps {
 /** 新建 / 编辑 / 复制属性抽屉。 */
 const AttributeDrawer = memo(
 	forwardRef<AttributeDrawerHandle, AttributeDrawerProps>(function AttributeDrawer(
-		{ attributes, allTags, cardTemplates, nextId, finishCreate, finishCopy, finishEdit },
+		{ attributes, allTags, cardTemplates, nextId, attributeInfo, finishCreate, finishCopy, finishEdit },
 		ref,
 	) {
 		const [form] = Form.useForm<AttributeDefinition>();
@@ -154,7 +156,9 @@ const AttributeDrawer = memo(
 							{ required: true, message: "请输入 key" },
 							{
 								validator: (_, value: string) => {
-									if (!value || !existingKeys.includes(value.trim())) return Promise.resolve();
+									if (!value || !existingKeys.includes(value)) {
+										return Promise.resolve();
+									}
 									return Promise.reject(new Error("key 已存在"));
 								},
 							},
@@ -169,7 +173,12 @@ const AttributeDrawer = memo(
 
 					{attributeType === AttributeType.DERIVED_NUMBER && (
 						<Form.Item name="formula" label="formula" rules={[{ required: true, message: "派生属性必须提供 formula" }]}>
-							<FormulaExpression attributes={attributes} tags={allTags} cardTemplates={cardTemplates} />
+							<FormulaExpression
+								attributes={attributes}
+								tags={allTags}
+								cardTemplates={cardTemplates}
+								attributeInfo={attributeInfo}
+							/>
 						</Form.Item>
 					)}
 

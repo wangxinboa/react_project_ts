@@ -7,12 +7,14 @@ import AttributeDrawer from "./attribute_drawer/attribute_drawer.tsx";
 import AttributeTable from "./attribute_table/attribute_table.tsx";
 import type { AttributeDrawerHandle } from "./attribute_drawer/attribute_drawer.tsx";
 import { useClientPagination } from "../../../../../hooks/use_client_pagination.ts";
+import type { EditorAttributeInfo } from "../../use_editor_attribute_info.ts";
 import style from "./attribute_page.module.scss";
 
 interface AttributePageProps {
 	attributes: AttributeDefinition[];
 	allTags: TagItem[];
 	cardTemplates: CardTemplate[];
+	attributeInfo: EditorAttributeInfo;
 	onAttributesChange: (updater: (prev: AttributeDefinition[]) => AttributeDefinition[]) => void;
 }
 
@@ -29,6 +31,7 @@ const AttributePage = memo(function AttributePage({
 	attributes,
 	allTags,
 	cardTemplates,
+	attributeInfo,
 	onAttributesChange,
 }: AttributePageProps) {
 	const { message } = App.useApp();
@@ -107,6 +110,7 @@ const AttributePage = memo(function AttributePage({
 				allTags={allTags}
 				cardTemplates={cardTemplates}
 				nextId={getNextId(attributes)}
+				attributeInfo={attributeInfo}
 				finishCreate={handleFinishCreate}
 				finishCopy={handleFinishCreate}
 				finishEdit={handleFinishEdit}

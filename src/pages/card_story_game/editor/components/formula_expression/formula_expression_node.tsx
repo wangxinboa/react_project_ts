@@ -11,12 +11,14 @@ import FormulaAddExpression from "./formula_nodes/formula_add_expression.tsx";
 import FormulaLiteralExpression from "./formula_nodes/formula_literal_expression.tsx";
 import FormulaTypeSelect from "./formula_type_select.tsx";
 import { FormulaOpLabel } from "./formula_op_meta.ts";
+import type { EditorAttributeInfo } from "../../use_editor_attribute_info.ts";
 import style from "./formula_expression.module.scss";
 
 interface FormulaExpressionNodeProps {
 	attributes: AttributeDefinition[];
 	tags: TagItem[];
 	cardTemplates: CardTemplate[];
+	attributeInfo: EditorAttributeInfo;
 	value: Formula;
 	onChange?: (value: Formula) => void;
 	onDelete?: () => void;
@@ -30,6 +32,7 @@ const FormulaExpressionNode = memo(function FormulaExpressionNode({
 	attributes,
 	tags,
 	cardTemplates,
+	attributeInfo,
 	value,
 	onChange,
 	onDelete,
@@ -61,6 +64,7 @@ const FormulaExpressionNode = memo(function FormulaExpressionNode({
 					onDelete={onDelete}
 					hasCondition={hasCondition}
 					onConditionClick={onConditionClick}
+					attributeInfo={attributeInfo}
 				/>
 			);
 		default:

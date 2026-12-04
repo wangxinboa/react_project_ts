@@ -1,10 +1,18 @@
 import type { NumberExpression } from "../formula_types.ts";
 
-/** 数值比较条件的公共部分。 */
+/** 数值比较符。 */
+export const NumberComparator = {
+	GT: "gt",
+	GTE: "gte",
+	LT: "lt",
+	LTE: "lte",
+	EQ: "eq",
+} as const;
+
+export type NumberComparator = (typeof NumberComparator)[keyof typeof NumberComparator];
+
+/** 单个数值比较条件。 */
 export interface BaseNumberCheck {
-	gt?: NumberExpression;
-	gte?: NumberExpression;
-	lt?: NumberExpression;
-	lte?: NumberExpression;
-	eq?: NumberExpression;
+	comparator: NumberComparator;
+	value: NumberExpression;
 }

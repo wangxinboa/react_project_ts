@@ -3,6 +3,7 @@ import { memo } from "react";
 import type { AttributeDefinition, GameConfig } from "../../card_story_game_types/index.ts";
 import { EditorMenuKey } from "../components/editor_menu/editor_menu_meta.ts";
 import AttributePage from "./attribute_page/attribute_page.tsx";
+import type { EditorAttributeInfo } from "../use_editor_attribute_info.ts";
 import style from "./editor_section.module.scss";
 
 interface EmptySectionProps {
@@ -23,6 +24,7 @@ interface EditorSectionProps {
 	activeKey: EditorMenuKey;
 	pageTitle: string;
 	config: GameConfig | null;
+	attributeInfo: EditorAttributeInfo;
 	onAttributesChange: (updater: (prev: AttributeDefinition[]) => AttributeDefinition[]) => void;
 }
 
@@ -31,6 +33,7 @@ const EditorSection = memo(function EditorSection({
 	activeKey,
 	pageTitle,
 	config,
+	attributeInfo,
 	onAttributesChange,
 }: EditorSectionProps) {
 	switch (activeKey) {
@@ -41,6 +44,7 @@ const EditorSection = memo(function EditorSection({
 					attributes={config.allAttributes}
 					allTags={config.allTags}
 					cardTemplates={config.cardTemplates}
+					attributeInfo={attributeInfo}
 					onAttributesChange={onAttributesChange}
 				/>
 			);

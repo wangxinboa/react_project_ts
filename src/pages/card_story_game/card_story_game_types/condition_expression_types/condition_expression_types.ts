@@ -15,7 +15,7 @@ export interface Condition {
 	/** 给编辑者看的条件说明，不参与运行时判断 */
 	desc?: string;
 	/** 世界时间判定，单位分钟 */
-	worldTime?: BaseNumberCheck;
+	worldTime?: BaseNumberCheck[];
 	/** 卡牌判定对象；纯 worldTime 条件可为空 */
 	target?: TargetRef;
 	/** 属性条件列表 */

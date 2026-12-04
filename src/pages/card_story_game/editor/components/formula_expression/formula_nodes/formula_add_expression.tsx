@@ -1,6 +1,7 @@
 import React, { memo, useCallback } from "react";
 
 import type { AttributeDefinition, CardTemplate, Formula, TagItem } from "../../../../card_story_game_types/index.ts";
+import type { EditorAttributeInfo } from "../../../use_editor_attribute_info.ts";
 import { FormulaOp } from "../../../../card_story_game_types/index.ts";
 import FormulaExpression from "../formula_expression.tsx";
 import FormulaTypeSelect from "../formula_type_select.tsx";
@@ -13,6 +14,7 @@ interface FormulaAddExpressionProps {
 	attributes: AttributeDefinition[];
 	tags: TagItem[];
 	cardTemplates: CardTemplate[];
+	attributeInfo: EditorAttributeInfo;
 	value: AddFormula;
 	onChange?: (value: Formula) => void;
 	onTypeChange: (op: FormulaOp) => void;
@@ -25,6 +27,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 	attributes,
 	tags,
 	cardTemplates,
+	attributeInfo,
 	value,
 	onChange,
 	onTypeChange,
@@ -76,6 +79,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 						attributes={attributes}
 						tags={tags}
 						cardTemplates={cardTemplates}
+						attributeInfo={attributeInfo}
 						value={arg}
 						onChange={(next) => updateArgument(index, next)}
 						onDelete={args.length > 2 ? () => deleteArgument(index) : undefined}

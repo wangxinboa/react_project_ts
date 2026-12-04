@@ -22,3 +22,20 @@
 .ant-form-item-control-input-content {
 	min-width: 0;
 }
+
+/* 紧凑条件属性行：压缩 Form.Item 间距和错误提示，避免浪费空间。 */
+.compact-form-item .ant-form-item {
+	margin-bottom: 0.14rem !important;
+}
+
+.compact-form-item .ant-form-item-explain {
+	min-height: 0.14rem;
+	font-size: 0.1rem;
+	line-height: 0.14rem;
+}
+
+.compact-form-item .ant-form-item-explain-error {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}

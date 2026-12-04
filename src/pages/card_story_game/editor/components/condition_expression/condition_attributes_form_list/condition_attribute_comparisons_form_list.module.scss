@@ -1,0 +1,20 @@
+.comparisonRow {
+	display: grid;
+	grid-template-columns: 0.72rem minmax(0, 1fr) 0.24rem;
+	align-items: flex-start;
+	gap: 0.06rem;
+
+	> .comparatorFormItem,
+	> .valueFormItem {
+		min-width: 0;
+	}
+
+	.comparatorSelect {
+		width: 100%;
+	}
+}
+
+.addComparisonButton {
+	align-self: flex-start;
+	margin-bottom: 0.14rem;
+}

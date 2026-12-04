@@ -1,7 +1,8 @@
 import { memo, useCallback, useRef } from "react";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 
-import type { AttributeDefinition, CardTemplate, Formula, TagItem } from "../../../card_story_game_types/index.ts";
+import type { AttributeDefinition, CardTemplate, ConditionExpression, Formula, TagItem } from "../../../card_story_game_types/index.ts";
+import type { EditorAttributeInfo } from "../../use_editor_attribute_info.ts";
 import { FormulaOp } from "../../../card_story_game_types/index.ts";
 import ConditionExpressionDrawer from "../condition_expression/condition_expression_drawer.tsx";
 import type { ConditionExpressionDrawerHandle } from "../condition_expression/condition_expression_drawer.tsx";
@@ -13,6 +14,7 @@ interface FormulaExpressionProps {
 	attributes: AttributeDefinition[];
 	tags: TagItem[];
 	cardTemplates: CardTemplate[];
+	attributeInfo: EditorAttributeInfo;
 	value?: Formula;
 	onChange?: (value: Formula) => void;
 	onDelete?: () => void;
@@ -23,6 +25,7 @@ const FormulaExpression = memo(function FormulaExpression({
 	attributes,
 	tags,
 	cardTemplates,
+	attributeInfo,
 	value,
 	onChange,
 	onDelete,
@@ -42,7 +45,7 @@ const FormulaExpression = memo(function FormulaExpression({
 
 	const handleOpenCondition = useCallback(() => {
 		if (value?.condition) {
-			conditionDrawerRef.current?.edit();
+			conditionDrawerRef.current?.edit(value.condition);
 			return;
 		}
 
@@ -55,6 +58,15 @@ const FormulaExpression = memo(function FormulaExpression({
 		delete next.condition;
 		onChange?.(next);
 	}, [onChange, value]);
+
+	const handleSaveCondition = useCallback(
+		(condition: ConditionExpression) => {
+			if (!value) return false;
+			onChange?.({ ...value, condition });
+			return true;
+		},
+		[onChange, value],
+	);
 
 	if (!value) {
 		return <span className={style.formulaEmpty}>暂无公式</span>;
@@ -70,6 +82,7 @@ const FormulaExpression = memo(function FormulaExpression({
 							attributes={attributes}
 							tags={tags}
 							cardTemplates={cardTemplates}
+							attributeInfo={attributeInfo}
 							value={value}
 							onChange={onChange}
 							onDelete={onDelete}
@@ -114,6 +127,7 @@ const FormulaExpression = memo(function FormulaExpression({
 						attributes={attributes}
 						tags={tags}
 						cardTemplates={cardTemplates}
+						attributeInfo={attributeInfo}
 						value={value}
 						onChange={onChange}
 						onDelete={onDelete}
@@ -123,7 +137,15 @@ const FormulaExpression = memo(function FormulaExpression({
 					/>
 				</span>
 			)}
-			<ConditionExpressionDrawer ref={conditionDrawerRef} />
+			<ConditionExpressionDrawer
+				ref={conditionDrawerRef}
+				attributes={attributes}
+				tags={tags}
+				cardTemplates={cardTemplates}
+				attributeInfo={attributeInfo}
+				needTarget={false}
+				onSave={handleSaveCondition}
+			/>
 		</>
 	);
 });
