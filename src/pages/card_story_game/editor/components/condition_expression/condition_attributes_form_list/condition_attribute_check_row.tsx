@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { DeleteOutlined } from "@ant-design/icons";
 import { Button, Form, Select } from "antd";
 
-import { AttributeCheckType, AttributeType } from "../../../../card_story_game_types/index.ts";
 import type { AttributeDefinition, CardTemplate, Condition, TagItem } from "../../../../card_story_game_types/index.ts";
 
 import type { EditorAttributeInfo } from "../../../use_editor_attribute_info.ts";
@@ -36,12 +35,7 @@ const ConditionAttributeCheckRow = memo(function ConditionAttributeCheckRow({
 			const attribute = attributeInfo.attributeById[attributeId];
 			if (!attribute) return;
 
-			const type =
-				attribute.type === AttributeType.DERIVED_NUMBER
-					? AttributeCheckType.DERIVED_NUMBER
-					: AttributeCheckType.BASE_NUMBER;
-
-			form.setFieldValue(["attributes", index, "type"], type);
+			form.setFieldValue(["attributes", index, "type"], attribute.type);
 		},
 		[attributeInfo, form, index],
 	);

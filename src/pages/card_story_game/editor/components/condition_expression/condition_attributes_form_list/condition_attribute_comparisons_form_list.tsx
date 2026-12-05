@@ -60,7 +60,6 @@ const ComparisonErrorsReporter = memo(function ComparisonErrorsReporter({
 	return null;
 });
 
-
 interface AddComparisonButtonProps {
 	onAdd: (value: BaseNumberCheck) => void;
 }
@@ -74,12 +73,7 @@ const AddComparisonButton = memo(function AddComparisonButton({ onAdd }: AddComp
 	}, [onAdd]);
 
 	return (
-		<Button
-			className={style.addComparisonButton}
-			type="text"
-			icon={<PlusOutlined />}
-			onClick={handleClick}
-		>
+		<Button className={style.addComparisonButton} type="text" icon={<PlusOutlined />} onClick={handleClick}>
 			添加比较
 		</Button>
 	);
@@ -125,14 +119,16 @@ const ConditionAttributeComparisonsFormList = memo(function ConditionAttributeCo
 									attributeInfo={attributeInfo}
 								/>
 							</Form.Item>
-							<Button
-								type="text"
-								danger
-								icon={<DeleteOutlined />}
-								onClick={() => remove(field.name)}
-								title="删除比较条件"
-								aria-label="删除比较条件"
-							/>
+							{fields.length > 1 ? (
+								<Button
+									type="text"
+									danger
+									icon={<DeleteOutlined />}
+									onClick={() => remove(field.name)}
+									title="删除比较条件"
+									aria-label="删除比较条件"
+								/>
+							) : null}
 						</div>
 					))}
 

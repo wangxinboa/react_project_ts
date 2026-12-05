@@ -1,32 +1,54 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
+import type { FormInstance } from "antd";
 
+import { FormMode, isFormMode } from "../../../../../../utils/form_mode.ts";
 import { registerSearchParamKey } from "../../../../../../utils/search_params.ts";
+import type { AttributeDefinition } from "../../../../card_story_game_types/index.ts";
+import type { EditorAttributeInfo } from "../../../use_editor_attribute_info.ts";
 
-const ATTRIBUTE_DRAWER_QUERY_KEY = "attributeDrawer";
-const ATTRIBUTE_DRAWER_OPEN_VALUE = "1";
+const ATTRIBUTE_DRAWER_QUERY_KEY = "editorAttributeDrawer";
+const ATTRIBUTE_DRAWER_ID_QUERY_KEY = "editorAttributeId";
 
 registerSearchParamKey(ATTRIBUTE_DRAWER_QUERY_KEY);
+registerSearchParamKey(ATTRIBUTE_DRAWER_ID_QUERY_KEY);
 
-function isDrawerOpen(searchParams: URLSearchParams): boolean {
-	return searchParams.get(ATTRIBUTE_DRAWER_QUERY_KEY) === ATTRIBUTE_DRAWER_OPEN_VALUE;
+interface UseAttributeDrawerOptions {
+	form: FormInstance<AttributeDefinition>;
+	attributeInfo: EditorAttributeInfo;
+	nextId: number;
 }
 
-/** 属性 Drawer 的开关状态与 URL 查询参数同步。 */
-export function useAttributeDrawer() {
+function parseAttributeId(searchParams: URLSearchParams): number | null {
+	const rawId = searchParams.get(ATTRIBUTE_DRAWER_ID_QUERY_KEY);
+	if (rawId === null) return null;
+
+	const id = Number(rawId);
+	if (!Number.isInteger(id) || id <= 0) return null;
+
+	return id;
+}
+
+/** 属性 Drawer 的 URL 状态、表单初始化与操作。 */
+export function useAttributeDrawer({ form, attributeInfo, nextId }: UseAttributeDrawerOptions) {
 	const [searchParams, setSearchParams] = useSearchParams();
-	const [open, setOpen] = useState(isDrawerOpen(searchParams));
+	const requestedMode = searchParams.get(ATTRIBUTE_DRAWER_QUERY_KEY);
+	const mode = isFormMode(requestedMode) ? requestedMode : FormMode.CREATE;
+	const attributeId = parseAttributeId(searchParams);
+	const attribute = attributeId === null ? null : (attributeInfo.attributeById[attributeId] ?? null);
+	const openAttributeDrawer = isFormMode(requestedMode);
+	// 抽屉只在首次从 URL 打开时初始化一次；后续 create/edit/copy 由操作函数初始化
+	const hasInitializedDrawerRef = useRef(false);
 
-	const setDrawerOpen = useCallback(
-		(nextOpen: boolean) => {
-			setOpen(nextOpen);
-
+	const setDrawerParams = useCallback(
+		(nextMode: FormMode, nextAttributeId?: number) => {
 			const nextParams = new URLSearchParams(searchParams);
+			nextParams.set(ATTRIBUTE_DRAWER_QUERY_KEY, nextMode);
 
-			if (nextOpen) {
-				nextParams.set(ATTRIBUTE_DRAWER_QUERY_KEY, ATTRIBUTE_DRAWER_OPEN_VALUE);
+			if (nextAttributeId === undefined) {
+				nextParams.delete(ATTRIBUTE_DRAWER_ID_QUERY_KEY);
 			} else {
-				nextParams.delete(ATTRIBUTE_DRAWER_QUERY_KEY);
+				nextParams.set(ATTRIBUTE_DRAWER_ID_QUERY_KEY, String(nextAttributeId));
 			}
 
 			if (nextParams.toString() === searchParams.toString()) return;
@@ -35,5 +57,74 @@ export function useAttributeDrawer() {
 		[searchParams, setSearchParams],
 	);
 
-	return { open, setOpen: setDrawerOpen };
+	const clearDrawerParams = useCallback(() => {
+		const nextParams = new URLSearchParams(searchParams);
+		nextParams.delete(ATTRIBUTE_DRAWER_QUERY_KEY);
+		nextParams.delete(ATTRIBUTE_DRAWER_ID_QUERY_KEY);
+
+		if (nextParams.toString() === searchParams.toString()) return;
+		setSearchParams(nextParams, { replace: true });
+	}, [searchParams, setSearchParams]);
+
+	const startCreateAttribute = useCallback(() => {
+		hasInitializedDrawerRef.current = true;
+		setDrawerParams(FormMode.CREATE);
+		form.resetFields();
+		form.setFieldsValue({ id: nextId } as AttributeDefinition);
+	}, [form, nextId, setDrawerParams]);
+
+	const startEditAttribute = useCallback(
+		(nextAttribute: AttributeDefinition) => {
+			hasInitializedDrawerRef.current = true;
+			setDrawerParams(FormMode.EDIT, nextAttribute.id);
+			form.resetFields();
+			form.setFieldsValue({ ...nextAttribute });
+		},
+		[form, setDrawerParams],
+	);
+
+	const startCopyAttribute = useCallback(
+		(nextAttribute: AttributeDefinition) => {
+			hasInitializedDrawerRef.current = true;
+			setDrawerParams(FormMode.COPY, nextAttribute.id);
+			form.resetFields();
+			form.setFieldsValue({ ...nextAttribute, id: nextId });
+		},
+		[form, nextId, setDrawerParams],
+	);
+
+	const closeAttributeDrawer = useCallback(() => {
+		clearDrawerParams();
+		form.resetFields();
+	}, [clearDrawerParams, form]);
+
+	useEffect(() => {
+		if (hasInitializedDrawerRef.current || !openAttributeDrawer) return;
+
+		hasInitializedDrawerRef.current = true;
+
+		if (mode === FormMode.CREATE) {
+			form.resetFields();
+			form.setFieldsValue({ id: nextId } as AttributeDefinition);
+			return;
+		}
+
+		if (!attribute) {
+			closeAttributeDrawer();
+			return;
+		}
+
+		form.resetFields();
+		form.setFieldsValue(mode === FormMode.COPY ? { ...attribute, id: nextId } : { ...attribute });
+	}, [attribute, closeAttributeDrawer, form, mode, nextId, openAttributeDrawer]);
+
+	return {
+		openAttributeDrawer,
+		mode,
+		attribute,
+		startCreateAttribute,
+		startEditAttribute,
+		startCopyAttribute,
+		closeAttributeDrawer,
+	};
 }

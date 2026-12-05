@@ -55,10 +55,13 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 
 	const deleteArgument = useCallback(
 		(index: number) => {
-			onChange?.({
-				...value,
-				args: args.filter((_, itemIndex) => itemIndex !== index),
-			});
+			const nextArgs: Formula[] = [];
+
+			for (let i = 0; i < args.length; i++) {
+				if (i !== index) nextArgs.push(args[i]);
+			}
+
+			onChange?.({ ...value, args: nextArgs });
 		},
 		[args, onChange, value],
 	);

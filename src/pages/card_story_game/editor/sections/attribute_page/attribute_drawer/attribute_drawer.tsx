@@ -1,4 +1,4 @@
-import { forwardRef, memo, useCallback, useImperativeHandle, useMemo, useState } from "react";
+import { forwardRef, memo, useCallback, useImperativeHandle, useMemo } from "react";
 import { Button, Drawer, Form, Input, Select } from "antd";
 
 import { AttributeType, FormulaOp } from "../../../../card_story_game_types/index.ts";
@@ -8,6 +8,7 @@ import { AttributeTypeOptions } from "../attribute_type_meta.ts";
 import CustomInput from "../../../../../../components/custom_input/custom_input.tsx";
 import CustomTextArea from "../../../../../../components/custom_text_area/custom_text_area.tsx";
 import FormulaExpression from "../../../components/formula_expression/formula_expression.tsx";
+import { createFormula } from "../../../components/formula_expression/formula_op_meta.ts";
 import type { EditorAttributeInfo } from "../../../use_editor_attribute_info.ts";
 import { useAttributeDrawer } from "./use_attribute_drawer.ts";
 import style from "./attribute_drawer.module.scss";
@@ -38,14 +39,30 @@ const AttributeDrawer = memo(
 	) {
 		const [form] = Form.useForm<AttributeDefinition>();
 		const attributeType = Form.useWatch("type", form);
-		const { open, setOpen } = useAttributeDrawer();
-		const [mode, setMode] = useState<FormMode>(FormMode.CREATE);
-		const [attribute, setAttribute] = useState<AttributeDefinition | null>(null);
+		const {
+			openAttributeDrawer,
+			closeAttributeDrawer,
+			mode,
+			attribute,
+			startCreateAttribute,
+			startEditAttribute,
+			startCopyAttribute,
+		} = useAttributeDrawer({
+			form,
+			attributeInfo,
+			nextId,
+		});
 
-		const existingKeys = useMemo(
-			() => attributes.filter((item) => mode !== FormMode.EDIT || item.id !== attribute?.id).map((item) => item.key),
-			[attributes, attribute, mode],
-		);
+		const existingKeys = useMemo(() => {
+			const keys: string[] = [];
+
+			for (const item of attributes) {
+				if (mode === FormMode.EDIT && item.id === attribute?.id) continue;
+				keys.push(item.key);
+			}
+
+			return keys;
+		}, [attributes, attribute, mode]);
 
 		const title = useMemo(() => {
 			if (mode === FormMode.EDIT) {
@@ -59,16 +76,11 @@ const AttributeDrawer = memo(
 			return "新建属性";
 		}, [attribute, mode]);
 
-		const handleClose = useCallback(() => {
-			setOpen(false);
-			form.resetFields();
-		}, [form, setOpen]);
-
 		const handleTypeChange = useCallback(
 			(type: AttributeType) => {
 				if (type !== AttributeType.DERIVED_NUMBER) return;
 				if (!form.getFieldValue("formula")) {
-					form.setFieldValue("formula", { op: FormulaOp.LITERAL, value: 0 });
+					form.setFieldValue("formula", createFormula(FormulaOp.ADD));
 				}
 			},
 			[form],
@@ -87,49 +99,32 @@ const AttributeDrawer = memo(
 					accepted = finishCopy(values, attribute);
 				}
 
-				if (accepted) handleClose();
+				if (accepted) closeAttributeDrawer();
 			} catch {
 				// 字段错误由 Form.Item 展示，Drawer 保持打开
 			}
-		}, [attribute, finishCopy, finishCreate, finishEdit, form, handleClose, mode]);
+		}, [attribute, closeAttributeDrawer, finishCopy, finishCreate, finishEdit, form, mode]);
 
 		useImperativeHandle(
 			ref,
 			() => ({
-				create() {
-					setMode(FormMode.CREATE);
-					setAttribute(null);
-					setOpen(true);
-					form.setFieldsValue({ id: nextId } as AttributeDefinition);
-				},
-				edit(nextAttribute) {
-					setMode(FormMode.EDIT);
-					setAttribute(nextAttribute);
-					setOpen(true);
-					form.setFieldsValue({ ...nextAttribute });
-				},
-				copy(nextAttribute) {
-					setMode(FormMode.COPY);
-					setAttribute(nextAttribute);
-					setOpen(true);
-					form.setFieldsValue({ ...nextAttribute, id: nextId });
-				},
-				close() {
-					handleClose();
-				},
+				create: startCreateAttribute,
+				edit: startEditAttribute,
+				copy: startCopyAttribute,
+				close: closeAttributeDrawer,
 			}),
-			[form, handleClose, nextId, setOpen],
+			[closeAttributeDrawer, startCopyAttribute, startCreateAttribute, startEditAttribute],
 		);
 
 		return (
 			<Drawer
 				title={title}
-				open={open}
-				onClose={handleClose}
+				open={openAttributeDrawer}
+				onClose={closeAttributeDrawer}
 				size={680}
 				footer={
 					<div className={style.footer}>
-						<Button onClick={handleClose}>取消</Button>
+						<Button onClick={closeAttributeDrawer}>取消</Button>
 						<Button type="primary" onClick={handleConfirm}>
 							保存
 						</Button>

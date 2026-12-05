@@ -59,7 +59,15 @@ const AttributePage = memo(function AttributePage({
 
 	const handleDelete = useCallback(
 		(attribute: AttributeDefinition) => {
-			onAttributesChange((prev) => prev.filter((item) => item.id !== attribute.id));
+			onAttributesChange((prev) => {
+				const next: AttributeDefinition[] = [];
+
+				for (const item of prev) {
+					if (item.id !== attribute.id) next.push(item);
+				}
+
+				return next;
+			});
 			message.success(`已删除属性：${attribute.key}`);
 		},
 		[message, onAttributesChange],
@@ -77,7 +85,15 @@ const AttributePage = memo(function AttributePage({
 
 	const handleFinishEdit = useCallback(
 		(values: AttributeDefinition): boolean => {
-			onAttributesChange((prev) => prev.map((item) => (item.id === values.id ? values : item)));
+			onAttributesChange((prev) => {
+				const next: AttributeDefinition[] = [];
+
+				for (const item of prev) {
+					next.push(item.id === values.id ? values : item);
+				}
+
+				return next;
+			});
 			message.success("属性已保存");
 			return true;
 		},

@@ -73,10 +73,7 @@ const ConditionAttributesFormList = memo(function ConditionAttributesFormList({
 							/>
 						))}
 
-						<AddAttributeButton
-							disabled={attributeInfo.numericOptions.length === 0}
-							onAdd={add}
-						/>
+						<AddAttributeButton disabled={attributeInfo.numericOptions.length === 0} onAdd={add} />
 					</>
 				)}
 			</Form.List>
