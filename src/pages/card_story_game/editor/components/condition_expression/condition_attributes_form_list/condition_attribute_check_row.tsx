@@ -5,7 +5,7 @@ import { Button, Form, Select } from "antd";
 
 import type { AttributeDefinition, CardTemplate, Condition, TagItem } from "../../../../card_story_game_types/index.ts";
 
-import type { EditorAttributeInfo } from "../../../use_editor_attribute_info.ts";
+import type { EditorAttributeInfo } from "../../../hooks/use_editor_attribute_info.ts";
 import ConditionAttributeComparisonsFormList from "./condition_attribute_comparisons_form_list.tsx";
 import style from "./condition_attribute_check_row.module.scss";
 

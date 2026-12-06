@@ -7,7 +7,7 @@ import AttributeDrawer from "./attribute_drawer/attribute_drawer.tsx";
 import AttributeTable from "./attribute_table/attribute_table.tsx";
 import type { AttributeDrawerHandle } from "./attribute_drawer/attribute_drawer.tsx";
 import { useClientPagination } from "../../../../../hooks/use_client_pagination.ts";
-import type { EditorAttributeInfo } from "../../use_editor_attribute_info.ts";
+import type { EditorAttributeInfo } from "../../hooks/use_editor_attribute_info.ts";
 import style from "./attribute_page.module.scss";
 
 interface AttributePageProps {

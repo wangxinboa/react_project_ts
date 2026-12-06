@@ -9,7 +9,7 @@ import type {
 	ConditionExpression,
 	TagItem,
 } from "../../../card_story_game_types/index.ts";
-import type { EditorAttributeInfo } from "../../use_editor_attribute_info.ts";
+import type { EditorAttributeInfo } from "../../hooks/use_editor_attribute_info.ts";
 import { FormMode } from "../../../../../utils/form_mode.ts";
 import ConditionExpressionForm from "./condition_expression_form.tsx";
 import style from "./condition_expression_drawer.module.scss";

@@ -8,7 +8,7 @@ import type {
 	CardTemplate,
 	TagItem,
 } from "../../../../card_story_game_types/index.ts";
-import type { EditorAttributeInfo } from "../../../use_editor_attribute_info.ts";
+import type { EditorAttributeInfo } from "../../../hooks/use_editor_attribute_info.ts";
 import ConditionAttributeCheckRow from "./condition_attribute_check_row.tsx";
 import style from "./condition_attributes_form_list.module.scss";
 

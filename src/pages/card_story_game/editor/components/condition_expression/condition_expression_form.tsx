@@ -3,7 +3,7 @@ import { Form } from "antd";
 import type { FormInstance } from "antd";
 
 import type { AttributeDefinition, CardTemplate, Condition, TagItem } from "../../../card_story_game_types/index.ts";
-import type { EditorAttributeInfo } from "../../use_editor_attribute_info.ts";
+import type { EditorAttributeInfo } from "../../hooks/use_editor_attribute_info.ts";
 import CustomTextArea from "../../../../../components/custom_text_area/custom_text_area.tsx";
 import ConditionAttributesFormList from "./condition_attributes_form_list/condition_attributes_form_list.tsx";
 import style from "./condition_expression_form.module.scss";

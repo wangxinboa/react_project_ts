@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 
-import { AttributeType } from "../card_story_game_types/index.ts";
-import type { AttributeDefinition } from "../card_story_game_types/index.ts";
-import { attributeLabel } from "./sections/attribute_page/attribute_type_meta.ts";
+import { AttributeType } from "../../card_story_game_types/index.ts";
+import type { AttributeDefinition } from "../../card_story_game_types/index.ts";
+import { attributeLabel } from "../sections/attribute_page/attribute_type_meta.ts";
 
 export interface AttributeSelectOption {
 	value: number;

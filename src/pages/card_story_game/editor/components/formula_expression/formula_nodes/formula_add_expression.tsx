@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from "react";
 
 import type { AttributeDefinition, CardTemplate, Formula, TagItem } from "../../../../card_story_game_types/index.ts";
-import type { EditorAttributeInfo } from "../../../use_editor_attribute_info.ts";
+import type { EditorAttributeInfo } from "../../../hooks/use_editor_attribute_info.ts";
 import { FormulaOp } from "../../../../card_story_game_types/index.ts";
 import FormulaExpression from "../formula_expression.tsx";
 import FormulaTypeSelect from "../formula_type_select.tsx";

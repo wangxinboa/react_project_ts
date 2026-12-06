@@ -2,7 +2,7 @@ import { memo, useCallback, useRef } from "react";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 
 import type { AttributeDefinition, CardTemplate, ConditionExpression, Formula, TagItem } from "../../../card_story_game_types/index.ts";
-import type { EditorAttributeInfo } from "../../use_editor_attribute_info.ts";
+import type { EditorAttributeInfo } from "../../hooks/use_editor_attribute_info.ts";
 import { FormulaOp } from "../../../card_story_game_types/index.ts";
 import ConditionExpressionDrawer from "../condition_expression/condition_expression_drawer.tsx";
 import type { ConditionExpressionDrawerHandle } from "../condition_expression/condition_expression_drawer.tsx";
@@ -143,7 +143,6 @@ const FormulaExpression = memo(function FormulaExpression({
 				tags={tags}
 				cardTemplates={cardTemplates}
 				attributeInfo={attributeInfo}
-				needTarget={false}
 				onSave={handleSaveCondition}
 			/>
 		</>

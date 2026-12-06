@@ -6,7 +6,7 @@ import { useEditorMenu } from "./components/editor_menu/use_editor_menu.ts";
 import type { AttributeDefinition, GameConfig } from "../card_story_game_types/index.ts";
 import EditorSection from "./sections/editor_section/editor_section.tsx";
 import { serviceLoadEditorDefaultConfig } from "../../../services/editor_config.ts";
-import { useEditorAttributeInfo } from "./use_editor_attribute_info.ts";
+import { useEditorAttributeInfo } from "./hooks/use_editor_attribute_info.ts";
 import { downloadJSON } from "../../../utils/file_download.ts";
 import style from "./editor.module.scss";
 

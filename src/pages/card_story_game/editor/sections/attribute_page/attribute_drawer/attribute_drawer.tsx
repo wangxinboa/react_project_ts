@@ -9,7 +9,7 @@ import CustomInput from "../../../../../../components/custom_input/custom_input.
 import CustomTextArea from "../../../../../../components/custom_text_area/custom_text_area.tsx";
 import FormulaExpression from "../../../components/formula_expression/formula_expression.tsx";
 import { createFormula } from "../../../components/formula_expression/formula_op_meta.ts";
-import type { EditorAttributeInfo } from "../../../use_editor_attribute_info.ts";
+import type { EditorAttributeInfo } from "../../../hooks/use_editor_attribute_info.ts";
 import { useAttributeDrawer } from "./use_attribute_drawer.ts";
 import style from "./attribute_drawer.module.scss";
 

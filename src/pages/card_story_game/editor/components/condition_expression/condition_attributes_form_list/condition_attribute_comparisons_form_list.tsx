@@ -12,7 +12,7 @@ import type {
 } from "../../../../card_story_game_types/index.ts";
 import FormulaExpression from "../../formula_expression/formula_expression.tsx";
 import { createFormula } from "../../formula_expression/formula_op_meta.ts";
-import type { EditorAttributeInfo } from "../../../use_editor_attribute_info.ts";
+import type { EditorAttributeInfo } from "../../../hooks/use_editor_attribute_info.ts";
 import { NumberComparatorOptions } from "../condition_expression_meta.ts";
 import style from "./condition_attribute_comparisons_form_list.module.scss";
 
