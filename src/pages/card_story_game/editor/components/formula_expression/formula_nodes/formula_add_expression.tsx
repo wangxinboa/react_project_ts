@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from "react";
 
-import type { AttributeDefinition, CardTemplate, Formula, TagItem } from "../../../../card_story_game_types/index.ts";
-import type { EditorAttributeInfo } from "../../../hooks/use_editor_attribute_info.ts";
+import type { Formula } from "../../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { FormulaOp } from "../../../../card_story_game_types/index.ts";
 import FormulaExpression from "../formula_expression.tsx";
 import FormulaTypeSelect from "../formula_type_select.tsx";
@@ -11,10 +11,7 @@ import style from "./formula_add_expression.module.scss";
 type AddFormula = Formula & { op: typeof FormulaOp.ADD; args: Formula[] };
 
 interface FormulaAddExpressionProps {
-	attributes: AttributeDefinition[];
-	tags: TagItem[];
-	cardTemplates: CardTemplate[];
-	attributeInfo: EditorAttributeInfo;
+	sceneProfile: GameSceneProfile;
 	value: AddFormula;
 	onChange?: (value: Formula) => void;
 	onTypeChange: (op: FormulaOp) => void;
@@ -24,10 +21,7 @@ interface FormulaAddExpressionProps {
 }
 
 const FormulaAddExpression = memo(function FormulaAddExpression({
-	attributes,
-	tags,
-	cardTemplates,
-	attributeInfo,
+	sceneProfile,
 	value,
 	onChange,
 	onTypeChange,
@@ -79,10 +73,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 			{args.map((arg, index) => (
 				<React.Fragment key={index}>
 					<FormulaExpression
-						attributes={attributes}
-						tags={tags}
-						cardTemplates={cardTemplates}
-						attributeInfo={attributeInfo}
+						sceneProfile={sceneProfile}
 						value={arg}
 						onChange={(next) => updateArgument(index, next)}
 						onDelete={args.length > 2 ? () => deleteArgument(index) : undefined}

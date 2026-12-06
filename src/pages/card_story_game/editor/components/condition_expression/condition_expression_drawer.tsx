@@ -1,15 +1,8 @@
 import { forwardRef, memo, useCallback, useImperativeHandle, useState } from "react";
 import { Button, Drawer, Form } from "antd";
 
-import { TargetCardType } from "../../../card_story_game_types/index.ts";
-import type {
-	AttributeDefinition,
-	CardTemplate,
-	Condition,
-	ConditionExpression,
-	TagItem,
-} from "../../../card_story_game_types/index.ts";
-import type { EditorAttributeInfo } from "../../hooks/use_editor_attribute_info.ts";
+import type { Condition, ConditionExpression } from "../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { FormMode } from "../../../../../utils/form_mode.ts";
 import ConditionExpressionForm from "./condition_expression_form.tsx";
 import style from "./condition_expression_drawer.module.scss";
@@ -21,18 +14,14 @@ export interface ConditionExpressionDrawerHandle {
 }
 
 interface ConditionExpressionDrawerProps {
-	attributes: AttributeDefinition[];
-	tags: TagItem[];
-	cardTemplates: CardTemplate[];
-	attributeInfo: EditorAttributeInfo;
-	needTarget?: boolean;
+	sceneProfile: GameSceneProfile;
 	onSave: (condition: ConditionExpression) => boolean;
 }
 
 /** 条件编辑 Drawer；第一轮只编辑 desc 和数值属性条件。 */
 const ConditionExpressionDrawer = memo(
 	forwardRef<ConditionExpressionDrawerHandle, ConditionExpressionDrawerProps>(function ConditionExpressionDrawer(
-		{ attributes, tags, cardTemplates, attributeInfo, needTarget = false, onSave },
+		{ sceneProfile, onSave },
 		ref,
 	) {
 		const [form] = Form.useForm<Condition>();
@@ -53,19 +42,13 @@ const ConditionExpressionDrawer = memo(
 				return;
 			}
 
-			const values = form.getFieldsValue(true) as Condition;
+			const values = form.getFieldsValue() as Condition;
 			const condition: Condition = { ...values };
-
-			if (needTarget) {
-				condition.target = values.target ?? { card: TargetCardType.SOURCE_CARD };
-			} else {
-				delete condition.target;
-			}
 
 			if (onSave(condition)) {
 				handleClose();
 			}
-		}, [form, handleClose, needTarget, onSave]);
+		}, [form, handleClose, onSave]);
 
 		useImperativeHandle(
 			ref,
@@ -102,14 +85,7 @@ const ConditionExpressionDrawer = memo(
 					</div>
 				}
 			>
-				<ConditionExpressionForm
-					form={form}
-					attributes={attributes}
-					tags={tags}
-					cardTemplates={cardTemplates}
-					attributeInfo={attributeInfo}
-					needTarget={needTarget}
-				/>
+				<ConditionExpressionForm form={form} sceneProfile={sceneProfile} />
 			</Drawer>
 		);
 	}),

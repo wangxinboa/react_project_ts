@@ -2,7 +2,7 @@ import { forwardRef, memo, useCallback, useImperativeHandle, useMemo } from "rea
 import { Button, Drawer, Form, Input, Select } from "antd";
 
 import { AttributeType, FormulaOp } from "../../../../card_story_game_types/index.ts";
-import type { AttributeDefinition, CardTemplate, TagItem } from "../../../../card_story_game_types/index.ts";
+import type { AttributeDefinition } from "../../../../card_story_game_types/index.ts";
 import { FormMode } from "../../../../../../utils/form_mode.ts";
 import { AttributeTypeOptions } from "../attribute_type_meta.ts";
 import CustomInput from "../../../../../../components/custom_input/custom_input.tsx";
@@ -10,6 +10,8 @@ import CustomTextArea from "../../../../../../components/custom_text_area/custom
 import FormulaExpression from "../../../components/formula_expression/formula_expression.tsx";
 import { createFormula } from "../../../components/formula_expression/formula_op_meta.ts";
 import type { EditorAttributeInfo } from "../../../hooks/use_editor_attribute_info.ts";
+import { GameScene } from "../../../hooks/use_game_scene_profiles/game_scene.ts";
+import type { GameSceneProfileMap } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { useAttributeDrawer } from "./use_attribute_drawer.ts";
 import style from "./attribute_drawer.module.scss";
 
@@ -21,11 +23,9 @@ export interface AttributeDrawerHandle {
 }
 
 interface AttributeDrawerProps {
-	attributes: AttributeDefinition[];
-	allTags: TagItem[];
-	cardTemplates: CardTemplate[];
 	nextId: number;
 	attributeInfo: EditorAttributeInfo;
+	sceneProfiles: GameSceneProfileMap;
 	finishCreate: (values: AttributeDefinition) => boolean;
 	finishCopy: (values: AttributeDefinition, attribute: AttributeDefinition) => boolean;
 	finishEdit: (values: AttributeDefinition, attribute: AttributeDefinition) => boolean;
@@ -34,10 +34,11 @@ interface AttributeDrawerProps {
 /** 新建 / 编辑 / 复制属性抽屉。 */
 const AttributeDrawer = memo(
 	forwardRef<AttributeDrawerHandle, AttributeDrawerProps>(function AttributeDrawer(
-		{ attributes, allTags, cardTemplates, nextId, attributeInfo, finishCreate, finishCopy, finishEdit },
+		{ nextId, attributeInfo, sceneProfiles, finishCreate, finishCopy, finishEdit },
 		ref,
 	) {
 		const [form] = Form.useForm<AttributeDefinition>();
+		const attributes = attributeInfo.attributes;
 		const attributeType = Form.useWatch("type", form);
 		const {
 			openAttributeDrawer,
@@ -56,7 +57,8 @@ const AttributeDrawer = memo(
 		const existingKeys = useMemo(() => {
 			const keys: string[] = [];
 
-			for (const item of attributes) {
+			for (let i = 0; i < attributes.length; i++) {
+				const item = attributes[i];
 				if (mode === FormMode.EDIT && item.id === attribute?.id) continue;
 				keys.push(item.key);
 			}
@@ -168,12 +170,7 @@ const AttributeDrawer = memo(
 
 					{attributeType === AttributeType.DERIVED_NUMBER && (
 						<Form.Item name="formula" label="formula" rules={[{ required: true, message: "派生属性必须提供 formula" }]}>
-							<FormulaExpression
-								attributes={attributes}
-								tags={allTags}
-								cardTemplates={cardTemplates}
-								attributeInfo={attributeInfo}
-							/>
+							<FormulaExpression sceneProfile={sceneProfiles[GameScene.DERIVED_ATTRIBUTE]} />
 						</Form.Item>
 					)}
 

@@ -7,6 +7,7 @@ import type { AttributeDefinition, GameConfig } from "../card_story_game_types/i
 import EditorSection from "./sections/editor_section/editor_section.tsx";
 import { serviceLoadEditorDefaultConfig } from "../../../services/editor_config.ts";
 import { useEditorAttributeInfo } from "./hooks/use_editor_attribute_info.ts";
+import { useGameSceneProfiles } from "./hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { downloadJSON } from "../../../utils/file_download.ts";
 import style from "./editor.module.scss";
 
@@ -15,6 +16,7 @@ const Editor = memo(function Editor() {
 	const { activeKey, pageTitle, handleMenuChange } = useEditorMenu();
 	const [config, setConfig] = useState<GameConfig | null>(null);
 	const attributeInfo = useEditorAttributeInfo(config?.allAttributes ?? []);
+	const sceneProfiles = useGameSceneProfiles(attributeInfo);
 
 	const handleAttributesChange = useCallback(
 		(updater: (prev: AttributeDefinition[]) => AttributeDefinition[]) => {
@@ -70,6 +72,7 @@ const Editor = memo(function Editor() {
 						pageTitle={pageTitle}
 						config={config}
 						attributeInfo={attributeInfo}
+						sceneProfiles={sceneProfiles}
 						onAttributesChange={handleAttributesChange}
 					/>
 				</main>

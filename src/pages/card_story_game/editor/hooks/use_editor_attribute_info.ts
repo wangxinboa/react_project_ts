@@ -11,8 +11,8 @@ export interface AttributeSelectOption {
 }
 
 export interface EditorAttributeInfo {
+	attributes: AttributeDefinition[];
 	allOptions: AttributeSelectOption[];
-	numericOptions: AttributeSelectOption[];
 	baseNumberOptions: AttributeSelectOption[];
 	derivedNumberOptions: AttributeSelectOption[];
 	cardRefOptions: AttributeSelectOption[];
@@ -31,7 +31,8 @@ export function useEditorAttributeInfo(attributes: AttributeDefinition[]): Edito
 		const relationshipNumberOptions: AttributeSelectOption[] = [];
 		const attributeById: Record<number, AttributeDefinition> = {};
 
-		for (const attribute of attributes) {
+		for (let i = 0; i < attributes.length; i++) {
+			const attribute = attributes[i];
 			const option: AttributeSelectOption = {
 				value: attribute.id,
 				label: attributeLabel(attribute),
@@ -58,16 +59,21 @@ export function useEditorAttributeInfo(attributes: AttributeDefinition[]): Edito
 			}
 		}
 
-		const numericOptions = [...baseNumberOptions, ...derivedNumberOptions];
 
 		return {
-			allOptions: [...numericOptions, ...cardRefOptions, ...cardRefListOptions, ...relationshipNumberOptions],
-			numericOptions,
+			attributes,
+			allOptions: [
+				...baseNumberOptions,
+				...derivedNumberOptions,
+				...cardRefOptions,
+				...cardRefListOptions,
+				...relationshipNumberOptions,
+			],
 			baseNumberOptions,
 			derivedNumberOptions,
+			relationshipNumberOptions,
 			cardRefOptions,
 			cardRefListOptions,
-			relationshipNumberOptions,
 			attributeById,
 		};
 	}, [attributes]);

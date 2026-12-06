@@ -4,24 +4,16 @@ import { DeleteOutlined, PlusOutlined } from "@ant-design/icons";
 import { Button, Form, Select } from "antd";
 
 import { FormulaOp, NumberComparator } from "../../../../card_story_game_types/index.ts";
-import type {
-	AttributeDefinition,
-	BaseNumberCheck,
-	CardTemplate,
-	TagItem,
-} from "../../../../card_story_game_types/index.ts";
+import type { BaseNumberCheck } from "../../../../card_story_game_types/index.ts";
 import FormulaExpression from "../../formula_expression/formula_expression.tsx";
 import { createFormula } from "../../formula_expression/formula_op_meta.ts";
-import type { EditorAttributeInfo } from "../../../hooks/use_editor_attribute_info.ts";
+import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { NumberComparatorOptions } from "../condition_expression_meta.ts";
 import style from "./condition_attribute_comparisons_form_list.module.scss";
 
 interface ConditionAttributeComparisonsFormListProps {
 	index: number;
-	attributes: AttributeDefinition[];
-	tags: TagItem[];
-	cardTemplates: CardTemplate[];
-	attributeInfo: EditorAttributeInfo;
+	sceneProfile: GameSceneProfile;
 	onErrorsChange?: (errors: ReactNode[]) => void;
 }
 
@@ -47,8 +39,8 @@ const ComparisonErrorsReporter = memo(function ComparisonErrorsReporter({
 }: ComparisonErrorsReporterProps) {
 	const previousErrorsKeyRef = useRef("");
 	let errorsKey = "";
-	for (const error of errors) {
-		errorsKey += `${String(error)}\n`;
+	for (let i = 0; i < errors.length; i++) {
+		errorsKey += `${String(errors[i])}\n`;
 	}
 
 	useEffect(() => {
@@ -81,10 +73,7 @@ const AddComparisonButton = memo(function AddComparisonButton({ onAdd }: AddComp
 
 const ConditionAttributeComparisonsFormList = memo(function ConditionAttributeComparisonsFormList({
 	index,
-	attributes,
-	tags,
-	cardTemplates,
-	attributeInfo,
+	sceneProfile,
 	onErrorsChange,
 }: ConditionAttributeComparisonsFormListProps) {
 	return (
@@ -112,12 +101,7 @@ const ConditionAttributeComparisonsFormList = memo(function ConditionAttributeCo
 								name={[field.name, "value"]}
 								rules={[{ required: true, message: "请选择数值" }]}
 							>
-								<FormulaExpression
-									attributes={attributes}
-									tags={tags}
-									cardTemplates={cardTemplates}
-									attributeInfo={attributeInfo}
-								/>
+								<FormulaExpression sceneProfile={sceneProfile} />
 							</Form.Item>
 							{fields.length > 1 ? (
 								<Button

@@ -1,8 +1,8 @@
 import { memo, useCallback, useRef } from "react";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 
-import type { AttributeDefinition, CardTemplate, ConditionExpression, Formula, TagItem } from "../../../card_story_game_types/index.ts";
-import type { EditorAttributeInfo } from "../../hooks/use_editor_attribute_info.ts";
+import type { ConditionExpression, Formula } from "../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { FormulaOp } from "../../../card_story_game_types/index.ts";
 import ConditionExpressionDrawer from "../condition_expression/condition_expression_drawer.tsx";
 import type { ConditionExpressionDrawerHandle } from "../condition_expression/condition_expression_drawer.tsx";
@@ -11,10 +11,7 @@ import { createFormula } from "./formula_op_meta.ts";
 import style from "./formula_expression.module.scss";
 
 interface FormulaExpressionProps {
-	attributes: AttributeDefinition[];
-	tags: TagItem[];
-	cardTemplates: CardTemplate[];
-	attributeInfo: EditorAttributeInfo;
+	sceneProfile: GameSceneProfile;
 	value?: Formula;
 	onChange?: (value: Formula) => void;
 	onDelete?: () => void;
@@ -22,10 +19,7 @@ interface FormulaExpressionProps {
 
 /** 公式表达式入口；条件当前只展示空骨架。 */
 const FormulaExpression = memo(function FormulaExpression({
-	attributes,
-	tags,
-	cardTemplates,
-	attributeInfo,
+	sceneProfile,
 	value,
 	onChange,
 	onDelete,
@@ -79,10 +73,7 @@ const FormulaExpression = memo(function FormulaExpression({
 					<span className={style.formulaConditionHeader}>
 						<span className={style.formulaNodeOpenBracket}>[</span>
 						<FormulaExpressionNode
-							attributes={attributes}
-							tags={tags}
-							cardTemplates={cardTemplates}
-							attributeInfo={attributeInfo}
+							sceneProfile={sceneProfile}
 							value={value}
 							onChange={onChange}
 							onDelete={onDelete}
@@ -124,10 +115,7 @@ const FormulaExpression = memo(function FormulaExpression({
 			) : (
 				<span className={style.formulaNode}>
 					<FormulaExpressionNode
-						attributes={attributes}
-						tags={tags}
-						cardTemplates={cardTemplates}
-						attributeInfo={attributeInfo}
+						sceneProfile={sceneProfile}
 						value={value}
 						onChange={onChange}
 						onDelete={onDelete}
@@ -137,14 +125,7 @@ const FormulaExpression = memo(function FormulaExpression({
 					/>
 				</span>
 			)}
-			<ConditionExpressionDrawer
-				ref={conditionDrawerRef}
-				attributes={attributes}
-				tags={tags}
-				cardTemplates={cardTemplates}
-				attributeInfo={attributeInfo}
-				onSave={handleSaveCondition}
-			/>
+			<ConditionExpressionDrawer ref={conditionDrawerRef} sceneProfile={sceneProfile} onSave={handleSaveCondition} />
 		</>
 	);
 });

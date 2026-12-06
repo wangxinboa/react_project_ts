@@ -2,24 +2,14 @@ import { memo, useCallback } from "react";
 import { PlusOutlined } from "@ant-design/icons";
 import { Button, Form } from "antd";
 
-import type {
-	AttributeCheck,
-	AttributeDefinition,
-	CardTemplate,
-	TagItem,
-} from "../../../../card_story_game_types/index.ts";
-import type { EditorAttributeInfo } from "../../../hooks/use_editor_attribute_info.ts";
+import type { AttributeCheck } from "../../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionAttributeCheckRow from "./condition_attribute_check_row.tsx";
 import style from "./condition_attributes_form_list.module.scss";
 
 interface ConditionAttributesFormListProps {
-	attributes: AttributeDefinition[];
-	tags: TagItem[];
-	cardTemplates: CardTemplate[];
-	attributeInfo: EditorAttributeInfo;
+	sceneProfile: GameSceneProfile;
 }
-
-/** 条件的属性检查列表：草稿选择、Form.List 和增删逻辑。 */
 
 interface AddAttributeButtonProps {
 	disabled: boolean;
@@ -44,11 +34,9 @@ const AddAttributeButton = memo(function AddAttributeButton({ disabled, onAdd }:
 	);
 });
 
+/** 条件的属性检查列表：Form.List 和增删逻辑。 */
 const ConditionAttributesFormList = memo(function ConditionAttributesFormList({
-	attributes,
-	tags,
-	cardTemplates,
-	attributeInfo,
+	sceneProfile,
 }: ConditionAttributesFormListProps) {
 	return (
 		<div className={style.attributeSection}>
@@ -65,15 +53,12 @@ const ConditionAttributesFormList = memo(function ConditionAttributesFormList({
 							<ConditionAttributeCheckRow
 								key={field.key}
 								index={field.name}
-								attributes={attributes}
-								tags={tags}
-								cardTemplates={cardTemplates}
-								attributeInfo={attributeInfo}
+								sceneProfile={sceneProfile}
 								onRemove={() => remove(field.name)}
 							/>
 						))}
 
-						<AddAttributeButton disabled={attributeInfo.numericOptions.length === 0} onAdd={add} />
+						<AddAttributeButton disabled={sceneProfile.attributeOptions.length === 0} onAdd={add} />
 					</>
 				)}
 			</Form.List>

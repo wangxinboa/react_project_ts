@@ -1,24 +1,16 @@
 import { memo } from "react";
 
-import type {
-	AttributeDefinition,
-	CardTemplate,
-	Formula,
-	TagItem,
-} from "../../../card_story_game_types/index.ts";
+import type { Formula } from "../../../card_story_game_types/index.ts";
 import { FormulaOp } from "../../../card_story_game_types/index.ts";
 import FormulaAddExpression from "./formula_nodes/formula_add_expression.tsx";
 import FormulaLiteralExpression from "./formula_nodes/formula_literal_expression.tsx";
 import FormulaTypeSelect from "./formula_type_select.tsx";
 import { FormulaOpLabel } from "./formula_op_meta.ts";
-import type { EditorAttributeInfo } from "../../hooks/use_editor_attribute_info.ts";
+import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import style from "./formula_expression.module.scss";
 
 interface FormulaExpressionNodeProps {
-	attributes: AttributeDefinition[];
-	tags: TagItem[];
-	cardTemplates: CardTemplate[];
-	attributeInfo: EditorAttributeInfo;
+	sceneProfile: GameSceneProfile;
 	value: Formula;
 	onChange?: (value: Formula) => void;
 	onDelete?: () => void;
@@ -29,10 +21,7 @@ interface FormulaExpressionNodeProps {
 
 /** 根据公式 op 渲染对应节点。 */
 const FormulaExpressionNode = memo(function FormulaExpressionNode({
-	attributes,
-	tags,
-	cardTemplates,
-	attributeInfo,
+	sceneProfile,
 	value,
 	onChange,
 	onDelete,
@@ -55,16 +44,13 @@ const FormulaExpressionNode = memo(function FormulaExpressionNode({
 		case FormulaOp.ADD:
 			return (
 				<FormulaAddExpression
-					attributes={attributes}
-					tags={tags}
-					cardTemplates={cardTemplates}
+					sceneProfile={sceneProfile}
 					value={value as Formula & { op: typeof FormulaOp.ADD; args: Formula[] }}
 					onChange={onChange}
 					onTypeChange={onTypeChange}
 					onDelete={onDelete}
 					hasCondition={hasCondition}
 					onConditionClick={onConditionClick}
-					attributeInfo={attributeInfo}
 				/>
 			);
 		default:

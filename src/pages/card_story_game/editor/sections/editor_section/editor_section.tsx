@@ -4,6 +4,7 @@ import type { AttributeDefinition, GameConfig } from "../../../card_story_game_t
 import { EditorMenuKey } from "../../components/editor_menu/editor_menu_meta.ts";
 import AttributePage from "../attribute_page/attribute_page.tsx";
 import type { EditorAttributeInfo } from "../../hooks/use_editor_attribute_info.ts";
+import type { GameSceneProfileMap } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import style from "./editor_section.module.scss";
 
 interface EmptySectionProps {
@@ -25,6 +26,7 @@ interface EditorSectionProps {
 	pageTitle: string;
 	config: GameConfig | null;
 	attributeInfo: EditorAttributeInfo;
+	sceneProfiles: GameSceneProfileMap;
 	onAttributesChange: (updater: (prev: AttributeDefinition[]) => AttributeDefinition[]) => void;
 }
 
@@ -34,6 +36,7 @@ const EditorSection = memo(function EditorSection({
 	pageTitle,
 	config,
 	attributeInfo,
+	sceneProfiles,
 	onAttributesChange,
 }: EditorSectionProps) {
 	switch (activeKey) {
@@ -41,10 +44,8 @@ const EditorSection = memo(function EditorSection({
 			if (!config) return <EmptySection title="配置未加载" />;
 			return (
 				<AttributePage
-					attributes={config.allAttributes}
-					allTags={config.allTags}
-					cardTemplates={config.cardTemplates}
 					attributeInfo={attributeInfo}
+					sceneProfiles={sceneProfiles}
 					onAttributesChange={onAttributesChange}
 				/>
 			);
