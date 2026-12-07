@@ -15,7 +15,22 @@
 	}
 }
 
-.addComparisonButton {
-	align-self: flex-start;
+.addComparisonFooter {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
 	margin-bottom: 0.14rem;
+
+	> .addComparisonButton {
+		align-self: flex-start;
+	}
+
+	> .comparisonErrors {
+		position: absolute;
+		top: 100%;
+		color: #f87171;
+		font-size: 0.1rem;
+		line-height: 0.14rem;
+	}
 }

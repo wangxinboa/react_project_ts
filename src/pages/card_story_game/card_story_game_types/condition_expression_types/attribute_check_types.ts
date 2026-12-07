@@ -1,4 +1,3 @@
-import type { NumberExpression } from "../formula_types.ts";
 import type { TargetRef } from "../target_types/target_ref.ts";
 import type { BaseNumberCheck } from "./base_number_check_types.ts";
 import type { ConditionExpression } from "./condition_expression_types.ts";
@@ -66,12 +65,8 @@ export type CardRefListAttributeCheck = AttributeExistenceFields & {
 	/** cardRefList 引用卡匹配；condition 内用 referencedCard 指向当前引用卡 */
 	refListsMatch?: {
 		condition?: ConditionExpression;
-		/** 匹配数量下限；未写 count 时生效 */
-		min?: NumberExpression;
-		/** 匹配数量上限；未写 count 时生效 */
-		max?: NumberExpression;
-		/** 精确匹配数量；求值后 floor 且非负，优先于 min/max */
-		count?: NumberExpression;
+		/** 实际匹配数量需要满足的数值比较 */
+		comparisons?: BaseNumberCheck[];
 	};
 };
 

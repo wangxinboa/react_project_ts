@@ -59,7 +59,6 @@ export function useEditorAttributeInfo(attributes: AttributeDefinition[]): Edito
 			}
 		}
 
-
 		return {
 			attributes,
 			allOptions: [

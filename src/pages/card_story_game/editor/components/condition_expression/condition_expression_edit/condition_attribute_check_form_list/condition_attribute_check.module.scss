@@ -1,5 +1,4 @@
 .attributeRow {
-	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) 0.34rem;
 	align-items: flex-start;
@@ -12,19 +11,6 @@
 		/* attributeSelect 位于 antd Form.Item 包装层内，这里有意使用后代选择器 */
 		.attributeSelect {
 			width: 100%;
-		}
-
-		> .attributeRowErrors {
-			position: absolute;
-			left: 0;
-			bottom: 0;
-			padding-left: 0.04rem;
-			color: #f87171;
-			font-size: 0.1rem;
-			line-height: 0.14rem;
-			overflow: hidden;
-			white-space: nowrap;
-			text-overflow: ellipsis;
 		}
 	}
 

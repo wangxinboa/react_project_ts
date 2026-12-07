@@ -1,31 +1,28 @@
-import { memo, useCallback, useState } from "react";
-import type { ReactNode } from "react";
+import { memo, useCallback } from "react";
 import { DeleteOutlined } from "@ant-design/icons";
 import { Button, Form, Select } from "antd";
 
-import { AttributeType } from "../../../../card_story_game_types/index.ts";
-import type { Condition } from "../../../../card_story_game_types/index.ts";
-import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import ConditionAttributeComparisonsFormList from "./condition_attribute_comparisons_form_list.tsx";
-import ConditionAttributePlaceholder from "./condition_attribute_placeholder/condition_attribute_placeholder.tsx";
-import style from "./condition_attribute_check_row.module.scss";
+import { AttributeType } from "../../../../../card_story_game_types/index.ts";
+import type { Condition } from "../../../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
+import ConditionAttributeCheckCategory from "./condition_attribute_check_categories/condition_attribute_check_category.tsx";
+import style from "./condition_attribute_check.module.scss";
 
-interface ConditionAttributeCheckRowProps {
+interface ConditionAttributeCheckProps {
 	index: number;
 	sceneProfile: GameSceneProfile;
 	onRemove: () => void;
 }
 
-const ConditionAttributeCheckRow = memo(function ConditionAttributeCheckRow({
+const ConditionAttributeCheck = memo(function ConditionAttributeCheck({
 	index,
 	sceneProfile,
 	onRemove,
-}: ConditionAttributeCheckRowProps) {
+}: ConditionAttributeCheckProps) {
 	const form = Form.useFormInstance<Condition>();
 	const selectedAttributeId = Form.useWatch(["attributes", index, "attributeId"], form);
 	const selectedAttribute = selectedAttributeId ? sceneProfile.attributeById[selectedAttributeId] : undefined;
 	const attributeType = selectedAttribute?.type;
-	const [comparisonErrors, setComparisonErrors] = useState<ReactNode[]>([]);
 
 	const handleAttributeChange = useCallback(
 		(attributeId?: number) => {
@@ -35,6 +32,12 @@ const ConditionAttributeCheckRow = memo(function ConditionAttributeCheckRow({
 			if (!attribute) return;
 
 			form.setFieldValue(["attributes", index, "type"], attribute.type);
+
+			if (attribute.type !== AttributeType.CARD_REF_LIST) return;
+
+			if (form.getFieldValue(["attributes", index, "refListsMatch"]) === undefined) {
+				form.setFieldValue(["attributes", index, "refListsMatch"], {});
+			}
 		},
 		[form, index, sceneProfile.attributeById],
 	);
@@ -52,25 +55,14 @@ const ConditionAttributeCheckRow = memo(function ConditionAttributeCheckRow({
 					/>
 				</Form.Item>
 
-				{comparisonErrors.length > 0 ? (
-					<div className={style.attributeRowErrors}>
-						{comparisonErrors.map((error, errorIndex) => (
-							<div key={errorIndex}>{error}</div>
-						))}
-					</div>
-				) : null}
 			</div>
 
 			<div className={style.attributeComparisons}>
-				{attributeType === AttributeType.CARD_REF || attributeType === AttributeType.CARD_REF_LIST ? (
-					<ConditionAttributePlaceholder attributeType={attributeType} />
-				) : (
-					<ConditionAttributeComparisonsFormList
-						index={index}
-						sceneProfile={sceneProfile}
-						onErrorsChange={setComparisonErrors}
-					/>
-				)}
+				<ConditionAttributeCheckCategory
+					index={index}
+					attributeType={attributeType}
+					sceneProfile={sceneProfile}
+				/>
 			</div>
 			<Button
 				type="text"
@@ -84,4 +76,4 @@ const ConditionAttributeCheckRow = memo(function ConditionAttributeCheckRow({
 	);
 });
 
-export default ConditionAttributeCheckRow;
+export default ConditionAttributeCheck;

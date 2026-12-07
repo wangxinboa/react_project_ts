@@ -1,0 +1,42 @@
+.refListsMatch {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.conditionItem {
+	min-width: 0;
+}
+
+.conditionField {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.04rem;
+	min-width: 0;
+
+	> .conditionLabel {
+		color: #8a8276;
+		font-size: 0.1rem;
+		line-height: 0.14rem;
+	}
+
+	> .conditionPreview {
+		flex: 1;
+		min-width: 0;
+		min-height: 0.14rem;
+	}
+}
+
+.quantityField {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+
+	> .quantityLabel {
+		color: #8a8276;
+		font-size: 0.1rem;
+		line-height: 0.14rem;
+		margin-bottom: 14px;
+	}
+}

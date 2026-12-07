@@ -2,21 +2,23 @@ import { memo } from "react";
 import { Form } from "antd";
 import type { FormInstance } from "antd";
 
-import type { Condition } from "../../../card_story_game_types/index.ts";
-import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import CustomTextArea from "../../../../../components/custom_text_area/custom_text_area.tsx";
-import ConditionAttributesFormList from "./condition_attributes_form_list/condition_attributes_form_list.tsx";
+import type { Condition } from "../../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
+import CustomTextArea from "../../../../../../components/custom_text_area/custom_text_area.tsx";
+import ConditionAttributeCheckFormList from "./condition_attribute_check_form_list/condition_attribute_check_form_list.tsx";
 import style from "./condition_expression_form.module.scss";
 
 interface ConditionExpressionFormProps {
 	form: FormInstance<Condition>;
 	sceneProfile: GameSceneProfile;
+	targetDescription?: string;
 }
 
 /** 条件表单根组件；第一轮只支持叶子条件和数值属性。 */
 const ConditionExpressionForm = memo(function ConditionExpressionForm({
 	form,
 	sceneProfile,
+	targetDescription,
 }: ConditionExpressionFormProps) {
 	return (
 		<Form<Condition>
@@ -32,14 +34,14 @@ const ConditionExpressionForm = memo(function ConditionExpressionForm({
 				<CustomTextArea rows={3} placeholder="给编辑者看的条件说明" />
 			</Form.Item>
 
-			{sceneProfile.targetDescription ? (
+			{targetDescription || sceneProfile.targetDescription ? (
 				<Form.Item label="目标">
-					<span className={style.targetPlaceholder}>{sceneProfile.targetDescription}</span>
+					<span className={style.targetPlaceholder}>{targetDescription ?? sceneProfile.targetDescription}</span>
 				</Form.Item>
 			) : null}
 
 			<Form.Item label="属性条件">
-				<ConditionAttributesFormList sceneProfile={sceneProfile} />
+				<ConditionAttributeCheckFormList sceneProfile={sceneProfile} />
 			</Form.Item>
 		</Form>
 	);

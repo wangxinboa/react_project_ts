@@ -33,7 +33,7 @@ export interface TargetRef {
 ```ts
 { type: "baseNumber", attributeId: 3, gt: 0 }
 { type: "cardRef", attributeId: 21, refValueExists: false }
-{ type: "cardRefList", attributeId: 22, refListsMatch: { count: 0 } }
+{ type: "cardRefList", attributeId: 22, refListsMatch: { comparisons: [] } }
 ```
 
 `type: "cardRef"` / `type: "cardRefList"` 属于 `AttributeCheck`，不属于 `TargetRef`。
@@ -274,13 +274,16 @@ Formula 节点的 condition 使用与所在环境相同的 Condition 上下文�
     {
       "attributeId": 22,
       "refListsMatch": {
-        "match": [
+        "condition": {
+          "target": { "card": "referencedCard" },
+          "hasTag": 12
+        },
+        "comparisons": [
           {
-            "target": { "card": "referencedCard" },
-            "hasTag": 12
+            "comparator": "eq",
+            "value": { "op": "literal", "value": 0 }
           }
-        ],
-        "count": 0
+        ]
       }
     }
   ]

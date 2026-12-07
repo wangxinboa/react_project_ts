@@ -1,1 +1,92 @@
-{}
+{
+  "allAttributes": [
+    {
+      "id": 1,
+      "key": "life",
+      "type": "baseNumber",
+      "label": "生命力"
+    },
+    {
+      "id": 2,
+      "key": "formula_test",
+      "type": "derivedNumber",
+      "label": "公式测试",
+      "desc": "用于测试复杂公式结构的默认配置数据",
+      "formula": {
+        "op": "add",
+        "args": [
+          {
+            "op": "literal",
+            "value": 0,
+            "condition": {}
+          },
+          {
+            "condition": {},
+            "op": "add",
+            "args": [
+              {
+                "op": "literal",
+                "value": 0
+              },
+              {
+                "op": "literal",
+                "value": 0
+              },
+              {
+                "op": "literal",
+                "value": 0
+              },
+              {
+                "op": "literal",
+                "value": 0
+              },
+              {
+                "op": "literal",
+                "value": 0
+              },
+              {
+                "op": "literal",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "op": "literal",
+            "value": 0
+          },
+          {
+            "op": "literal",
+            "value": 0
+          },
+          {
+            "op": "literal",
+            "value": 0
+          },
+          {
+            "op": "literal",
+            "value": 0
+          }
+        ],
+        "condition": {}
+      }
+    },
+    {
+      "id": 3,
+      "key": "affection",
+      "type": "relationshipNumber",
+      "label": "好感度"
+    },
+    {
+      "id": 4,
+      "key": "best_friend",
+      "type": "cardRef",
+      "label": "挚友"
+    },
+    {
+      "id": 5,
+      "key": "friend_list",
+      "type": "cardRefList",
+      "label": "朋友列表"
+    }
+  ]
+}

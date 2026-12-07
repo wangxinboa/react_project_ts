@@ -28,7 +28,7 @@
 - 动态计算使用 `FormulaNode`。
 - Formula 内部的 `args`、`clamp`、`normalize` 等统一使用 `Formula`；常量使用 `literal`。
 - 支持 `literal / numberAttributeValue / floor / abs / add / sub / mul / div / clamp / normalize / refListsAttributeCount / refListsAttributeSum / select`。
-- Condition 的数字比较、ActionSlot 数量、NpcBehavior 间隔、refListsMatch 数量、changeAttributes 中 baseNumber 的 add/sub/set 都使用 `NumberExpression`。
+- Condition 的数字比较、ActionSlot 数量、NpcBehavior 间隔、changeAttributes 中 baseNumber 的 add/sub/set 都使用 `NumberExpression`；refListsMatch 的数量判断使用 `BaseNumberCheck[]`。
 
 ## 地点关系
 

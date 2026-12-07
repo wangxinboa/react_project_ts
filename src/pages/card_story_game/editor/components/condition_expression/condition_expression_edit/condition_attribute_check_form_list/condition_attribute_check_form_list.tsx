@@ -2,12 +2,12 @@ import { memo, useCallback } from "react";
 import { PlusOutlined } from "@ant-design/icons";
 import { Button, Form } from "antd";
 
-import type { AttributeCheck } from "../../../../card_story_game_types/index.ts";
-import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import ConditionAttributeCheckRow from "./condition_attribute_check_row.tsx";
-import style from "./condition_attributes_form_list.module.scss";
+import type { AttributeCheck } from "../../../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
+import ConditionAttributeCheck from "./condition_attribute_check.tsx";
+import style from "./condition_attribute_check_form_list.module.scss";
 
-interface ConditionAttributesFormListProps {
+interface ConditionAttributeCheckFormListProps {
 	sceneProfile: GameSceneProfile;
 }
 
@@ -35,9 +35,9 @@ const AddAttributeButton = memo(function AddAttributeButton({ disabled, onAdd }:
 });
 
 /** 条件的属性检查列表：Form.List 和增删逻辑。 */
-const ConditionAttributesFormList = memo(function ConditionAttributesFormList({
+const ConditionAttributeCheckFormList = memo(function ConditionAttributeCheckFormList({
 	sceneProfile,
-}: ConditionAttributesFormListProps) {
+}: ConditionAttributeCheckFormListProps) {
 	return (
 		<div className={style.attributeSection}>
 			<Form.List name="attributes">
@@ -45,12 +45,12 @@ const ConditionAttributesFormList = memo(function ConditionAttributesFormList({
 					<>
 						<div className={style.attributeLabels}>
 							<span>属性</span>
-							<span>比较条件</span>
+							<span>属性判断</span>
 							<span />
 						</div>
 
 						{fields.map((field) => (
-							<ConditionAttributeCheckRow
+							<ConditionAttributeCheck
 								key={field.key}
 								index={field.name}
 								sceneProfile={sceneProfile}
@@ -66,4 +66,4 @@ const ConditionAttributesFormList = memo(function ConditionAttributesFormList({
 	);
 });
 
-export default ConditionAttributesFormList;
+export default ConditionAttributeCheckFormList;

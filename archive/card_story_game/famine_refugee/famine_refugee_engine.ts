@@ -572,7 +572,9 @@ function getDerivedAttributeOrder(config: FamineRefugeeConfig): number[] {
 		state.set(id, "visiting");
 		const dependencies = new Set<number>();
 		collectFormulaAttributeIds(definition.formula, dependencies);
-		for (const dependency of dependencies) {
+		const dependencyList = Array.from(dependencies);
+		for (let i = 0; i < dependencyList.length; i++) {
+			const dependency = dependencyList[i];
 			if (dependency !== id) visit(dependency);
 		}
 		state.set(id, "done");
@@ -1434,9 +1436,13 @@ function buildCardChangeEvents(before: CardSnapshot | undefined, after: CardStat
 	const events: CardChangeEvent[] = [];
 	const oldValues = before?.values ?? {};
 	const ids = new Set<number>();
-	for (const key of Object.keys(oldValues)) ids.add(Number(key));
-	for (const key of Object.keys(after.values)) ids.add(Number(key));
-	for (const id of Array.from(ids).sort((a, b) => a - b)) {
+	const oldKeys = Object.keys(oldValues);
+	const newKeys = Object.keys(after.values);
+	for (let i = 0; i < oldKeys.length; i++) ids.add(Number(oldKeys[i]));
+	for (let i = 0; i < newKeys.length; i++) ids.add(Number(newKeys[i]));
+	const sortedIds = Array.from(ids).sort((a, b) => a - b);
+	for (let i = 0; i < sortedIds.length; i++) {
+		const id = sortedIds[i];
 		const oldValue = oldValues[id];
 		const newValue = after.values[id];
 		if (sameAttributeValue(oldValue, newValue)) continue;
@@ -1451,8 +1457,16 @@ function buildCardChangeEvents(before: CardSnapshot | undefined, after: CardStat
 	}
 	const oldTags = before?.tagIds ?? new Set<number>();
 	const newTags = new Set(after.tags.map((tag) => tag.tagId));
-	for (const tagId of newTags) if (!oldTags.has(tagId)) events.push({ kind: "tagAdded", tagId });
-	for (const tagId of oldTags) if (!newTags.has(tagId)) events.push({ kind: "tagRemoved", tagId });
+	const newTagIds = Array.from(newTags);
+	const oldTagIds = Array.from(oldTags);
+	for (let i = 0; i < newTagIds.length; i++) {
+		const tagId = newTagIds[i];
+		if (!oldTags.has(tagId)) events.push({ kind: "tagAdded", tagId });
+	}
+	for (let i = 0; i < oldTagIds.length; i++) {
+		const tagId = oldTagIds[i];
+		if (!newTags.has(tagId)) events.push({ kind: "tagRemoved", tagId });
+	}
 	return events;
 }
 

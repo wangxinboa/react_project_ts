@@ -18,12 +18,9 @@ const Editor = memo(function Editor() {
 	const attributeInfo = useEditorAttributeInfo(config?.allAttributes ?? []);
 	const sceneProfiles = useGameSceneProfiles(attributeInfo);
 
-	const handleAttributesChange = useCallback(
-		(updater: (prev: AttributeDefinition[]) => AttributeDefinition[]) => {
-			setConfig((prev) => (prev ? { ...prev, allAttributes: updater(prev.allAttributes) } : prev));
-		},
-		[],
-	);
+	const handleAttributesChange = useCallback((updater: (prev: AttributeDefinition[]) => AttributeDefinition[]) => {
+		setConfig((prev) => (prev ? { ...prev, allAttributes: updater(prev.allAttributes) } : prev));
+	}, []);
 
 	const handleExportAttributes = useCallback(() => {
 		if (!config) return;
