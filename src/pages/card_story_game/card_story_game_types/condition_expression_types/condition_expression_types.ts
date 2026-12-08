@@ -83,7 +83,4 @@ export interface ConditionNot {
 }
 
 /** 条件表达式：叶子条件或逻辑组合。 */
-export type ConditionExpression =
-	| Condition
-	| ConditionGroup
-	| ConditionNot;
+export type ConditionExpression = Condition | ConditionGroup | ConditionNot;

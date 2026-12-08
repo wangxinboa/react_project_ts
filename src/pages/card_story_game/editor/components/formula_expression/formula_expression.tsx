@@ -6,7 +6,7 @@ import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_g
 import { FormulaOp } from "../../../card_story_game_types/index.ts";
 import ConditionExpressionDrawer from "../condition_expression/condition_expression_edit/condition_expression_drawer.tsx";
 import type { ConditionExpressionDrawerHandle } from "../condition_expression/condition_expression_edit/condition_expression_drawer.tsx";
-import ConditionExpressionPreview from "../condition_expression/condition_expression_display/condition_expression_preview/condition_expression_preview.tsx";
+import ConditionExpressionPreview from "../condition_expression/condition_expression_preview/condition_expression_preview.tsx";
 import FormulaExpressionNode from "./formula_expression_node.tsx";
 import { createFormula } from "./formula_op_meta.ts";
 import style from "./formula_expression.module.scss";
@@ -109,7 +109,7 @@ const FormulaExpression = memo(function FormulaExpression({
 							</span>
 							<span className={style.formulaConditionOpenParen}>(</span>
 						</span>
-						<ConditionExpressionPreview />
+						<ConditionExpressionPreview value={value.condition} />
 						<span className={style.formulaConditionCloseParen}>)</span>
 					</span>
 				</span>

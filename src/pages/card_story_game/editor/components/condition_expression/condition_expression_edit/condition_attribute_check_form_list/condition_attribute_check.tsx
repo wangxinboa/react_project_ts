@@ -1,6 +1,6 @@
 import { memo, useCallback } from "react";
 import { DeleteOutlined } from "@ant-design/icons";
-import { Button, Form, Select } from "antd";
+import { Button, Form, Input, Select } from "antd";
 
 import { AttributeType } from "../../../../../card_story_game_types/index.ts";
 import type { Condition } from "../../../../../card_story_game_types/index.ts";
@@ -44,6 +44,10 @@ const ConditionAttributeCheck = memo(function ConditionAttributeCheck({
 
 	return (
 		<div className={`${style.attributeRow} compact-form-item`}>
+			<Form.Item name={[index, "type"]} hidden>
+				<Input />
+			</Form.Item>
+
 			<div className={style.attributeField}>
 				<Form.Item name={[index, "attributeId"]} rules={[{ required: true, message: "请选择属性" }]}>
 					<Select
@@ -54,15 +58,10 @@ const ConditionAttributeCheck = memo(function ConditionAttributeCheck({
 						allowClear
 					/>
 				</Form.Item>
-
 			</div>
 
 			<div className={style.attributeComparisons}>
-				<ConditionAttributeCheckCategory
-					index={index}
-					attributeType={attributeType}
-					sceneProfile={sceneProfile}
-				/>
+				<ConditionAttributeCheckCategory index={index} attributeType={attributeType} sceneProfile={sceneProfile} />
 			</div>
 			<Button
 				type="text"

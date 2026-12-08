@@ -36,6 +36,10 @@ const ConditionExpressionDrawer = memo(
 			form.resetFields();
 		}, [form]);
 
+		const handlePrint = useCallback(() => {
+			console.log("[ConditionExpressionDrawer] 当前表单数据", JSON.stringify(form.getFieldsValue(), null, 2));
+		}, [form]);
+
 		const handleApply = useCallback(async () => {
 			try {
 				await form.validateFields();
@@ -79,6 +83,7 @@ const ConditionExpressionDrawer = memo(
 				size={680}
 				footer={
 					<div className={style.footer}>
+						<Button onClick={handlePrint}>打印</Button>
 						<Button onClick={handleClose}>取消</Button>
 						<Button type="primary" onClick={handleApply}>
 							应用条件
