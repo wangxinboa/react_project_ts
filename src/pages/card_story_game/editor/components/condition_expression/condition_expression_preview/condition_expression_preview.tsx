@@ -1,24 +1,69 @@
 import { memo } from "react";
+import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 
 import type { ConditionExpression } from "../../../../card_story_game_types/index.ts";
 import ConditionPreview from "./condition_preview.tsx";
 import style from "./condition_expression_preview.module.scss";
 
-interface ConditionExpressionPreviewProps {
-	value?: ConditionExpression;
+export interface ConditionExpressionPreviewClassNames {
+	root?: string;
+	keyword?: string;
+	paren?: string;
 }
 
-/** 条件表达式回显入口；目前只展示叶子 Condition。 */
+interface ConditionExpressionPreviewProps {
+	value?: ConditionExpression;
+	onEdit?: () => void;
+	onDelete?: () => void;
+	classNames?: ConditionExpressionPreviewClassNames;
+}
+
+/** 条件表达式回显入口，负责 condition ( ) 外框。 */
 const ConditionExpressionPreview = memo(function ConditionExpressionPreview({
 	value,
+	onEdit,
+	onDelete,
+	classNames,
 }: ConditionExpressionPreviewProps) {
-	if (!value || "kind" in value) {
+	if (!value) {
 		return null;
 	}
 
 	return (
-		<span className={style.preview}>
+		<span className={`${style.conditionBlock} ${classNames?.root ?? ""}`}>
+			<span className={style.conditionKeywordControl} data-condition-control>
+				<span className={`${style.conditionKeyword} ${classNames?.keyword ?? ""}`}>condition</span>
+				{onEdit || onDelete ? (
+					<span className={style.conditionActions}>
+						{onEdit ? (
+							<button
+								type="button"
+								className={style.conditionEdit}
+								onClick={onEdit}
+								title="编辑条件"
+								aria-label="编辑条件"
+							>
+								<EditOutlined />
+							</button>
+						) : null}
+						{onDelete ? (
+							<button
+								type="button"
+								className={style.conditionDelete}
+								onClick={onDelete}
+								title="删除条件"
+								aria-label="删除条件"
+							>
+								<DeleteOutlined />
+							</button>
+						) : null}
+					</span>
+				) : null}
+			</span>
+
+			<span className={`${style.conditionOpenParen} ${classNames?.paren ?? ""}`}>(</span>
 			<ConditionPreview condition={value} />
+			<span className={`${style.conditionCloseParen} ${classNames?.paren ?? ""}`}>)</span>
 		</span>
 	);
 });

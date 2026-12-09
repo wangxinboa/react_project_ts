@@ -1,5 +1,4 @@
 import { memo, useCallback, useRef } from "react";
-import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 
 import type { ConditionExpression, Formula } from "../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
@@ -10,6 +9,12 @@ import ConditionExpressionPreview from "../condition_expression/condition_expres
 import FormulaExpressionNode from "./formula_expression_node.tsx";
 import { createFormula } from "./formula_op_meta.ts";
 import style from "./formula_expression.module.scss";
+
+const CONDITION_CLASS_NAMES = {
+	root: style.formulaCondition,
+	keyword: style.formulaConditionKeyword,
+	paren: style.formulaConditionParen,
+};
 
 interface FormulaExpressionProps {
 	sceneProfile: GameSceneProfile;
@@ -82,35 +87,13 @@ const FormulaExpression = memo(function FormulaExpression({
 							onConditionClick={handleOpenCondition}
 							onTypeChange={handleTypeChange}
 						/>
-						<span className={style.formulaCondition}>
-							<span className={style.formulaNodeCloseBracket}>]</span>
-							<span className={style.formulaConditionKeywordControl} data-formula-condition-control>
-								<span className={style.formulaConditionKeyword}>condition</span>
-								<span className={style.formulaConditionActions}>
-									<button
-										type="button"
-										className={style.formulaConditionEdit}
-										onClick={handleOpenCondition}
-										title="编辑条件"
-										aria-label="编辑条件"
-									>
-										<EditOutlined />
-									</button>
-									<button
-										type="button"
-										className={style.formulaConditionDelete}
-										onClick={handleDeleteCondition}
-										title="删除条件"
-										aria-label="删除条件"
-									>
-										<DeleteOutlined />
-									</button>
-								</span>
-							</span>
-							<span className={style.formulaConditionOpenParen}>(</span>
-						</span>
-						<ConditionExpressionPreview value={value.condition} />
-						<span className={style.formulaConditionCloseParen}>)</span>
+						<span className={style.formulaNodeCloseBracket}>]</span>
+						<ConditionExpressionPreview
+							value={value.condition}
+							onEdit={handleOpenCondition}
+							onDelete={handleDeleteCondition}
+							classNames={CONDITION_CLASS_NAMES}
+						/>
 					</span>
 				</span>
 			) : (

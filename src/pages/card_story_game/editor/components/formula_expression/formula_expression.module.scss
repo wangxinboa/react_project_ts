@@ -69,12 +69,11 @@
 	}
 }
 
-/* 条件公式节点的外层：单行排列公式、条件标记和条件括号 */
+/* 条件公式节点的外层：公式节点 + 条件表达式 */
 .formulaNode {
 	/*
-	 * 供节点内部的公式括号/类型文字读取：
-	 * - 非激活状态使用默认灰色；
-	 * - 当前 hover 的条件节点会覆盖成青色/金色。
+	 * 供节点内部的公式括号和类型文字读取。
+	 * 条件预览的 hover 样式通过 ConditionExpressionPreview 的 classNames 覆盖。
 	 */
 	--formula-paren-color: #8a8276;
 	--formula-paren-scale: 1;
@@ -92,118 +91,42 @@
 
 	/* 条件头部：[ FormulaNode ] condition ( ) */
 	> .formulaConditionHeader {
-		/* 条件相关的结构符号：左右方括号、condition 的左右圆括号 */
 		> .formulaNodeOpenBracket,
-		> .formulaCondition > .formulaNodeCloseBracket,
-		> .formulaCondition > .formulaConditionOpenParen,
-		> .formulaConditionCloseParen {
+		> .formulaNodeCloseBracket {
 			display: inline-block;
-			color: #8a8276;
+			position: relative;
+			bottom: 0.01rem;
+			color: var(--formula-paren-color, #8a8276);
 			font-weight: bold;
-			transform: scale(1);
+			transform: scale(var(--formula-paren-scale, 1));
 			transform-origin: center;
 			transition:
 				color 0.15s,
 				transform 0.15s;
 		}
 
-		/* condition 关键字：hover 时只变色，不缩放 */
-		> .formulaCondition > .formulaConditionKeywordControl > .formulaConditionKeyword {
-			color: #8a8276;
-			font-weight: bold;
-			transition: color 0.15s;
-		}
-
 		> .formulaNodeOpenBracket {
 			padding-right: 0.02rem;
 		}
 
-		/* 结构符号整体略微上移，和公式文字基线对齐 */
-		> .formulaNodeOpenBracket,
-		> .formulaCondition > .formulaNodeCloseBracket,
-		> .formulaCondition > .formulaConditionOpenParen,
-		> .formulaConditionCloseParen {
-			position: relative;
-			bottom: 0.01rem;
-		}
-
-		/* 右方括号、condition 文字和左圆括号的组合 */
-		> .formulaCondition {
-			white-space: nowrap;
-
-			> .formulaNodeCloseBracket {
-				padding-left: 0.02rem;
-			}
-
-			> .formulaConditionKeywordControl {
-				position: relative;
-				padding: 0 0.02rem 0 0.04rem;
-
-				&:hover > .formulaConditionActions {
-					opacity: 1;
-					pointer-events: auto;
-				}
-			}
-
-			> .formulaConditionOpenParen {
-				padding-right: 0.02rem;
-			}
-
-			> .formulaConditionKeywordControl > .formulaConditionActions {
-				position: absolute;
-				top: -0.18rem;
-				left: 0;
-				z-index: 2;
-				display: inline-flex;
-				align-items: center;
-				gap: 0.04rem;
-				white-space: nowrap;
-				opacity: 0;
-				pointer-events: none;
-				transition: opacity 0.15s;
-
-				> .formulaConditionEdit,
-				> .formulaConditionDelete {
-					display: inline-flex;
-					align-items: center;
-					justify-content: center;
-					width: 0.18rem;
-					height: 0.18rem;
-					padding: 0;
-					border: 0.01rem solid rgba(88, 200, 216, 0.35);
-					border-radius: 0.02rem;
-					background: #17282b;
-					color: #58c8d8;
-					cursor: pointer;
-					transition:
-						background 0.15s,
-						border-color 0.15s,
-						color 0.15s;
-
-					&:hover {
-						border-color: #58c8d8;
-						background: #1d3438;
-					}
-				}
-
-				> .formulaConditionDelete {
-					border-color: rgba(248, 113, 113, 0.35);
-					background: #2a1b1b;
-					color: #f87171;
-
-					&:hover {
-						border-color: #f87171;
-						background: #3a2020;
-					}
-				}
-			}
-		}
-
-		/* 条件块最后的右圆括号 */
-		> .formulaConditionCloseParen {
+		> .formulaNodeCloseBracket {
 			padding-left: 0.02rem;
 		}
+
+		/* 条件内部结构由条件组件维护，这里只覆盖公式 hover 状态 */
+		> .formulaCondition {
+			.formulaConditionKeyword {
+				transition: color 0.15s;
+			}
+
+			> .formulaConditionParen {
+				transition:
+					color 0.15s,
+					transform 0.15s;
+			}
+		}
 	}
+
 	/*
 	 * 只命中“当前正在 hover 的条件节点”：
 	 * 父级内部只要有子公式节点处于 hover，就会被排除。
@@ -220,16 +143,15 @@
 		--formula-type-color: #c9a227;
 
 		> .formulaConditionHeader {
-			> .formulaNodeOpenBracket,
-			> .formulaCondition > .formulaNodeCloseBracket,
-			> .formulaCondition > .formulaConditionOpenParen,
-			> .formulaConditionCloseParen {
-				color: #58c8d8;
-				transform: scale(1.5);
-			}
+			> .formulaCondition {
+				.formulaConditionKeyword {
+					color: #c9a227;
+				}
 
-			> .formulaCondition > .formulaConditionKeywordControl > .formulaConditionKeyword {
-				color: #c9a227 !important;
+				> .formulaConditionParen {
+					color: #58c8d8;
+					transform: scale(1.5);
+				}
 			}
 		}
 	}
