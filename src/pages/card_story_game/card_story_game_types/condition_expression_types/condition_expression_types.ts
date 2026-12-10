@@ -87,7 +87,11 @@ export type ConditionExpression = Condition | ConditionGroup | ConditionNot;
 
 /** 条件组或逻辑取反。 */
 export function isLogicCondition(expression: ConditionExpression): expression is ConditionGroup | ConditionNot {
-	return "kind" in expression;
+	try {
+		return "kind" in expression;
+	} catch {
+		return false;
+	}
 }
 
 /** 叶子条件。 */
