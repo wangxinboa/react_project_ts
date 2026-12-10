@@ -48,7 +48,12 @@ const ConditionExpressionField = memo(function ConditionExpressionField({
 		<div className={style.conditionField}>
 			<span className={style.conditionLabel}>匹配条件</span>
 			{value ? (
-				<ConditionExpressionPreview value={value} onEdit={handleOpen} onDelete={handleDelete} />
+				<ConditionExpressionPreview
+					value={value}
+					onEdit={handleOpen}
+					onDelete={handleDelete}
+					sceneProfile={sceneProfile}
+				/>
 			) : (
 				<Button type="text" onClick={handleOpen}>
 					添加匹配条件

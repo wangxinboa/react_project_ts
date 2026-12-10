@@ -1,7 +1,7 @@
 import type { ConditionExpression } from "../../condition_expression_types/condition_expression_types.ts";
 import type { RelationshipRef } from "../../condition_expression_types/attribute_check_types.ts";
 import type { TargetRef } from "../../target_types/target_ref.ts";
-import type { NumberExpression } from "../../formula_types.ts";
+import type { Formula } from "../../formula_types.ts";
 import { EffectType } from "../effect_types.ts";
 import type { CardRefValue } from "../../attribute_types/attribute_init_types.ts";
 
@@ -19,9 +19,9 @@ export type AttributeChangeType = (typeof AttributeChangeType)[keyof typeof Attr
 export interface BaseNumberAttributeChange {
 	type: typeof AttributeChangeType.CHANGE_BASE_NUMBER;
 	attributeId: number;
-	add?: NumberExpression;
-	sub?: NumberExpression;
-	set?: NumberExpression;
+	add?: Formula;
+	sub?: Formula;
+	set?: Formula;
 	condition?: ConditionExpression;
 }
 
@@ -30,9 +30,9 @@ export interface RelationshipNumberAttributeChange {
 	type: typeof AttributeChangeType.CHANGE_RELATIONSHIP_NUMBER;
 	attributeId: number;
 	relationship: RelationshipRef;
-	add?: NumberExpression;
-	sub?: NumberExpression;
-	set?: NumberExpression;
+	add?: Formula;
+	sub?: Formula;
+	set?: Formula;
 	condition?: ConditionExpression;
 }
 

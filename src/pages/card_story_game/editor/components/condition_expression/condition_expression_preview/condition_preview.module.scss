@@ -1,6 +1,16 @@
 .conditionPreview {
-	display: inline-flex;
-	flex-wrap: wrap;
-	align-items: center;
 	min-width: 0;
+	max-width: 100%;
+	white-space: normal;
+
+	> .attributeList {
+		min-width: 0;
+		max-width: 100%;
+
+		> .separator {
+			color: #8a8276;
+			font-size: 0.12rem;
+			line-height: 0.16rem;
+		}
+	}
 }

@@ -12,7 +12,7 @@ export type { TargetRef } from "./target_types/target_ref.ts";
 export { TargetSetSelect } from "./target_types/target_set_ref.ts";
 export type { TargetSetRef } from "./target_types/target_set_ref.ts";
 export { FormulaOp } from "./formula_types.ts";
-export type { Formula, FormulaNode, FormulaValidationIssue, NumberExpression } from "./formula_types.ts";
+export type { Formula, FormulaNode, FormulaValidationIssue } from "./formula_types.ts";
 export { AttributeType } from "./attribute_types/attribute_types.ts";
 export { AttributeInitType } from "./attribute_types/attribute_init_types.ts";
 export type { AttributeDefinition, AttributeValue } from "./attribute_types/attribute_types.ts";

@@ -1,0 +1,28 @@
+import { memo } from "react";
+
+import { AttributeType } from "../../../../../card_story_game_types/index.ts";
+import type { AttributeCheck } from "../../../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
+import ConditionAttributeCheckPlaceholder from "./condition_attribute_check_placeholder.tsx";
+import ConditionNumberAttributeCheckPreview from "./condition_number_attribute_check_preview/condition_number_attribute_check_preview.tsx";
+
+interface ConditionAttributeCheckPreviewProps {
+	check: AttributeCheck;
+	sceneProfile: GameSceneProfile;
+}
+
+/** 属性条件回显分发；未实现的类型显示占位。 */
+const ConditionAttributeCheckPreview = memo(function ConditionAttributeCheckPreview({
+	check,
+	sceneProfile,
+}: ConditionAttributeCheckPreviewProps) {
+	switch (check.type) {
+		case AttributeType.BASE_NUMBER:
+		case AttributeType.DERIVED_NUMBER:
+			return <ConditionNumberAttributeCheckPreview check={check} sceneProfile={sceneProfile} />;
+		default:
+			return <ConditionAttributeCheckPlaceholder />;
+	}
+});
+
+export default ConditionAttributeCheckPreview;

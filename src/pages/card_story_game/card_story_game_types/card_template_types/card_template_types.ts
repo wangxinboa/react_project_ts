@@ -1,7 +1,7 @@
 import type { TemplateAttributeInit } from "../attribute_types/attribute_init_types.ts";
 import type { ConditionExpression } from "../condition_expression_types/condition_expression_types.ts";
 import type { EffectCall } from "../effect_types/effect_types.ts";
-import type { NumberExpression } from "../formula_types.ts";
+import type { Formula } from "../formula_types.ts";
 
 /** 卡牌类型。只描述卡牌的结构角色，不直接决定行为。 */
 export const CardType = {
@@ -34,8 +34,8 @@ export interface SkillDefinition {
 /** NPC 自主行为配置；动作池复用 outgoing，按数组顺序尝试。 */
 /** NPC 实例的自主行为配置。 */
 export interface NpcBehavior {
-	/** 决策间隔（分钟）；支持 NumberExpression，求值后至少 1 分钟 */
-	decisionInterval: NumberExpression;
+	/** 决策间隔（分钟）；支持 Formula，求值后至少 1 分钟 */
+	decisionInterval: Formula;
 }
 
 /** 卡牌模板。模板只决定初始状态，运行时会生成独立 CardState。 */

@@ -2,6 +2,7 @@ import { memo } from "react";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 
 import type { ConditionExpression } from "../../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionPreview from "./condition_preview.tsx";
 import style from "./condition_expression_preview.module.scss";
 
@@ -16,6 +17,7 @@ interface ConditionExpressionPreviewProps {
 	onEdit?: () => void;
 	onDelete?: () => void;
 	classNames?: ConditionExpressionPreviewClassNames;
+	sceneProfile: GameSceneProfile;
 }
 
 /** 条件表达式回显入口，负责 condition ( ) 外框。 */
@@ -24,6 +26,7 @@ const ConditionExpressionPreview = memo(function ConditionExpressionPreview({
 	onEdit,
 	onDelete,
 	classNames,
+	sceneProfile,
 }: ConditionExpressionPreviewProps) {
 	if (!value) {
 		return null;
@@ -62,7 +65,7 @@ const ConditionExpressionPreview = memo(function ConditionExpressionPreview({
 			</span>
 
 			<span className={`${style.conditionOpenParen} ${classNames?.paren ?? ""}`}>(</span>
-			<ConditionPreview condition={value} />
+			<ConditionPreview condition={value} sceneProfile={sceneProfile} />
 			<span className={`${style.conditionCloseParen} ${classNames?.paren ?? ""}`}>)</span>
 		</span>
 	);

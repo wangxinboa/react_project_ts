@@ -1,10 +1,12 @@
 .conditionBlock {
 	min-width: 0;
+	max-width: 100%;
 	white-space: nowrap;
 
 	> .conditionKeywordControl {
 		position: relative;
 		padding: 0 0.02rem 0 0.04rem;
+		line-height: 0.34rem;
 
 		&:hover > .conditionActions {
 			opacity: 1;
@@ -88,5 +90,6 @@
 
 	> .conditionCloseParen {
 		padding-left: 0.02rem;
+		align-self: flex-end;
 	}
 }

@@ -11,14 +11,14 @@
 .conditionField {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
+	align-items: flex-start;
 	gap: 0.04rem;
 	min-width: 0;
 
 	> .conditionLabel {
 		color: #8a8276;
 		font-size: 0.12rem;
-		line-height: 0.14rem;
+		line-height: 0.34rem;
 	}
 }
 

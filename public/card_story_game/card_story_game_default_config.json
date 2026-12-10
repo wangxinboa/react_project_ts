@@ -67,7 +67,62 @@
             "value": 0
           }
         ],
-        "condition": {}
+        "condition": {
+          "desc": "测试属性条件",
+          "attributes": [
+            {
+              "type": "baseNumber",
+              "attributeId": 1,
+              "comparisons": [
+                {
+                  "comparator": "gt",
+                  "value": {
+                    "op": "literal",
+                    "value": 0
+                  }
+                }
+              ]
+            },
+            {
+              "type": "cardRef",
+              "attributeId": 4,
+              "refValueExists": true
+            },
+            {
+              "type": "cardRefList",
+              "attributeId": 5,
+              "refListsMatch": {
+                "condition": {
+                  "desc": "引用卡自身条件",
+                  "attributes": [
+                    {
+                      "type": "baseNumber",
+                      "attributeId": 1,
+                      "comparisons": [
+                        {
+                          "comparator": "gt",
+                          "value": {
+                            "op": "literal",
+                            "value": 0
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "comparisons": [
+                  {
+                    "comparator": "gte",
+                    "value": {
+                      "op": "literal",
+                      "value": 1
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
       }
     },
     {

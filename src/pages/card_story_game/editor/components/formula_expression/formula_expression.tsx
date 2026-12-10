@@ -93,6 +93,7 @@ const FormulaExpression = memo(function FormulaExpression({
 							onEdit={handleOpenCondition}
 							onDelete={handleDeleteCondition}
 							classNames={CONDITION_CLASS_NAMES}
+							sceneProfile={sceneProfile}
 						/>
 					</span>
 				</span>

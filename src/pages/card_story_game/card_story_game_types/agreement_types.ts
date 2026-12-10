@@ -1,4 +1,4 @@
-import type { NumberExpression } from "./formula_types.ts";
+import type { Formula } from "./formula_types.ts";
 
 /** 共识大类。第一版只有承诺。 */
 export const AgreementKind = {
@@ -47,5 +47,5 @@ export interface AgreementDefinition {
 	/** 共识中的位置 */
 	positions?: AgreementPositionDefinition[];
 	/** 承诺等待时长，单位分钟；创建时求值 */
-	promiseWaitTime?: NumberExpression;
+	promiseWaitTime?: Formula;
 }

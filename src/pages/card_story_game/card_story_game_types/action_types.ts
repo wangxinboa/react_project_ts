@@ -1,4 +1,4 @@
-import type { NumberExpression } from "./formula_types.ts";
+import type { Formula } from "./formula_types.ts";
 import type { ConditionExpression } from "./condition_expression_types/condition_expression_types.ts";
 import type { EffectCall } from "./effect_types/effect_types.ts";
 
@@ -6,12 +6,12 @@ import type { EffectCall } from "./effect_types/effect_types.ts";
 export interface ActionSlot {
 	id: string;
 	desc: string;
-	/** 精确数量；支持 NumberExpression，求值后 floor 且非负；与 min/max 互斥 */
-	count?: NumberExpression;
+	/** 精确数量；支持 Formula，求值后 floor 且非负；与 min/max 互斥 */
+	count?: Formula;
 	/** 动态数量下限；与 count 互斥，求值后 floor 且非负 */
-	min?: NumberExpression;
+	min?: Formula;
 	/** 动态数量上限；求值后 floor 且非负，max < min 视为无效 */
-	max?: NumberExpression;
+	max?: Formula;
 	condition?: ConditionExpression;
 }
 
@@ -25,7 +25,7 @@ export interface RuleAction {
 	desc: string;
 	createdAt: number;
 	/** 时间计算公式；节点 condition 不满足时该节点为 0 */
-	timeCost?: NumberExpression;
+	timeCost?: Formula;
 	/** 动作可用条件；普通动作用 sourceCard，incoming 可用 targetCard，数组内 AND */
 	condition?: ConditionExpression;
 	/** 命名目标槽 */

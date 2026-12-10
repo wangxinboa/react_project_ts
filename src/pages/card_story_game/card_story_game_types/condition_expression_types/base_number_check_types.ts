@@ -1,4 +1,4 @@
-import type { NumberExpression } from "../formula_types.ts";
+import type { Formula } from "../formula_types.ts";
 
 /** 数值比较符。 */
 export const NumberComparator = {
@@ -14,5 +14,5 @@ export type NumberComparator = (typeof NumberComparator)[keyof typeof NumberComp
 /** 单个数值比较条件。 */
 export interface BaseNumberCheck {
 	comparator: NumberComparator;
-	value: NumberExpression;
+	value: Formula;
 }

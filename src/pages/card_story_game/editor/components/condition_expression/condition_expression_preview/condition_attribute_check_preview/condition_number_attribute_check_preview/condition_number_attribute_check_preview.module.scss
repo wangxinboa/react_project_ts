@@ -1,0 +1,37 @@
+.attributeCheck {
+	min-width: 0;
+	color: #8a8276;
+
+	> .attributeName {
+		color: #8a8276;
+		font-size: 0.12rem;
+		line-height: 0.16rem;
+	}
+
+	> .comparisonList {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.04rem;
+		min-width: 0;
+
+		> .separator {
+			color: #8a8276;
+			font-size: 0.12rem;
+			line-height: 0.16rem;
+		}
+
+		> .comparisonItem {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.02rem;
+
+			> .comparator {
+				margin: 0 0.04rem;
+				color: #8a8276;
+				font-size: 0.12rem;
+				line-height: 0.16rem;
+			}
+		}
+	}
+}

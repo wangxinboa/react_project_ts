@@ -20,10 +20,7 @@ export const FormulaOp = {
 
 export type FormulaOp = (typeof FormulaOp)[keyof typeof FormulaOp];
 
-/**
- * 动态数字表达式。
- * 静态数字直接使用 number，不再使用 { op: "number" }。
- */
+/** 动态数字表达式；静态数字使用 literal formula。 */
 export interface FormulaBranch {
 	condition: ConditionExpression;
 	value: Formula;
@@ -45,9 +42,6 @@ export type FormulaNode =
 export type Formula = FormulaNode & {
 	condition?: ConditionExpression;
 };
-
-/** 静态数字或动态公式。 */
-export type NumberExpression = number | Formula;
 
 /** 公式结构校验错误。 */
 export interface FormulaValidationIssue {

@@ -1,6 +1,6 @@
 import type { RelationshipRef } from "../condition_expression_types/attribute_check_types.ts";
 import type { TargetRef } from "../target_types/target_ref.ts";
-import type { NumberExpression } from "../formula_types.ts";
+import type { Formula } from "../formula_types.ts";
 
 /** cardRef 属性可写入的值。 */
 export type CardRefValue =
@@ -24,7 +24,7 @@ export type AttributeInitType = (typeof AttributeInitType)[keyof typeof Attribut
 export interface BaseNumberInit {
 	type: typeof AttributeInitType.INIT_BASE_NUMBER;
 	attributeId: number;
-	value: NumberExpression;
+	value: Formula;
 }
 
 /** 派生数值属性占位初始化。 */

@@ -24,11 +24,11 @@
 
 ## 数字表达式
 
-- 静态数字直接使用 number。
+- 静态数字使用 `literal` formula，不再直接使用 number。
 - 动态计算使用 `FormulaNode`。
-- Formula 内部的 `args`、`clamp`、`normalize` 等统一使用 `Formula`；常量使用 `literal`。
+- Formula 内部的 `args`、`clamp`、`normalize` 等统一使用 `Formula`。
 - 支持 `literal / numberAttributeValue / floor / abs / add / sub / mul / div / clamp / normalize / refListsAttributeCount / refListsAttributeSum / select`。
-- Condition 的数字比较、ActionSlot 数量、NpcBehavior 间隔、changeAttributes 中 baseNumber 的 add/sub/set 都使用 `NumberExpression`；refListsMatch 的数量判断使用 `BaseNumberCheck[]`。
+- Condition 的数字比较、ActionSlot 数量、NpcBehavior 间隔、changeAttributes 中 baseNumber 的 add/sub/set 都使用 `Formula`；refListsMatch 的数量判断使用 `BaseNumberCheck[]`。
 
 ## 地点关系
 
