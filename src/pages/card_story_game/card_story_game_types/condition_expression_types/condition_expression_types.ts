@@ -84,3 +84,13 @@ export interface ConditionNot {
 
 /** 条件表达式：叶子条件或逻辑组合。 */
 export type ConditionExpression = Condition | ConditionGroup | ConditionNot;
+
+/** 条件组或逻辑取反。 */
+export function isLogicCondition(expression: ConditionExpression): expression is ConditionGroup | ConditionNot {
+	return "kind" in expression;
+}
+
+/** 叶子条件。 */
+export function isCondition(expression: ConditionExpression): expression is Condition {
+	return !isLogicCondition(expression);
+}

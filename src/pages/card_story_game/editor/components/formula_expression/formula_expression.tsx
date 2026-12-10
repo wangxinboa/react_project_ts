@@ -68,6 +68,14 @@ const FormulaExpression = memo(function FormulaExpression({
 		[onChange, value],
 	);
 
+	const handleConditionChange = useCallback(
+		(condition: ConditionExpression) => {
+			if (!value) return;
+			onChange?.({ ...value, condition });
+		},
+		[onChange, value],
+	);
+
 	if (!value) {
 		return <span className={style.formulaEmpty}>暂无公式</span>;
 	}
@@ -94,6 +102,7 @@ const FormulaExpression = memo(function FormulaExpression({
 							onDelete={handleDeleteCondition}
 							classNames={CONDITION_CLASS_NAMES}
 							sceneProfile={sceneProfile}
+							onChange={handleConditionChange}
 						/>
 					</span>
 				</span>

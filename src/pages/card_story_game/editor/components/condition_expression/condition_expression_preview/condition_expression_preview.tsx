@@ -1,7 +1,8 @@
-import { memo } from "react";
+import { memo, useCallback } from "react";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 
-import type { ConditionExpression } from "../../../../card_story_game_types/index.ts";
+import { isCondition } from "../../../../card_story_game_types/index.ts";
+import type { Condition, ConditionExpression } from "../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionPreview from "./condition_preview.tsx";
 import style from "./condition_expression_preview.module.scss";
@@ -16,6 +17,7 @@ interface ConditionExpressionPreviewProps {
 	value?: ConditionExpression;
 	onEdit?: () => void;
 	onDelete?: () => void;
+	onChange?: (value: ConditionExpression) => void;
 	classNames?: ConditionExpressionPreviewClassNames;
 	sceneProfile: GameSceneProfile;
 }
@@ -25,10 +27,19 @@ const ConditionExpressionPreview = memo(function ConditionExpressionPreview({
 	value,
 	onEdit,
 	onDelete,
+	onChange,
 	classNames,
 	sceneProfile,
 }: ConditionExpressionPreviewProps) {
-	if (!value) {
+	const handleConditionChange = useCallback(
+		(condition: Condition) => {
+			if (!value || !isCondition(value)) return;
+			onChange?.(condition);
+		},
+		[onChange, value],
+	);
+
+	if (!value || !isCondition(value)) {
 		return null;
 	}
 
@@ -65,7 +76,7 @@ const ConditionExpressionPreview = memo(function ConditionExpressionPreview({
 			</span>
 
 			<span className={`${style.conditionOpenParen} ${classNames?.paren ?? ""}`}>(</span>
-			<ConditionPreview condition={value} sceneProfile={sceneProfile} />
+			<ConditionPreview condition={value} sceneProfile={sceneProfile} onChange={handleConditionChange} />
 			<span className={`${style.conditionCloseParen} ${classNames?.paren ?? ""}`}>)</span>
 		</span>
 	);

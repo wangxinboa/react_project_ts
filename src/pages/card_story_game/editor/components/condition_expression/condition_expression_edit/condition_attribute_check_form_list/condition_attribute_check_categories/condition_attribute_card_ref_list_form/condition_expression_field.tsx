@@ -52,6 +52,7 @@ const ConditionExpressionField = memo(function ConditionExpressionField({
 					value={value}
 					onEdit={handleOpen}
 					onDelete={handleDelete}
+					onChange={onChange}
 					sceneProfile={sceneProfile}
 				/>
 			) : (

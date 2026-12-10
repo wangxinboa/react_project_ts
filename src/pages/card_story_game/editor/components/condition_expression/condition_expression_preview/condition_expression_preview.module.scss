@@ -3,6 +3,18 @@
 	max-width: 100%;
 	white-space: nowrap;
 
+	&:hover {
+		> .conditionKeywordControl > .conditionKeyword {
+			color: #c9a227;
+		}
+
+		> .conditionOpenParen,
+		> .conditionCloseParen {
+			color: #58c8d8;
+			transform: scale(1.5);
+		}
+	}
+
 	> .conditionKeywordControl {
 		position: relative;
 		padding: 0 0.02rem 0 0.04rem;

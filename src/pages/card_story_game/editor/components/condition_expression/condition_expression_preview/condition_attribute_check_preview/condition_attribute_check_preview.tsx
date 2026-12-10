@@ -9,17 +9,19 @@ import ConditionNumberAttributeCheckPreview from "./condition_number_attribute_c
 interface ConditionAttributeCheckPreviewProps {
 	check: AttributeCheck;
 	sceneProfile: GameSceneProfile;
+	onChange?: (check: AttributeCheck) => void;
 }
 
 /** 属性条件回显分发；未实现的类型显示占位。 */
 const ConditionAttributeCheckPreview = memo(function ConditionAttributeCheckPreview({
 	check,
 	sceneProfile,
+	onChange,
 }: ConditionAttributeCheckPreviewProps) {
 	switch (check.type) {
 		case AttributeType.BASE_NUMBER:
 		case AttributeType.DERIVED_NUMBER:
-			return <ConditionNumberAttributeCheckPreview check={check} sceneProfile={sceneProfile} />;
+			return <ConditionNumberAttributeCheckPreview check={check} sceneProfile={sceneProfile} onChange={onChange} />;
 		default:
 			return <ConditionAttributeCheckPlaceholder />;
 	}

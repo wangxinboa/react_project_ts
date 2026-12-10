@@ -1,6 +1,7 @@
 import { forwardRef, memo, useCallback, useImperativeHandle, useState } from "react";
 import { Button, Drawer, Form } from "antd";
 
+import { isLogicCondition } from "../../../../card_story_game_types/index.ts";
 import type { Condition, ConditionExpression } from "../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { FormMode } from "../../../../../../utils/form_mode.ts";
@@ -63,7 +64,7 @@ const ConditionExpressionDrawer = memo(
 					setOpen(true);
 				},
 				edit(condition) {
-					const editableCondition: Condition = "kind" in condition ? {} : condition;
+					const editableCondition: Condition = isLogicCondition(condition) ? {} : condition;
 					form.setFieldsValue(editableCondition);
 					setMode(FormMode.EDIT);
 					setOpen(true);
