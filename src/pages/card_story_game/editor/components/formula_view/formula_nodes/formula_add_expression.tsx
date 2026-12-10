@@ -3,9 +3,9 @@ import React, { memo, useCallback } from "react";
 import type { Formula } from "../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { FormulaOp } from "../../../../card_story_game_types/index.ts";
-import FormulaExpression from "../formula_expression.tsx";
+import FormulaView from "../formula_view.tsx";
 import FormulaTypeSelect from "../formula_type_select.tsx";
-import formulaStyle from "../formula_expression.module.scss";
+import formulaStyle from "../formula_view.module.scss";
 import style from "./formula_add_expression.module.scss";
 
 type AddFormula = Formula & { op: typeof FormulaOp.ADD; args: Formula[] };
@@ -72,7 +72,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 			<span className={`${formulaStyle.formulaExpressionParen} ${formulaStyle.formulaExpressionOpenParen}`}>(</span>
 			{args.map((arg, index) => (
 				<React.Fragment key={index}>
-					<FormulaExpression
+					<FormulaView
 						sceneProfile={sceneProfile}
 						value={arg}
 						onChange={(next) => updateArgument(index, next)}

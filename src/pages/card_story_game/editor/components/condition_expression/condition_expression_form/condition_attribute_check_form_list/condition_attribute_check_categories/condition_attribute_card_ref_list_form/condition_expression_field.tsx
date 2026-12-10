@@ -6,7 +6,7 @@ import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_pr
 import ConditionExpressionDrawer from "../../../condition_expression_drawer.tsx";
 import type { ConditionExpressionDrawerHandle } from "../../../condition_expression_drawer.tsx";
 import { REFERENCED_CARD_TARGET_DESCRIPTION } from "./condition_attribute_card_ref_list_form_meta.ts";
-import ConditionExpressionPreview from "../../../../condition_expression_preview/condition_expression_preview.tsx";
+import ConditionExpressionView from "../../../../condition_expression_view.tsx";
 import style from "./condition_attribute_card_ref_list_form.module.scss";
 
 interface ConditionExpressionFieldProps {
@@ -48,7 +48,7 @@ const ConditionExpressionField = memo(function ConditionExpressionField({
 		<div className={style.conditionField}>
 			<span className={style.conditionLabel}>匹配条件</span>
 			{value ? (
-				<ConditionExpressionPreview
+				<ConditionExpressionView
 					value={value}
 					onEdit={handleOpen}
 					onDelete={handleDelete}

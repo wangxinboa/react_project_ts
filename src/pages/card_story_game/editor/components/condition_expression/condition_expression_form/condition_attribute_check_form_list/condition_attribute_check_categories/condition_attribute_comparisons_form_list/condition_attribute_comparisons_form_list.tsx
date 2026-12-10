@@ -3,7 +3,7 @@ import { DeleteOutlined } from "@ant-design/icons";
 import { Button, Form, Select } from "antd";
 
 import type { BaseNumberCheck } from "../../../../../../../card_story_game_types/index.ts";
-import FormulaExpression from "../../../../../formula_expression/formula_expression.tsx";
+import FormulaView from "../../../../../formula_view/formula_view.tsx";
 import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { NumberComparatorOptions } from "../../../../condition_expression_meta.ts";
 import AddComparisonButton from "./add_comparison_button.tsx";
@@ -50,7 +50,7 @@ const ConditionAttributeComparisonsFormList = memo(function ConditionAttributeCo
 								name={[field.name, "value"]}
 								rules={[{ required: true, message: "请选择数值" }]}
 							>
-								<FormulaExpression sceneProfile={sceneProfile} />
+								<FormulaView sceneProfile={sceneProfile} />
 							</Form.Item>
 							{fields.length > 1 ? (
 								<Button

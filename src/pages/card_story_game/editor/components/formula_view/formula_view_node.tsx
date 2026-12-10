@@ -7,9 +7,9 @@ import FormulaLiteralExpression from "./formula_nodes/formula_literal_expression
 import FormulaTypeSelect from "./formula_type_select.tsx";
 import { FormulaOpLabel } from "./formula_op_meta.ts";
 import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import style from "./formula_expression.module.scss";
+import style from "./formula_view.module.scss";
 
-interface FormulaExpressionNodeProps {
+interface FormulaViewNodeProps {
 	sceneProfile: GameSceneProfile;
 	value: Formula;
 	onChange?: (value: Formula) => void;
@@ -20,7 +20,7 @@ interface FormulaExpressionNodeProps {
 }
 
 /** 根据公式 op 渲染对应节点。 */
-const FormulaExpressionNode = memo(function FormulaExpressionNode({
+const FormulaViewNode = memo(function FormulaViewNode({
 	sceneProfile,
 	value,
 	onChange,
@@ -28,7 +28,7 @@ const FormulaExpressionNode = memo(function FormulaExpressionNode({
 	hasCondition,
 	onConditionClick,
 	onTypeChange,
-}: FormulaExpressionNodeProps) {
+}: FormulaViewNodeProps) {
 	switch (value.op) {
 		case FormulaOp.LITERAL:
 			return (
@@ -71,4 +71,4 @@ const FormulaExpressionNode = memo(function FormulaExpressionNode({
 	}
 });
 
-export default FormulaExpressionNode;
+export default FormulaViewNode;

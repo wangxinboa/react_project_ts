@@ -3,12 +3,12 @@ import { memo, useCallback, useRef } from "react";
 import type { ConditionExpression, Formula } from "../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { FormulaOp } from "../../../card_story_game_types/index.ts";
-import ConditionExpressionDrawer from "../condition_expression/condition_expression_edit/condition_expression_drawer.tsx";
-import type { ConditionExpressionDrawerHandle } from "../condition_expression/condition_expression_edit/condition_expression_drawer.tsx";
-import ConditionExpressionPreview from "../condition_expression/condition_expression_preview/condition_expression_preview.tsx";
-import FormulaExpressionNode from "./formula_expression_node.tsx";
+import ConditionExpressionDrawer from "../condition_expression/condition_expression_form/condition_expression_drawer.tsx";
+import type { ConditionExpressionDrawerHandle } from "../condition_expression/condition_expression_form/condition_expression_drawer.tsx";
+import ConditionExpressionView from "../condition_expression/condition_expression_view.tsx";
+import FormulaViewNode from "./formula_view_node.tsx";
 import { createFormula } from "./formula_op_meta.ts";
-import style from "./formula_expression.module.scss";
+import style from "./formula_view.module.scss";
 
 const CONDITION_CLASS_NAMES = {
 	root: style.formulaCondition,
@@ -16,7 +16,7 @@ const CONDITION_CLASS_NAMES = {
 	paren: style.formulaConditionParen,
 };
 
-interface FormulaExpressionProps {
+interface FormulaViewProps {
 	sceneProfile: GameSceneProfile;
 	value?: Formula;
 	onChange?: (value: Formula) => void;
@@ -24,12 +24,12 @@ interface FormulaExpressionProps {
 }
 
 /** 公式表达式入口；条件当前只展示空骨架。 */
-const FormulaExpression = memo(function FormulaExpression({
+const FormulaView = memo(function FormulaView({
 	sceneProfile,
 	value,
 	onChange,
 	onDelete,
-}: FormulaExpressionProps) {
+}: FormulaViewProps) {
 	const conditionDrawerRef = useRef<ConditionExpressionDrawerHandle>(null);
 
 	const handleTypeChange = useCallback(
@@ -86,7 +86,7 @@ const FormulaExpression = memo(function FormulaExpression({
 				<span className={style.formulaNode}>
 					<span className={style.formulaConditionHeader}>
 						<span className={style.formulaNodeOpenBracket}>[</span>
-						<FormulaExpressionNode
+						<FormulaViewNode
 							sceneProfile={sceneProfile}
 							value={value}
 							onChange={onChange}
@@ -96,7 +96,7 @@ const FormulaExpression = memo(function FormulaExpression({
 							onTypeChange={handleTypeChange}
 						/>
 						<span className={style.formulaNodeCloseBracket}>]</span>
-						<ConditionExpressionPreview
+						<ConditionExpressionView
 							value={value.condition}
 							onEdit={handleOpenCondition}
 							onDelete={handleDeleteCondition}
@@ -108,7 +108,7 @@ const FormulaExpression = memo(function FormulaExpression({
 				</span>
 			) : (
 				<span className={style.formulaNode}>
-					<FormulaExpressionNode
+					<FormulaViewNode
 						sceneProfile={sceneProfile}
 						value={value}
 						onChange={onChange}
@@ -124,4 +124,4 @@ const FormulaExpression = memo(function FormulaExpression({
 	);
 });
 
-export default FormulaExpression;
+export default FormulaView;

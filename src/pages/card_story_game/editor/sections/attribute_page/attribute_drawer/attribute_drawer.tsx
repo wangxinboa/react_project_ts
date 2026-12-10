@@ -7,8 +7,8 @@ import { FormMode } from "../../../../../../utils/form_mode.ts";
 import { AttributeTypeOptions } from "../attribute_type_meta.ts";
 import CustomInput from "../../../../../../components/custom_input/custom_input.tsx";
 import CustomTextArea from "../../../../../../components/custom_text_area/custom_text_area.tsx";
-import FormulaExpression from "../../../components/formula_expression/formula_expression.tsx";
-import { createFormula } from "../../../components/formula_expression/formula_op_meta.ts";
+import FormulaView from "../../../components/formula_view/formula_view.tsx";
+import { createFormula } from "../../../components/formula_view/formula_op_meta.ts";
 import type { EditorAttributeInfo } from "../../../hooks/use_editor_attribute_info.ts";
 import { GameScene } from "../../../hooks/use_game_scene_profiles/game_scene.ts";
 import type { GameSceneProfileMap } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
@@ -170,7 +170,7 @@ const AttributeDrawer = memo(
 
 					{attributeType === AttributeType.DERIVED_NUMBER && (
 						<Form.Item name="formula" label="formula" rules={[{ required: true, message: "派生属性必须提供 formula" }]}>
-							<FormulaExpression sceneProfile={sceneProfiles[GameScene.DERIVED_ATTRIBUTE]} />
+							<FormulaView sceneProfile={sceneProfiles[GameScene.DERIVED_ATTRIBUTE]} />
 						</Form.Item>
 					)}
 

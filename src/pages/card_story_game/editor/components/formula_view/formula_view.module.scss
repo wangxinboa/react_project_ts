@@ -73,7 +73,7 @@
 .formulaNode {
 	/*
 	 * 供节点内部的公式括号和类型文字读取。
-	 * 条件预览的 hover 样式通过 ConditionExpressionPreview 的 classNames 覆盖。
+	 * 条件预览的 hover 样式通过 ConditionExpressionView 的 classNames 覆盖。
 	 */
 	--formula-paren-color: #8a8276;
 	--formula-paren-scale: 1;

@@ -1,8 +1,8 @@
 import { memo } from "react";
 
-import { AttributeType } from "../../../../../card_story_game_types/index.ts";
-import type { AttributeCheck } from "../../../../../card_story_game_types/index.ts";
-import type { GameSceneProfile } from "../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
+import { AttributeType } from "../../../../card_story_game_types/index.ts";
+import type { AttributeCheck } from "../../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionAttributeCheckPlaceholder from "./condition_attribute_check_placeholder.tsx";
 import ConditionNumberAttributeCheckPreview from "./condition_number_attribute_check_preview/condition_number_attribute_check_preview.tsx";
 

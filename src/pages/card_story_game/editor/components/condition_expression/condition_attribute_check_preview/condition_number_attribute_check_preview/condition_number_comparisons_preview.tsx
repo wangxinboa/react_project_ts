@@ -1,9 +1,9 @@
 import { Fragment, memo, useCallback } from "react";
 
-import type { BaseNumberCheck, Formula } from "../../../../../../card_story_game_types/index.ts";
-import type { GameSceneProfile } from "../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import { NumberComparatorLabel } from "../../../condition_expression_meta.ts";
-import FormulaExpression from "../../../../formula_expression/formula_expression.tsx";
+import type { BaseNumberCheck, Formula } from "../../../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
+import { NumberComparatorLabel } from "../../condition_expression_meta.ts";
+import FormulaView from "../../../formula_view/formula_view.tsx";
 import style from "./condition_number_attribute_check_preview.module.scss";
 
 interface ConditionNumberComparisonsPreviewProps {
@@ -35,8 +35,7 @@ const ConditionNumberComparisonsPreview = memo(function ConditionNumberCompariso
 					{index > 0 ? <span className={style.separator}>且</span> : null}
 					<span className={style.comparisonItem}>
 						<span className={style.comparator}>{NumberComparatorLabel[comparison.comparator]}</span>
-						{/* 当前编辑器的数值字段统一保存 Formula；暂未接通回写 */}
-						<FormulaExpression
+						<FormulaView
 							value={comparison.value}
 							sceneProfile={sceneProfile}
 							onChange={(nextValue) => handleComparisonChange(index, nextValue)}
