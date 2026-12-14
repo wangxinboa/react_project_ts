@@ -21,7 +21,7 @@ const ConditionNumberAttributeCheckPreview = memo(function ConditionNumberAttrib
 	sceneProfile,
 	onChange,
 }: ConditionNumberAttributeCheckPreviewProps) {
-	const label = sceneProfile.attributeById[check.attributeId]?.label ?? `属性 #${check.attributeId}`;
+	const label = sceneProfile.attributeRecordById[check.attributeId]?.label ?? `属性 #${check.attributeId}`;
 
 	const handleComparisonsChange = useCallback(
 		(comparisons: BaseNumberCheck[]) => {

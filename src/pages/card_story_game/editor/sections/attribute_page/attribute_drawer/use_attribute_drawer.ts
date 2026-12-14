@@ -35,7 +35,7 @@ export function useAttributeDrawer({ form, attributeInfo, nextId }: UseAttribute
 	const requestedMode = searchParams.get(ATTRIBUTE_DRAWER_QUERY_KEY);
 	const mode = isFormMode(requestedMode) ? requestedMode : FormMode.CREATE;
 	const attributeId = parseAttributeId(searchParams);
-	const attribute = attributeId === null ? null : (attributeInfo.attributeById[attributeId] ?? null);
+	const attribute = attributeId === null ? null : (attributeInfo.attributeRecordById[attributeId] ?? null);
 	const openAttributeDrawer = isFormMode(requestedMode);
 	// 抽屉只在首次从 URL 打开时初始化一次；后续 create/edit/copy 由操作函数初始化
 	const hasInitializedDrawerRef = useRef(false);

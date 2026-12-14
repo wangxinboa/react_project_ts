@@ -1,14 +1,15 @@
 import { useMemo } from "react";
 
-import type { AttributeSelectOption, EditorAttributeInfo } from "../use_editor_attribute_info.ts";
+import type { EditorAttributeInfo } from "../use_editor_attribute_info.ts";
+import type { AttributeDefinition } from "../../../card_story_game_types/index.ts";
 import { GameScene } from "./game_scene.ts";
 
 /** 公式 / 条件编辑器在某个业务场景下的配置。 */
 export interface GameSceneProfile {
 	/** 当前场景能编辑的属性条件 */
-	attributeOptions: AttributeSelectOption[];
-	/** 当前场景属性条件的 id 索引 */
-	attributeById: Record<number, AttributeSelectOption>;
+	attributes: AttributeDefinition[];
+	/** 当前场景属性的 id 索引 */
+	attributeRecordById: Record<number, AttributeDefinition>;
 	/** 不需要选择 target 时，给编辑者的目标说明 */
 	targetDescription?: string;
 }
@@ -21,23 +22,23 @@ export type GameSceneProfileMap = Partial<Record<GameScene, GameSceneProfile>> &
 /** 生成公式 / 条件编辑器配置。当前只实现派生属性场景。 */
 export function useGameSceneProfiles(attributeInfo: EditorAttributeInfo): GameSceneProfileMap {
 	return useMemo(() => {
-		const conditionAttributeOptions = [
-			...attributeInfo.baseNumberOptions,
-			...attributeInfo.derivedNumberOptions,
-			...attributeInfo.cardRefOptions,
-			...attributeInfo.cardRefListOptions,
+		const sceneAttributes = [
+			...attributeInfo.baseNumberAttributes,
+			...attributeInfo.derivedNumberAttributes,
+			...attributeInfo.cardRefAttributes,
+			...attributeInfo.cardRefListAttributes,
 		];
 
-		const attributeById: Record<number, AttributeSelectOption> = {};
-		for (let i = 0; i < conditionAttributeOptions.length; i++) {
-			const option = conditionAttributeOptions[i];
-			attributeById[option.value] = option;
+		const attributeRecordById: Record<number, AttributeDefinition> = {};
+		for (let i = 0; i < sceneAttributes.length; i++) {
+			const attribute = sceneAttributes[i];
+			attributeRecordById[attribute.id] = attribute;
 		}
 
 		return {
 			[GameScene.DERIVED_ATTRIBUTE]: {
-				attributeOptions: conditionAttributeOptions,
-				attributeById,
+				attributes: sceneAttributes,
+				attributeRecordById,
 				targetDescription: "当前派生属性的宿主卡",
 			},
 		};

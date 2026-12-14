@@ -1,0 +1,16 @@
+.attributeOption {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.16rem;
+	min-width: 0;
+
+	> .attributeOptionLabel {
+		color: #d9d2c7;
+	}
+
+	> .attributeOptionType {
+		color: #6b6459;
+		font-size: 0.1rem;
+	}
+}

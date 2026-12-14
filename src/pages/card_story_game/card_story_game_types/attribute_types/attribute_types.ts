@@ -17,7 +17,7 @@ export type AttributeType = (typeof AttributeType)[keyof typeof AttributeType];
 interface AttributeDefinitionBase {
 	id: number;
 	key: string;
-	label?: string;
+	label: string;
 	desc?: string;
 }
 

@@ -58,7 +58,7 @@ const ConditionAttributeCheckFormList = memo(function ConditionAttributeCheckFor
 							/>
 						))}
 
-						<AddAttributeButton disabled={sceneProfile.attributeOptions.length === 0} onAdd={add} />
+						<AddAttributeButton disabled={sceneProfile.attributes.length === 0} onAdd={add} />
 					</>
 				)}
 			</Form.List>

@@ -174,7 +174,7 @@ const AttributeDrawer = memo(
 						</Form.Item>
 					)}
 
-					<Form.Item name="label" label="label">
+					<Form.Item name="label" label="label" rules={[{ required: true, message: "请输入 label" }]}>
 						<CustomInput placeholder="例如 饱食" />
 					</Form.Item>
 
