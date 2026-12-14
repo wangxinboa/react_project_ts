@@ -106,7 +106,7 @@
 		}
 
 		> .formulaNodeCloseBracket {
-			padding-left: 0.02rem;
+			padding: 0 0.04rem 0 0.02rem;
 		}
 
 		/* 条件内部结构由条件组件维护，这里只覆盖公式 hover 状态 */
