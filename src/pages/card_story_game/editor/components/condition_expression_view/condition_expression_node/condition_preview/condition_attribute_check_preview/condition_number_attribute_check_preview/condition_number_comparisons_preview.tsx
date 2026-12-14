@@ -1,9 +1,9 @@
 import { Fragment, memo, useCallback } from "react";
 
-import type { BaseNumberCheck, Formula } from "../../../../../card_story_game_types/index.ts";
-import type { GameSceneProfile } from "../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import { NumberComparatorLabel } from "../../condition_expression_meta.ts";
-import FormulaView from "../../../formula_view/formula_view.tsx";
+import type { BaseNumberCheck, Formula } from "../../../../../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
+import { NumberComparatorLabel } from "../../../../condition_expression_meta.ts";
+import FormulaView from "../../../../../formula_view/formula_view.tsx";
 import style from "./condition_number_attribute_check_preview.module.scss";
 
 interface ConditionNumberComparisonsPreviewProps {

@@ -3,7 +3,7 @@ import { InputNumber } from "antd";
 
 import type { Formula } from "../../../../card_story_game_types/index.ts";
 import { FormulaOp } from "../../../../card_story_game_types/index.ts";
-import FormulaTypeSelect from "../formula_type_select.tsx";
+import FormulaTypeSelect from "../formula_type_select/formula_type_select.tsx";
 import formulaStyle from "../formula_view.module.scss";
 import style from "./formula_literal_expression.module.scss";
 

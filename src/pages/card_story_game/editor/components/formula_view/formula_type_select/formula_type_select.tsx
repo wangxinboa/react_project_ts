@@ -3,8 +3,8 @@ import type { MouseEvent } from "react";
 import { DeleteOutlined, FlagOutlined } from "@ant-design/icons";
 import { Popover } from "antd";
 
-import { FormulaOpLabel, FormulaOpOptions } from "./formula_op_meta.ts";
-import type { FormulaOp } from "../../../card_story_game_types/index.ts";
+import { FormulaOpLabel, FormulaOpOptions } from ".././formula_op_meta.ts";
+import type { FormulaOp } from "../../../../card_story_game_types/index.ts";
 import style from "./formula_type_select.module.scss";
 
 interface FormulaTypeSelectProps {

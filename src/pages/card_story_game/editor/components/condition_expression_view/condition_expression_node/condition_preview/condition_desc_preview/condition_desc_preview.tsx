@@ -8,7 +8,7 @@ interface ConditionDescPreviewProps {
 
 /** 条件描述回显。 */
 const ConditionDescPreview = memo(function ConditionDescPreview({ desc }: ConditionDescPreviewProps) {
-	return <span className={style.conditionDesc}>{desc}</span>;
+	return <span className={style.conditionPreviewDesc}>{desc}</span>;
 });
 
 export default ConditionDescPreview;

@@ -4,8 +4,8 @@ import type {
 	BaseNumberAttributeCheck,
 	BaseNumberCheck,
 	DerivedNumberAttributeCheck,
-} from "../../../../../card_story_game_types/index.ts";
-import type { GameSceneProfile } from "../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
+} from "../../../../../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionNumberComparisonsPreview from "./condition_number_comparisons_preview.tsx";
 import style from "./condition_number_attribute_check_preview.module.scss";
 
@@ -31,8 +31,8 @@ const ConditionNumberAttributeCheckPreview = memo(function ConditionNumberAttrib
 	);
 
 	return (
-		<span className={style.attributeCheck}>
-			<span className={style.attributeName}>{label}</span>
+		<span className={style.conditionPreviewAttributeCheck}>
+			<span className={style.conditionPreviewAttributeName}>{label}</span>
 			<ConditionNumberComparisonsPreview
 				comparisons={check.comparisons}
 				sceneProfile={sceneProfile}

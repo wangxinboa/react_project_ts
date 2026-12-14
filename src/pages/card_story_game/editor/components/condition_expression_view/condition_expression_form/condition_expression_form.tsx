@@ -14,7 +14,7 @@ interface ConditionExpressionFormProps {
 	targetDescription?: string;
 }
 
-/** 条件表单根组件；第一轮只支持叶子条件和数值属性。 */
+/** 叶子条件表单；编辑描述和属性条件。 */
 const ConditionExpressionForm = memo(function ConditionExpressionForm({
 	form,
 	sceneProfile,

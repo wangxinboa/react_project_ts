@@ -1,14 +1,14 @@
 .conditionBlock {
 	min-width: 0;
 	max-width: 100%;
-	white-space: nowrap;
+	font-size: 0.12rem;
 
 	&:hover {
 		> .conditionKeywordControl > .conditionKeyword {
 			color: #c9a227;
 		}
 
-		> .conditionOpenParen,
+		> .conditionKeywordControl > .conditionOpenParen,
 		> .conditionCloseParen {
 			color: #58c8d8;
 			transform: scale(1.5);
@@ -29,7 +29,21 @@
 			color: #8a8276;
 			font-weight: bold;
 			transition: color 0.15s;
-			cursor: pointer;
+		}
+
+		> .conditionOpenParen {
+			display: inline-block;
+			position: relative;
+			bottom: 0.01rem;
+			padding-right: 0.02rem;
+			padding-left: 0.01rem;
+			color: #8a8276;
+			font-weight: bold;
+			transform: scale(1);
+			transform-origin: center;
+			transition:
+				color 0.15s,
+				transform 0.15s;
 		}
 
 		> .conditionActions {
@@ -40,12 +54,12 @@
 			display: inline-flex;
 			align-items: center;
 			gap: 0.04rem;
+			min-width: 100%;
 			white-space: nowrap;
 			opacity: 0;
 			pointer-events: none;
 			transition: opacity 0.15s;
 
-			> .conditionEdit,
 			> .conditionDelete {
 				display: inline-flex;
 				align-items: center;
@@ -53,26 +67,15 @@
 				width: 0.18rem;
 				height: 0.18rem;
 				padding: 0;
-				border: 0.01rem solid rgba(88, 200, 216, 0.35);
+				border: 0.01rem solid rgba(248, 113, 113, 0.35);
 				border-radius: 0.02rem;
-				background: #17282b;
-				color: #58c8d8;
+				background: #2a1b1b;
+				color: #f87171;
 				cursor: pointer;
 				transition:
 					background 0.15s,
 					border-color 0.15s,
 					color 0.15s;
-
-				&:hover {
-					border-color: #58c8d8;
-					background: #1d3438;
-				}
-			}
-
-			> .conditionDelete {
-				border-color: rgba(248, 113, 113, 0.35);
-				background: #2a1b1b;
-				color: #f87171;
 
 				&:hover {
 					border-color: #f87171;
@@ -82,26 +85,61 @@
 		}
 	}
 
-	> .conditionOpenParen,
 	> .conditionCloseParen {
 		display: inline-block;
 		position: relative;
 		bottom: 0.01rem;
+		padding-left: 0.02rem;
 		color: #8a8276;
 		font-weight: bold;
 		transform: scale(1);
 		transform-origin: center;
+		align-self: flex-end;
 		transition:
 			color 0.15s,
 			transform 0.15s;
 	}
+}
 
-	> .conditionOpenParen {
-		padding-right: 0.02rem;
+.logicPreview {
+	min-width: 0;
+	max-width: 100%;
+
+	> .logicKeyword {
+		color: #8a8276;
+		font-weight: bold;
 	}
 
-	> .conditionCloseParen {
-		padding-left: 0.02rem;
-		align-self: flex-end;
+	> .logicOpenParen,
+	> .logicCloseParen {
+		color: #8a8276;
+		font-weight: bold;
+	}
+
+	> .logicItems {
+		min-width: 0;
+		max-width: 100%;
+
+		> .logicSeparator {
+			padding: 0 0.02rem;
+			color: #8a8276;
+			font-size: 0.12rem;
+			line-height: 0.16rem;
+		}
+
+		> .logicAdd {
+			padding: 0 0.04rem;
+			border: 0;
+			background: transparent;
+			color: #c9a227;
+			font-size: 0.12rem;
+			line-height: 0.18rem;
+			cursor: pointer;
+			transition: color 0.15s;
+
+			&:hover {
+				color: #f0c94a;
+			}
+		}
 	}
 }

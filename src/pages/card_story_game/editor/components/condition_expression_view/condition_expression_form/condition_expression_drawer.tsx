@@ -1,8 +1,7 @@
 import { forwardRef, memo, useCallback, useImperativeHandle, useState } from "react";
 import { Button, Drawer, Form } from "antd";
 
-import { isLogicCondition } from "../../../../card_story_game_types/index.ts";
-import type { Condition, ConditionExpression } from "../../../../card_story_game_types/index.ts";
+import type { Condition } from "../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { FormMode } from "../../../../../../utils/form_mode.ts";
 import ConditionExpressionForm from "./condition_expression_form.tsx";
@@ -10,17 +9,17 @@ import style from "./condition_expression_drawer.module.scss";
 
 export interface ConditionExpressionDrawerHandle {
 	create: () => void;
-	edit: (condition: ConditionExpression) => void;
+	edit: (condition: Condition) => void;
 	close: () => void;
 }
 
 interface ConditionExpressionDrawerProps {
 	sceneProfile: GameSceneProfile;
 	targetDescription?: string;
-	onSave: (condition: ConditionExpression) => boolean;
+	onSave: (condition: Condition) => boolean;
 }
 
-/** 条件编辑 Drawer；第一轮只编辑 desc 和数值属性条件。 */
+/** 叶子条件编辑 Drawer。 */
 const ConditionExpressionDrawer = memo(
 	forwardRef<ConditionExpressionDrawerHandle, ConditionExpressionDrawerProps>(function ConditionExpressionDrawer(
 		{ sceneProfile, targetDescription, onSave },
@@ -64,8 +63,7 @@ const ConditionExpressionDrawer = memo(
 					setOpen(true);
 				},
 				edit(condition) {
-					const editableCondition: Condition = isLogicCondition(condition) ? {} : condition;
-					form.setFieldsValue(editableCondition);
+					form.setFieldsValue(condition);
 					setMode(FormMode.EDIT);
 					setOpen(true);
 				},

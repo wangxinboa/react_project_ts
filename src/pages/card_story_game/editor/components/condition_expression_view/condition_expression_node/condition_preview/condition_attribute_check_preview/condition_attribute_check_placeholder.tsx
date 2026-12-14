@@ -4,7 +4,7 @@ import style from "./condition_attribute_check_preview.module.scss";
 
 /** 尚未实现的属性判断类型占位。 */
 const ConditionAttributeCheckPlaceholder = memo(function ConditionAttributeCheckPlaceholder() {
-	return <span className={style.placeholder}>该属性判断暂未实现</span>;
+	return <span className={style.conditionPreviewAttributePlaceholder}>该属性判断暂未实现</span>;
 });
 
 export default ConditionAttributeCheckPlaceholder;

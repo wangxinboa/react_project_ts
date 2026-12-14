@@ -1,0 +1,65 @@
+.conditionPreview {
+	position: relative;
+	min-width: 0;
+	max-width: 100%;
+	white-space: normal;
+
+	> .conditionPreviewAttributeList {
+		min-width: 0;
+		max-width: 100%;
+
+		> .separator {
+			color: #8a8276;
+			font-size: 0.12rem;
+			line-height: 0.16rem;
+		}
+	}
+
+	> .conditionPreviewActions {
+		position: absolute;
+		top: -0.18rem;
+		left: 0;
+		z-index: 2;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.15s;
+
+		> .conditionPreviewEdit {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 0.18rem;
+			height: 0.18rem;
+			padding: 0;
+			border: 0.01rem solid rgba(88, 200, 216, 0.35);
+			border-radius: 0.02rem;
+			background: #17282b;
+			color: #58c8d8;
+			cursor: pointer;
+			transition:
+				background 0.15s,
+				border-color 0.15s,
+				color 0.15s;
+
+			&:hover {
+				border-color: #58c8d8;
+				background: #1d3438;
+			}
+		}
+	}
+
+	&:hover > .conditionPreviewActions {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+.conditionPreviewEmpty {
+	color: #5f5a52;
+	font-size: 0.12rem;
+	font-style: italic;
+	line-height: 0.16rem;
+}

@@ -4,7 +4,7 @@ import type { Formula } from "../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { FormulaOp } from "../../../../card_story_game_types/index.ts";
 import FormulaView from "../formula_view.tsx";
-import FormulaTypeSelect from "../formula_type_select.tsx";
+import FormulaTypeSelect from "../formula_type_select/formula_type_select.tsx";
 import formulaStyle from "../formula_view.module.scss";
 import style from "./formula_add_expression.module.scss";
 

@@ -1,11 +1,9 @@
-import { memo, useCallback, useRef } from "react";
+import { memo, useCallback } from "react";
 
 import type { ConditionExpression, Formula } from "../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { FormulaOp } from "../../../card_story_game_types/index.ts";
-import ConditionExpressionDrawer from "../condition_expression/condition_expression_form/condition_expression_drawer.tsx";
-import type { ConditionExpressionDrawerHandle } from "../condition_expression/condition_expression_form/condition_expression_drawer.tsx";
-import ConditionExpressionView from "../condition_expression/condition_expression_view.tsx";
+import ConditionExpressionView from "../condition_expression_view/condition_expression_view.tsx";
 import FormulaViewNode from "./formula_view_node.tsx";
 import { createFormula } from "./formula_op_meta.ts";
 import style from "./formula_view.module.scss";
@@ -23,15 +21,8 @@ interface FormulaViewProps {
 	onDelete?: () => void;
 }
 
-/** 公式表达式入口；条件当前只展示空骨架。 */
-const FormulaView = memo(function FormulaView({
-	sceneProfile,
-	value,
-	onChange,
-	onDelete,
-}: FormulaViewProps) {
-	const conditionDrawerRef = useRef<ConditionExpressionDrawerHandle>(null);
-
+/** 公式表达式入口。 */
+const FormulaView = memo(function FormulaView({ sceneProfile, value, onChange, onDelete }: FormulaViewProps) {
 	const handleTypeChange = useCallback(
 		(op: FormulaOp) => {
 			const next = createFormula(op);
@@ -43,14 +34,10 @@ const FormulaView = memo(function FormulaView({
 
 	const hasCondition = Boolean(value?.condition);
 
-	const handleOpenCondition = useCallback(() => {
-		if (value?.condition) {
-			conditionDrawerRef.current?.edit(value.condition);
-			return;
-		}
-
-		conditionDrawerRef.current?.create();
-	}, [value?.condition]);
+	const handleAddCondition = useCallback(() => {
+		if (!value) return;
+		onChange?.({ ...value, condition: {} });
+	}, [onChange, value]);
 
 	const handleDeleteCondition = useCallback(() => {
 		if (!value) return;
@@ -58,15 +45,6 @@ const FormulaView = memo(function FormulaView({
 		delete next.condition;
 		onChange?.(next);
 	}, [onChange, value]);
-
-	const handleSaveCondition = useCallback(
-		(condition: ConditionExpression) => {
-			if (!value) return false;
-			onChange?.({ ...value, condition });
-			return true;
-		},
-		[onChange, value],
-	);
 
 	const handleConditionChange = useCallback(
 		(condition: ConditionExpression) => {
@@ -92,13 +70,12 @@ const FormulaView = memo(function FormulaView({
 							onChange={onChange}
 							onDelete={onDelete}
 							hasCondition={hasCondition}
-							onConditionClick={handleOpenCondition}
+							onConditionClick={hasCondition ? undefined : handleAddCondition}
 							onTypeChange={handleTypeChange}
 						/>
 						<span className={style.formulaNodeCloseBracket}>]</span>
 						<ConditionExpressionView
 							value={value.condition}
-							onEdit={handleOpenCondition}
 							onDelete={handleDeleteCondition}
 							classNames={CONDITION_CLASS_NAMES}
 							sceneProfile={sceneProfile}
@@ -114,12 +91,11 @@ const FormulaView = memo(function FormulaView({
 						onChange={onChange}
 						onDelete={onDelete}
 						hasCondition={hasCondition}
-						onConditionClick={handleOpenCondition}
+						onConditionClick={hasCondition ? undefined : handleAddCondition}
 						onTypeChange={handleTypeChange}
 					/>
 				</span>
 			)}
-			<ConditionExpressionDrawer ref={conditionDrawerRef} sceneProfile={sceneProfile} onSave={handleSaveCondition} />
 		</>
 	);
 });
