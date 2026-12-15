@@ -4,7 +4,7 @@ import type { Condition, ConditionExpression, ConditionGroup } from "../../../..
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionExpressionNode from "./condition_expression_node.tsx";
 import { ConditionKindLabel } from "../condition_expression_meta.ts";
-import style from "../condition_expression_view.module.scss";
+import style from "./condition_expression_node.module.scss";
 
 interface ConditionGroupPreviewProps {
 	value: ConditionGroup;
@@ -33,14 +33,14 @@ const ConditionGroupPreview = memo(function ConditionGroupPreview({
 	}, [onChange, onRequestAddChild, value]);
 
 	return (
-		<span className={style.logicPreview}>
-			{isRoot ? null : <span className={style.logicKeyword}>{label}</span>}
-			<span className={style.logicOpenParen}>(</span>
+		<span className={style.conditionPreviewLogic}>
+			{isRoot ? null : <span className={style.conditionPreviewLogicKeyword}>{label}</span>}
+			<span className={style.conditionPreviewLogicOpenParen}>(</span>
 
-			<span className={style.logicItems}>
+			<span className={style.conditionPreviewLogicItems}>
 				{value.items.map((child, index) => (
 					<Fragment key={index}>
-						{index > 0 ? <span className={style.logicSeparator}>,</span> : null}
+						{index > 0 ? <span className={style.conditionPreviewLogicSeparator}>,</span> : null}
 						<ConditionExpressionNode
 							value={child}
 							sceneProfile={sceneProfile}
@@ -55,13 +55,13 @@ const ConditionGroupPreview = memo(function ConditionGroupPreview({
 					</Fragment>
 				))}
 
-				{value.items.length > 0 ? <span className={style.logicSeparator}>,</span> : null}
-				<span className={style.logicAdd} onClick={handleAddChild} title="添加子条件">
+				{value.items.length > 0 ? <span className={style.conditionPreviewLogicSeparator}>,</span> : null}
+				<span className={style.conditionPreviewLogicAdd} onClick={handleAddChild} title="添加子条件">
 					...
 				</span>
 			</span>
 
-			<span className={style.logicCloseParen}>)</span>
+			<span className={style.conditionPreviewLogicCloseParen}>)</span>
 		</span>
 	);
 });

@@ -1,0 +1,42 @@
+.conditionPreviewLogic {
+	min-width: 0;
+	max-width: 100%;
+
+	> .conditionPreviewLogicKeyword {
+		color: #8a8276;
+		font-weight: bold;
+	}
+
+	> .conditionPreviewLogicOpenParen,
+	> .conditionPreviewLogicCloseParen {
+		color: #8a8276;
+		font-weight: bold;
+	}
+
+	> .conditionPreviewLogicItems {
+		min-width: 0;
+		max-width: 100%;
+
+		> .conditionPreviewLogicSeparator {
+			padding: 0 0.02rem;
+			color: #8a8276;
+			font-size: 0.12rem;
+			line-height: 0.16rem;
+		}
+
+		> .conditionPreviewLogicAdd {
+			padding: 0 0.04rem;
+			border: 0;
+			background: transparent;
+			color: #c9a227;
+			font-size: 0.12rem;
+			line-height: 0.18rem;
+			cursor: pointer;
+			transition: color 0.15s;
+
+			&:hover {
+				color: #f0c94a;
+			}
+		}
+	}
+}

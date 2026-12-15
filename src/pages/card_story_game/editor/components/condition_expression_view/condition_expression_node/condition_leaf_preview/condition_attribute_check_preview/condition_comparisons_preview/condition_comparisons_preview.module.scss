@@ -1,18 +1,18 @@
-.conditionPreviewComparisonList {
+.conditionLeafPreviewComparisonList {
 	min-width: 0;
 
-	> .conditionPreviewComparisonSeparator {
+	> .conditionLeafPreviewComparisonSeparator {
 		color: #8a8276;
 		font-size: 0.12rem;
 		line-height: 0.16rem;
 	}
 
-	> .conditionPreviewComparisonItem {
+	> .conditionLeafPreviewComparisonItem {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.02rem;
 
-		> .conditionPreviewComparisonComparator {
+		> .conditionLeafPreviewComparisonComparator {
 			margin: 0 0.04rem;
 			color: #8a8276;
 			font-size: 0.12rem;

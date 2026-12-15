@@ -4,7 +4,7 @@ import { ConditionNotKind, isCondition } from "../../../../card_story_game_types
 import type { Condition, ConditionExpression } from "../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionGroupPreview from "./condition_group_preview.tsx";
-import ConditionPreview from "./condition_preview/condition_preview.tsx";
+import ConditionLeafPreview from "./condition_leaf_preview/condition_leaf_preview.tsx";
 import ConditionNotPreview from "./condition_not_preview.tsx";
 
 interface ConditionExpressionNodeProps {
@@ -27,7 +27,7 @@ const ConditionExpressionNode = memo(function ConditionExpressionNode({
 }: ConditionExpressionNodeProps) {
 	if (isCondition(value)) {
 		return (
-			<ConditionPreview
+			<ConditionLeafPreview
 				condition={value}
 				sceneProfile={sceneProfile}
 				onChange={onChange}

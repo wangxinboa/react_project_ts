@@ -59,12 +59,12 @@ const ConditionCardRefListAttributeCheckPreview = memo(function ConditionCardRef
 	);
 
 	return (
-		<span className={style.conditionPreviewCardRefListAttributeCheck}>
-			<span className={style.conditionPreviewCardRefListAttributeName}>{label}</span>
+		<span className={style.conditionLeafPreviewCardRefListAttributeCheck}>
+			<span className={style.conditionLeafPreviewCardRefListAttributeName}>{label}</span>
 
 			{hasComparisons ? (
 				<>
-					{condition ? <span className={style.conditionPreviewCardRefListMatchConditionPrefix}>中符合条件</span> : null}
+					{condition ? <span className={style.conditionLeafPreviewCardRefListMatchConditionPrefix}>中符合条件</span> : null}
 					{condition ? (
 						<ConditionExpressionView
 							value={condition}
@@ -74,7 +74,7 @@ const ConditionCardRefListAttributeCheckPreview = memo(function ConditionCardRef
 							onDelete={handleConditionDelete}
 						/>
 					) : null}
-					<span className={style.conditionPreviewCardRefListQuantityPrefix}>的匹配数量是否</span>
+					<span className={style.conditionLeafPreviewCardRefListQuantityPrefix}>的匹配数量是否</span>
 					<ConditionComparisonsPreview
 						comparisons={comparisons}
 						sceneProfile={sceneProfile}
@@ -83,7 +83,7 @@ const ConditionCardRefListAttributeCheckPreview = memo(function ConditionCardRef
 				</>
 			) : condition ? (
 				<>
-					<span className={style.conditionPreviewCardRefListConditionOnlyPrefix}>中是否存在符合条件</span>
+					<span className={style.conditionLeafPreviewCardRefListConditionOnlyPrefix}>中是否存在符合条件</span>
 					<ConditionExpressionView
 						value={condition}
 						sceneProfile={sceneProfile}
@@ -91,7 +91,7 @@ const ConditionCardRefListAttributeCheckPreview = memo(function ConditionCardRef
 						onChange={handleConditionChange}
 						onDelete={handleConditionDelete}
 					/>
-					<span className={style.conditionPreviewCardRefListConditionOnlySuffix}>的卡</span>
+					<span className={style.conditionLeafPreviewCardRefListConditionOnlySuffix}>的卡</span>
 				</>
 			) : null}
 		</span>

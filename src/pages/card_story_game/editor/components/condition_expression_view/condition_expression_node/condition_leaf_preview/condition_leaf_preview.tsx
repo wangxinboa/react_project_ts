@@ -5,9 +5,9 @@ import type { AttributeCheck, Condition } from "../../../../../card_story_game_t
 import type { GameSceneProfile } from "../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionAttributeCheckPreview from "./condition_attribute_check_preview/condition_attribute_check_preview.tsx";
 import ConditionDescPreview from "./condition_desc_preview/condition_desc_preview.tsx";
-import style from "./condition_preview.module.scss";
+import style from "./condition_leaf_preview.module.scss";
 
-interface ConditionPreviewProps {
+interface ConditionLeafPreviewProps {
 	condition: Condition;
 	sceneProfile: GameSceneProfile;
 	onChange?: (condition: Condition) => void;
@@ -15,12 +15,12 @@ interface ConditionPreviewProps {
 }
 
 /** 叶子条件内容；desc 和属性判断分行组合。 */
-const ConditionPreview = memo(function ConditionPreview({
+const ConditionLeafPreview = memo(function ConditionLeafPreview({
 	condition,
 	sceneProfile,
 	onChange,
 	onRequestEditLeaf,
-}: ConditionPreviewProps) {
+}: ConditionLeafPreviewProps) {
 	const handleAttributeChange = useCallback(
 		(index: number, nextCheck: AttributeCheck) => {
 			if (!condition.attributes) return;
@@ -39,15 +39,15 @@ const ConditionPreview = memo(function ConditionPreview({
 	const isEmpty = !condition.desc && !hasAttributes;
 
 	return (
-		<span className={style.conditionPreview}>
+		<span className={style.conditionLeafPreview}>
 			{isEmpty ? (
-				<span className={style.conditionPreviewEmpty}>空条件</span>
+				<span className={style.conditionLeafPreviewEmpty}>空条件</span>
 			) : (
 				<>
 					{condition.desc ? <ConditionDescPreview desc={condition.desc} /> : null}
 
 					{hasAttributes ? (
-						<span className={style.conditionPreviewAttributeList}>
+						<span className={style.conditionLeafPreviewAttributeList}>
 							{condition.attributes?.map((check, index) => (
 								<Fragment key={`${check.type}-${check.attributeId}-${index}`}>
 									{index > 0 ? <span className={style.separator}>；</span> : null}
@@ -64,10 +64,10 @@ const ConditionPreview = memo(function ConditionPreview({
 			)}
 
 			{onRequestEditLeaf ? (
-				<span className={style.conditionPreviewActions}>
+				<span className={style.conditionLeafPreviewActions}>
 					<button
 						type="button"
-						className={style.conditionPreviewEdit}
+						className={style.conditionLeafPreviewEdit}
 						onClick={handleRequestEdit}
 						title="编辑条件"
 						aria-label="编辑条件"
@@ -80,4 +80,4 @@ const ConditionPreview = memo(function ConditionPreview({
 	);
 });
 
-export default ConditionPreview;
+export default ConditionLeafPreview;

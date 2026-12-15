@@ -29,12 +29,12 @@ const ConditionComparisonsPreview = memo(function ConditionComparisonsPreview({
 	);
 
 	return (
-		<span className={style.conditionPreviewComparisonList}>
+		<span className={style.conditionLeafPreviewComparisonList}>
 			{comparisons.map((comparison, index) => (
 				<Fragment key={index}>
-					{index > 0 ? <span className={style.conditionPreviewComparisonSeparator}>且</span> : null}
-					<span className={style.conditionPreviewComparisonItem}>
-						<span className={style.conditionPreviewComparisonComparator}>{NumberComparatorLabel[comparison.comparator]}</span>
+					{index > 0 ? <span className={style.conditionLeafPreviewComparisonSeparator}>且</span> : null}
+					<span className={style.conditionLeafPreviewComparisonItem}>
+						<span className={style.conditionLeafPreviewComparisonComparator}>{NumberComparatorLabel[comparison.comparator]}</span>
 						<FormulaView
 							value={comparison.value}
 							sceneProfile={sceneProfile}

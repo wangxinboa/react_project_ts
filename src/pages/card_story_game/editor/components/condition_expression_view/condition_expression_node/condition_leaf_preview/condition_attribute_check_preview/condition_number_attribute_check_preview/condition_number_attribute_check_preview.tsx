@@ -31,8 +31,8 @@ const ConditionNumberAttributeCheckPreview = memo(function ConditionNumberAttrib
 	);
 
 	return (
-		<span className={style.conditionPreviewNumberAttributeCheck}>
-			<span className={style.conditionPreviewNumberAttributeName}>{label}</span>
+		<span className={style.conditionLeafPreviewNumberAttributeCheck}>
+			<span className={style.conditionLeafPreviewNumberAttributeName}>{label}</span>
 			<ConditionComparisonsPreview
 				comparisons={check.comparisons}
 				sceneProfile={sceneProfile}

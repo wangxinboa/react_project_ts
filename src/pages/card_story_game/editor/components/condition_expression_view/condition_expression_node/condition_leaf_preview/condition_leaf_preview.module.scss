@@ -1,10 +1,10 @@
-.conditionPreview {
+.conditionLeafPreview {
 	position: relative;
 	min-width: 0;
 	max-width: 100%;
 	white-space: normal;
 
-	> .conditionPreviewAttributeList {
+	> .conditionLeafPreviewAttributeList {
 		min-width: 0;
 		max-width: 100%;
 
@@ -15,7 +15,7 @@
 		}
 	}
 
-	> .conditionPreviewActions {
+	> .conditionLeafPreviewActions {
 		position: absolute;
 		top: -0.18rem;
 		left: 0;
@@ -27,7 +27,7 @@
 		pointer-events: none;
 		transition: opacity 0.15s;
 
-		> .conditionPreviewEdit {
+		> .conditionLeafPreviewEdit {
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
@@ -51,13 +51,13 @@
 		}
 	}
 
-	&:hover > .conditionPreviewActions {
+	&:hover > .conditionLeafPreviewActions {
 		opacity: 1;
 		pointer-events: auto;
 	}
 }
 
-.conditionPreviewEmpty {
+.conditionLeafPreviewEmpty {
 	color: #5f5a52;
 	font-size: 0.12rem;
 	font-style: italic;

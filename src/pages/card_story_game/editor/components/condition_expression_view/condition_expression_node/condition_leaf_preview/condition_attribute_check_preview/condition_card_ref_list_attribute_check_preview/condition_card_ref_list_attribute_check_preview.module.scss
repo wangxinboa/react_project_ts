@@ -1,0 +1,22 @@
+.conditionLeafPreviewCardRefListAttributeCheck {
+	min-width: 0;
+	max-width: 100%;
+	color: #8a8276;
+
+	> .conditionLeafPreviewCardRefListAttributeName,
+	> .conditionLeafPreviewCardRefListMatchConditionPrefix,
+	> .conditionLeafPreviewCardRefListQuantityPrefix,
+	> .conditionLeafPreviewCardRefListConditionOnlyPrefix,
+	> .conditionLeafPreviewCardRefListConditionOnlySuffix {
+		color: #8a8276;
+		font-size: 0.12rem;
+		line-height: 0.16rem;
+	}
+	> .conditionLeafPreviewCardRefListAttributeName,
+	> .conditionLeafPreviewCardRefListMatchConditionPrefix {
+		padding: 0.04rem 0.04rem 0.04rem 0;
+	}
+	> .conditionLeafPreviewCardRefListQuantityPrefix {
+		padding: 0.04rem;
+	}
+}
