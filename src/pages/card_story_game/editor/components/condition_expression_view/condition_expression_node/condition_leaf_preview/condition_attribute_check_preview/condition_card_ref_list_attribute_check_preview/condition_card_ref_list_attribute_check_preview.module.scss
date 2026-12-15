@@ -6,17 +6,35 @@
 	> .conditionLeafPreviewCardRefListAttributeName,
 	> .conditionLeafPreviewCardRefListMatchConditionPrefix,
 	> .conditionLeafPreviewCardRefListQuantityPrefix,
+	> .conditionLeafPreviewCardRefListCountPrefix,
 	> .conditionLeafPreviewCardRefListConditionOnlyPrefix,
 	> .conditionLeafPreviewCardRefListConditionOnlySuffix {
 		color: #8a8276;
 		font-size: 0.12rem;
 		line-height: 0.16rem;
 	}
+
 	> .conditionLeafPreviewCardRefListAttributeName,
-	> .conditionLeafPreviewCardRefListMatchConditionPrefix {
-		padding: 0.04rem 0.04rem 0.04rem 0;
+	> .conditionLeafPreviewCardRefListMatchConditionPrefix,
+	> .conditionLeafPreviewCardRefListConditionOnlyPrefix {
+		padding: 0 0.04rem 0 0;
 	}
+
+	> .conditionLeafPreviewCardRefListConditionOnlySuffix {
+		padding: 0 0 0 0.04rem;
+	}
+
+	> .conditionLeafPreviewCardRefListCountPrefix {
+		padding: 0 0.02rem 0 0;
+	}
+
 	> .conditionLeafPreviewCardRefListQuantityPrefix {
-		padding: 0.04rem;
+		padding: 0 0.02rem 0 0.04rem;
+	}
+
+	> .conditionLeafPreviewCardRefListWarning {
+		color: #f87171;
+		font-size: 0.12rem;
+		line-height: 0.16rem;
 	}
 }
