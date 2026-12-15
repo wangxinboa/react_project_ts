@@ -10,9 +10,8 @@
 
 .conditionField {
 	display: flex;
-	flex-wrap: wrap;
+	flex-direction: column;
 	align-items: flex-start;
-	gap: 0.04rem;
 	min-width: 0;
 
 	> .conditionLabel {

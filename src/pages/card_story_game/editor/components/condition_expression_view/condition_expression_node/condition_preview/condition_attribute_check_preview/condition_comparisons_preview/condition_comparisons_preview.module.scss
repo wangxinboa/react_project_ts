@@ -1,0 +1,22 @@
+.conditionPreviewComparisonList {
+	min-width: 0;
+
+	> .conditionPreviewComparisonSeparator {
+		color: #8a8276;
+		font-size: 0.12rem;
+		line-height: 0.16rem;
+	}
+
+	> .conditionPreviewComparisonItem {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.02rem;
+
+		> .conditionPreviewComparisonComparator {
+			margin: 0 0.04rem;
+			color: #8a8276;
+			font-size: 0.12rem;
+			line-height: 0.16rem;
+		}
+	}
+}

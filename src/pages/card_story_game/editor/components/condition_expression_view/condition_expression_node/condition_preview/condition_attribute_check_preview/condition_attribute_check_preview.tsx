@@ -5,6 +5,7 @@ import type { AttributeCheck } from "../../../../../../card_story_game_types/ind
 import type { GameSceneProfile } from "../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionAttributeCheckPlaceholder from "./condition_attribute_check_placeholder.tsx";
 import ConditionCardRefAttributeCheckPreview from "./condition_card_ref_attribute_check_preview/condition_card_ref_attribute_check_preview.tsx";
+import ConditionCardRefListAttributeCheckPreview from "./condition_card_ref_list_attribute_check_preview/condition_card_ref_list_attribute_check_preview.tsx";
 import ConditionNumberAttributeCheckPreview from "./condition_number_attribute_check_preview/condition_number_attribute_check_preview.tsx";
 
 interface ConditionAttributeCheckPreviewProps {
@@ -25,6 +26,8 @@ const ConditionAttributeCheckPreview = memo(function ConditionAttributeCheckPrev
 			return <ConditionNumberAttributeCheckPreview check={check} sceneProfile={sceneProfile} onChange={onChange} />;
 		case AttributeType.CARD_REF:
 			return <ConditionCardRefAttributeCheckPreview check={check} sceneProfile={sceneProfile} />;
+		case AttributeType.CARD_REF_LIST:
+			return <ConditionCardRefListAttributeCheckPreview check={check} sceneProfile={sceneProfile} onChange={onChange} />;
 		default:
 			return <ConditionAttributeCheckPlaceholder />;
 	}

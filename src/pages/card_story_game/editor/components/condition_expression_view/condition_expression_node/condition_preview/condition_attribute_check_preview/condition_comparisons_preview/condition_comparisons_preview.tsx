@@ -4,20 +4,20 @@ import type { BaseNumberCheck, Formula } from "../../../../../../../card_story_g
 import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { NumberComparatorLabel } from "../../../../condition_expression_meta.ts";
 import FormulaView from "../../../../../formula_view/formula_view.tsx";
-import style from "./condition_number_attribute_check_preview.module.scss";
+import style from "./condition_comparisons_preview.module.scss";
 
-interface ConditionNumberComparisonsPreviewProps {
+interface ConditionComparisonsPreviewProps {
 	comparisons: BaseNumberCheck[];
 	sceneProfile: GameSceneProfile;
 	onChange?: (comparisons: BaseNumberCheck[]) => void;
 }
 
-/** 数值比较条件回显。 */
-const ConditionNumberComparisonsPreview = memo(function ConditionNumberComparisonsPreview({
+/** 数字比较列表回显。 */
+const ConditionComparisonsPreview = memo(function ConditionComparisonsPreview({
 	comparisons,
 	sceneProfile,
 	onChange,
-}: ConditionNumberComparisonsPreviewProps) {
+}: ConditionComparisonsPreviewProps) {
 	const handleComparisonChange = useCallback(
 		(index: number, value: Formula) => {
 			if (!onChange) return;
@@ -29,12 +29,12 @@ const ConditionNumberComparisonsPreview = memo(function ConditionNumberCompariso
 	);
 
 	return (
-		<span className={style.comparisonList}>
+		<span className={style.conditionPreviewComparisonList}>
 			{comparisons.map((comparison, index) => (
 				<Fragment key={index}>
-					{index > 0 ? <span className={style.separator}>且</span> : null}
-					<span className={style.comparisonItem}>
-						<span className={style.comparator}>{NumberComparatorLabel[comparison.comparator]}</span>
+					{index > 0 ? <span className={style.conditionPreviewComparisonSeparator}>且</span> : null}
+					<span className={style.conditionPreviewComparisonItem}>
+						<span className={style.conditionPreviewComparisonComparator}>{NumberComparatorLabel[comparison.comparator]}</span>
 						<FormulaView
 							value={comparison.value}
 							sceneProfile={sceneProfile}
@@ -47,4 +47,4 @@ const ConditionNumberComparisonsPreview = memo(function ConditionNumberCompariso
 	);
 });
 
-export default ConditionNumberComparisonsPreview;
+export default ConditionComparisonsPreview;
