@@ -18,7 +18,100 @@
           {
             "op": "literal",
             "value": 0,
-            "condition": {}
+            "condition": {
+              "kind": "and",
+              "items": [
+                {
+                  "desc": "测试且条件",
+                  "attributes": [
+                    {
+                      "type": "baseNumber",
+                      "attributeId": 1,
+                      "comparisons": [
+                        {
+                          "comparator": "gt",
+                          "value": {
+                            "op": "literal",
+                            "value": 0
+                          }
+                        },
+                        {
+                          "comparator": "lte",
+                          "value": {
+                            "op": "literal",
+                            "value": 10
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "cardRefList",
+                      "attributeId": 5,
+                      "refListsMatch": {
+                        "comparisons": [
+                          {
+                            "comparator": "gt",
+                            "value": {
+                              "op": "literal",
+                              "value": 0
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "desc": "测试且条件1",
+                  "attributes": [
+                    {
+                      "type": "derivedNumber",
+                      "attributeId": 2,
+                      "comparisons": [
+                        {
+                          "comparator": "gt",
+                          "value": {
+                            "op": "literal",
+                            "value": 0
+                          }
+                        },
+                        {
+                          "comparator": "lt",
+                          "value": {
+                            "op": "literal",
+                            "value": 100
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "cardRefList",
+                      "attributeId": 5,
+                      "refListsMatch": {
+                        "condition": {
+                          "attributes": [
+                            {
+                              "type": "baseNumber",
+                              "attributeId": 1,
+                              "comparisons": [
+                                {
+                                  "comparator": "lte",
+                                  "value": {
+                                    "op": "literal",
+                                    "value": 10
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "comparisons": []
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
           },
           {
             "condition": {},
