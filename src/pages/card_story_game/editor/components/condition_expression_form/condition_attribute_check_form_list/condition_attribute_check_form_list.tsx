@@ -2,8 +2,8 @@ import { memo, useCallback } from "react";
 import { PlusOutlined } from "@ant-design/icons";
 import { Button, Form } from "antd";
 
-import type { AttributeCheck } from "../../../../../card_story_game_types/index.ts";
-import type { GameSceneProfile } from "../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
+import type { AttributeCheck } from "../../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionAttributeCheck from "./condition_attribute_check.tsx";
 import style from "./condition_attribute_check_form_list.module.scss";
 

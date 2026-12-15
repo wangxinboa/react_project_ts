@@ -2,9 +2,9 @@ import { memo } from "react";
 import { Form } from "antd";
 import type { FormInstance } from "antd";
 
-import type { Condition } from "../../../../card_story_game_types/index.ts";
-import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import CustomTextArea from "../../../../../../components/custom_text_area/custom_text_area.tsx";
+import type { Condition } from "../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
+import CustomTextArea from "../../../../../components/custom_text_area/custom_text_area.tsx";
 import ConditionAttributeCheckFormList from "./condition_attribute_check_form_list/condition_attribute_check_form_list.tsx";
 import style from "./condition_expression_form.module.scss";
 

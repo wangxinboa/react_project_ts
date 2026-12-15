@@ -1,9 +1,9 @@
 import { memo } from "react";
 import { Form } from "antd";
 
-import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
+import type { GameSceneProfile } from "../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionAttributeComparisonsFormList from "../condition_attribute_comparisons_form_list/condition_attribute_comparisons_form_list.tsx";
-import ConditionExpressionField from "./condition_expression_field.tsx";
+import ConditionCardRefListMatchConditionField from "./condition_card_ref_list_match_condition_field.tsx";
 import style from "./condition_attribute_card_ref_list_form.module.scss";
 
 interface ConditionAttributeCardRefListFormProps {
@@ -19,7 +19,7 @@ const ConditionAttributeCardRefListForm = memo(function ConditionAttributeCardRe
 	return (
 		<div className={style.refListsMatch}>
 			<Form.Item className={style.conditionItem} name={[index, "refListsMatch", "condition"]}>
-				<ConditionExpressionField sceneProfile={sceneProfile} />
+				<ConditionCardRefListMatchConditionField sceneProfile={sceneProfile} />
 			</Form.Item>
 
 			<div className={style.quantityField}>

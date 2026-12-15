@@ -6,8 +6,8 @@ import type { Condition, ConditionExpression } from "../../../card_story_game_ty
 import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionExpressionNode from "./condition_expression_node/condition_expression_node.tsx";
 import ConditionTypeSelect from "./condition_type_select/condition_type_select.tsx";
-import ConditionExpressionDrawer from "./condition_expression_form/condition_expression_drawer.tsx";
-import type { ConditionExpressionDrawerHandle } from "./condition_expression_form/condition_expression_drawer.tsx";
+import ConditionExpressionDrawer from "../condition_expression_form/condition_expression_drawer.tsx";
+import type { ConditionExpressionDrawerHandle } from "../condition_expression_form/condition_expression_drawer.tsx";
 import { createEmptyConditionExpression, getConditionKind, hasConditionContent } from "./condition_expression_kind.ts";
 import type { ConditionKind } from "./condition_expression_meta.ts";
 import style from "./condition_expression_view.module.scss";

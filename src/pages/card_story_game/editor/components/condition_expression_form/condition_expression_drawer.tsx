@@ -1,9 +1,9 @@
 import { forwardRef, memo, useCallback, useImperativeHandle, useState } from "react";
 import { Button, Drawer, Form } from "antd";
 
-import type { Condition } from "../../../../card_story_game_types/index.ts";
-import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import { FormMode } from "../../../../../../utils/form_mode.ts";
+import type { Condition } from "../../../card_story_game_types/index.ts";
+import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
+import { FormMode } from "../../../../../utils/form_mode.ts";
 import ConditionExpressionForm from "./condition_expression_form.tsx";
 import style from "./condition_expression_drawer.module.scss";
 
