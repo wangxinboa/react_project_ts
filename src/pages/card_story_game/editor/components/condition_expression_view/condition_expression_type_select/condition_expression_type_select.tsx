@@ -4,15 +4,15 @@ import { Popover } from "antd";
 
 import { ConditionKindLabel, ConditionKindOptions } from "../condition_expression_meta.ts";
 import type { ConditionKind } from "../condition_expression_meta.ts";
-import style from "./condition_type_select.module.scss";
+import style from "./condition_expression_type_select.module.scss";
 
-interface ConditionTypeSelectProps {
+interface ConditionExpressionTypeSelectProps {
 	value: ConditionKind;
 	onChange: (value: ConditionKind) => void;
 }
 
 /** 点击条件类型标记切换普通 / AND / OR / NOT。 */
-const ConditionTypeSelect = memo(function ConditionTypeSelect({ value, onChange }: ConditionTypeSelectProps) {
+const ConditionExpressionTypeSelect = memo(function ConditionExpressionTypeSelect({ value, onChange }: ConditionExpressionTypeSelectProps) {
 	const [open, setOpen] = useState(false);
 
 	const handleOptionClick = useCallback(
@@ -53,4 +53,4 @@ const ConditionTypeSelect = memo(function ConditionTypeSelect({ value, onChange 
 	);
 });
 
-export default ConditionTypeSelect;
+export default ConditionExpressionTypeSelect;

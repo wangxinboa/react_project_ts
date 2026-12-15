@@ -5,7 +5,7 @@ import { App } from "antd";
 import type { Condition, ConditionExpression } from "../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionExpressionNode from "./condition_expression_node/condition_expression_node.tsx";
-import ConditionTypeSelect from "./condition_type_select/condition_type_select.tsx";
+import ConditionExpressionTypeSelect from "./condition_expression_type_select/condition_expression_type_select.tsx";
 import ConditionExpressionDrawer from "../condition_expression_form/condition_expression_drawer.tsx";
 import type { ConditionExpressionDrawerHandle } from "../condition_expression_form/condition_expression_drawer.tsx";
 import { createEmptyConditionExpression, getConditionKind, hasConditionContent } from "./condition_expression_kind.ts";
@@ -109,7 +109,7 @@ const ConditionExpressionView = memo(function ConditionExpressionView({
 					) : null}
 					<span className={`${style.conditionOpenParen} ${classNames?.paren ?? ""}`}>(</span>
 				</span>
-				<ConditionTypeSelect value={getConditionKind(value)} onChange={handleKindChange} />
+				<ConditionExpressionTypeSelect value={getConditionKind(value)} onChange={handleKindChange} />
 				<ConditionExpressionNode
 					value={value}
 					sceneProfile={sceneProfile}
