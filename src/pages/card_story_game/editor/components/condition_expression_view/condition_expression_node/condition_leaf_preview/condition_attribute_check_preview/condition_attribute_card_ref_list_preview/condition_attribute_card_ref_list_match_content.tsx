@@ -34,7 +34,7 @@ const ConditionAttributeCardRefListMatchContent = memo(function ConditionAttribu
 		case ConditionAttributeCardRefListMatchMode.BOTH:
 			return (
 				<>
-					<span className={style.conditionLeafPreviewCardRefListMatchConditionPrefix}>中符合条件</span>
+					<span className={style.conditionAttributeCardRefListPreviewMatchConditionPrefix}>中符合条件</span>
 					<ConditionExpressionView
 						value={condition}
 						sceneProfile={sceneProfile}
@@ -42,7 +42,7 @@ const ConditionAttributeCardRefListMatchContent = memo(function ConditionAttribu
 						onChange={onConditionChange}
 						onDelete={onConditionDelete}
 					/>
-					<span className={style.conditionLeafPreviewCardRefListQuantityPrefix}>的匹配数量是否</span>
+					<span className={style.conditionAttributeCardRefListPreviewQuantityPrefix}>的匹配数量是否</span>
 					<ConditionAttributeComparisonsPreview
 						comparisons={comparisons}
 						sceneProfile={sceneProfile}
@@ -53,7 +53,7 @@ const ConditionAttributeCardRefListMatchContent = memo(function ConditionAttribu
 		case ConditionAttributeCardRefListMatchMode.COMPARISONS_ONLY:
 			return (
 				<>
-					<span className={style.conditionLeafPreviewCardRefListCountPrefix}>的数量是否</span>
+					<span className={style.conditionAttributeCardRefListPreviewCountPrefix}>的数量是否</span>
 					<ConditionAttributeComparisonsPreview
 						comparisons={comparisons}
 						sceneProfile={sceneProfile}
@@ -64,7 +64,7 @@ const ConditionAttributeCardRefListMatchContent = memo(function ConditionAttribu
 		case ConditionAttributeCardRefListMatchMode.CONDITION_ONLY:
 			return (
 				<>
-					<span className={style.conditionLeafPreviewCardRefListConditionOnlyPrefix}>中是否存在符合条件</span>
+					<span className={style.conditionAttributeCardRefListPreviewConditionOnlyPrefix}>中是否存在符合条件</span>
 					<ConditionExpressionView
 						value={condition}
 						sceneProfile={sceneProfile}
@@ -72,12 +72,12 @@ const ConditionAttributeCardRefListMatchContent = memo(function ConditionAttribu
 						onChange={onConditionChange}
 						onDelete={onConditionDelete}
 					/>
-					<span className={style.conditionLeafPreviewCardRefListConditionOnlySuffix}>的卡</span>
+					<span className={style.conditionAttributeCardRefListPreviewConditionOnlySuffix}>的卡</span>
 				</>
 			);
 		default:
 			return (
-				<span className={style.conditionLeafPreviewCardRefListWarning}>cardRefList 类型的条件属性检查格式有误</span>
+				<span className={style.conditionAttributeCardRefListPreviewWarning}>cardRefList 类型的条件属性检查格式有误</span>
 			);
 	}
 });

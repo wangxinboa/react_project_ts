@@ -57,8 +57,8 @@ const ConditionAttributeCardRefListPreview = memo(function ConditionAttributeCar
 	);
 
 	return (
-		<span className={style.conditionLeafPreviewCardRefListAttributeCheck}>
-			<span className={style.conditionLeafPreviewCardRefListAttributeName}>{label}</span>
+		<span className={style.conditionAttributeCardRefListPreview}>
+			<span className={style.conditionAttributeCardRefListPreviewName}>{label}</span>
 			<ConditionAttributeCardRefListMatchContent
 				mode={mode}
 				condition={condition}

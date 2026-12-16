@@ -17,9 +17,9 @@ const ConditionAttributeCardRefPreview = memo(function ConditionAttributeCardRef
 	const label = sceneProfile.attributeRecordById[check.attributeId]?.label ?? `属性 #${check.attributeId}`;
 
 	return (
-		<span className={style.conditionLeafPreviewCardRefAttributeCheck}>
-			<span className={style.conditionLeafPreviewCardRefAttributeName}>{label}</span>
-			<span className={style.conditionLeafPreviewCardRefAttributeValue}>{check.refValueExists ? "存在" : "不存在"}</span>
+		<span className={style.conditionAttributeCardRefPreview}>
+			<span className={style.conditionAttributeCardRefPreviewName}>{label}</span>
+			<span className={style.conditionAttributeCardRefPreviewValue}>{check.refValueExists ? "存在" : "不存在"}</span>
 		</span>
 	);
 });

@@ -1,38 +1,38 @@
-.conditionLeafPreviewCardRefListAttributeCheck {
+.conditionAttributeCardRefListPreview {
 	min-width: 0;
 	max-width: 100%;
 	color: #8a8276;
 
-	> .conditionLeafPreviewCardRefListAttributeName,
-	> .conditionLeafPreviewCardRefListMatchConditionPrefix,
-	> .conditionLeafPreviewCardRefListQuantityPrefix,
-	> .conditionLeafPreviewCardRefListCountPrefix,
-	> .conditionLeafPreviewCardRefListConditionOnlyPrefix,
-	> .conditionLeafPreviewCardRefListConditionOnlySuffix {
+	> .conditionAttributeCardRefListPreviewName,
+	> .conditionAttributeCardRefListPreviewMatchConditionPrefix,
+	> .conditionAttributeCardRefListPreviewQuantityPrefix,
+	> .conditionAttributeCardRefListPreviewCountPrefix,
+	> .conditionAttributeCardRefListPreviewConditionOnlyPrefix,
+	> .conditionAttributeCardRefListPreviewConditionOnlySuffix {
 		color: #8a8276;
 		font-size: 0.12rem;
 		line-height: 0.16rem;
 	}
 
-	> .conditionLeafPreviewCardRefListAttributeName,
-	> .conditionLeafPreviewCardRefListMatchConditionPrefix,
-	> .conditionLeafPreviewCardRefListConditionOnlyPrefix {
+	> .conditionAttributeCardRefListPreviewName,
+	> .conditionAttributeCardRefListPreviewMatchConditionPrefix,
+	> .conditionAttributeCardRefListPreviewConditionOnlyPrefix {
 		padding: 0 0.04rem 0 0;
 	}
 
-	> .conditionLeafPreviewCardRefListConditionOnlySuffix {
+	> .conditionAttributeCardRefListPreviewConditionOnlySuffix {
 		padding: 0 0 0 0.04rem;
 	}
 
-	> .conditionLeafPreviewCardRefListCountPrefix {
+	> .conditionAttributeCardRefListPreviewCountPrefix {
 		padding: 0 0.02rem 0 0;
 	}
 
-	> .conditionLeafPreviewCardRefListQuantityPrefix {
+	> .conditionAttributeCardRefListPreviewQuantityPrefix {
 		padding: 0 0.02rem 0 0.04rem;
 	}
 
-	> .conditionLeafPreviewCardRefListWarning {
+	> .conditionAttributeCardRefListPreviewWarning {
 		color: #f87171;
 		font-size: 0.12rem;
 		line-height: 0.16rem;
