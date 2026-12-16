@@ -6,26 +6,26 @@ import type {
 	ConditionExpression,
 } from "../../../../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import ConditionCardRefListMatchContent from "./condition_card_ref_list_match_content.tsx";
-import { getCardRefListMatchMode } from "./condition_card_ref_list_match_mode.ts";
-import style from "./condition_card_ref_list_attribute_check_preview.module.scss";
+import ConditionAttributeCardRefListMatchContent from "./condition_attribute_card_ref_list_match_content.tsx";
+import { getConditionAttributeCardRefListMatchMode } from "./condition_attribute_card_ref_list_match_mode.ts";
+import style from "./condition_attribute_card_ref_list_preview.module.scss";
 
-interface ConditionCardRefListAttributeCheckPreviewProps {
+interface ConditionAttributeCardRefListPreviewProps {
 	check: CardRefListAttributeCheck;
 	sceneProfile: GameSceneProfile;
 	onChange?: (check: CardRefListAttributeCheck) => void;
 }
 
 /** 卡牌引用列表的匹配条件与匹配数量回显。 */
-const ConditionCardRefListAttributeCheckPreview = memo(function ConditionCardRefListAttributeCheckPreview({
+const ConditionAttributeCardRefListPreview = memo(function ConditionAttributeCardRefListPreview({
 	check,
 	sceneProfile,
 	onChange,
-}: ConditionCardRefListAttributeCheckPreviewProps) {
+}: ConditionAttributeCardRefListPreviewProps) {
 	const label = sceneProfile.attributeRecordById[check.attributeId]?.label ?? `属性 #${check.attributeId}`;
 	const comparisons = check.refListsMatch?.comparisons ?? [];
 	const condition = check.refListsMatch?.condition;
-	const mode = getCardRefListMatchMode(condition, comparisons);
+	const mode = getConditionAttributeCardRefListMatchMode(condition, comparisons);
 
 	const handleConditionChange = useCallback(
 		(nextCondition: ConditionExpression) => {
@@ -59,7 +59,7 @@ const ConditionCardRefListAttributeCheckPreview = memo(function ConditionCardRef
 	return (
 		<span className={style.conditionLeafPreviewCardRefListAttributeCheck}>
 			<span className={style.conditionLeafPreviewCardRefListAttributeName}>{label}</span>
-			<ConditionCardRefListMatchContent
+			<ConditionAttributeCardRefListMatchContent
 				mode={mode}
 				condition={condition}
 				comparisons={comparisons}
@@ -72,4 +72,4 @@ const ConditionCardRefListAttributeCheckPreview = memo(function ConditionCardRef
 	);
 });
 
-export default ConditionCardRefListAttributeCheckPreview;
+export default ConditionAttributeCardRefListPreview;

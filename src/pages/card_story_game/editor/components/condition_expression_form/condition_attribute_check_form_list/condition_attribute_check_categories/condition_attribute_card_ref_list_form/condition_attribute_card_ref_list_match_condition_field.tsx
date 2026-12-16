@@ -7,18 +7,18 @@ import ConditionExpressionView from "../../../../condition_expression_view/condi
 import { REFERENCED_CARD_TARGET_DESCRIPTION } from "./condition_attribute_card_ref_list_form_meta.ts";
 import style from "./condition_attribute_card_ref_list_form.module.scss";
 
-interface ConditionCardRefListMatchConditionFieldProps {
+interface ConditionAttributeCardRefListMatchConditionFieldProps {
 	value?: ConditionExpression;
 	onChange?: (value: ConditionExpression | undefined) => void;
 	sceneProfile: GameSceneProfile;
 }
 
 /** 引用卡匹配条件的表单值编辑器。 */
-const ConditionCardRefListMatchConditionField = memo(function ConditionCardRefListMatchConditionField({
+const ConditionAttributeCardRefListMatchConditionField = memo(function ConditionAttributeCardRefListMatchConditionField({
 	value,
 	onChange,
 	sceneProfile,
-}: ConditionCardRefListMatchConditionFieldProps) {
+}: ConditionAttributeCardRefListMatchConditionFieldProps) {
 	const handleAdd = useCallback(() => {
 		onChange?.({});
 	}, [onChange]);
@@ -47,4 +47,4 @@ const ConditionCardRefListMatchConditionField = memo(function ConditionCardRefLi
 	);
 });
 
-export default ConditionCardRefListMatchConditionField;
+export default ConditionAttributeCardRefListMatchConditionField;

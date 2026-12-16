@@ -4,7 +4,7 @@ import { Button, Form } from "antd";
 
 import type { AttributeCheck } from "../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import ConditionAttributeCheck from "./condition_attribute_check.tsx";
+import ConditionAttributeCheckForm from "./condition_attribute_check_form.tsx";
 import style from "./condition_attribute_check_form_list.module.scss";
 
 interface ConditionAttributeCheckFormListProps {
@@ -50,7 +50,7 @@ const ConditionAttributeCheckFormList = memo(function ConditionAttributeCheckFor
 						</div>
 
 						{fields.map((field) => (
-							<ConditionAttributeCheck
+							<ConditionAttributeCheckForm
 								key={field.key}
 								index={field.name}
 								sceneProfile={sceneProfile}

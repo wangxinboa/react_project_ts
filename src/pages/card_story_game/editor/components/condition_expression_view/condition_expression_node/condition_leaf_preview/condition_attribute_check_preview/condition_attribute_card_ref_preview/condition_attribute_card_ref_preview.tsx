@@ -2,18 +2,18 @@ import { memo } from "react";
 
 import type { CardRefAttributeCheck } from "../../../../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import style from "./condition_card_ref_attribute_check_preview.module.scss";
+import style from "./condition_attribute_card_ref_preview.module.scss";
 
-interface ConditionCardRefAttributeCheckPreviewProps {
+interface ConditionAttributeCardRefPreviewProps {
 	check: CardRefAttributeCheck;
 	sceneProfile: GameSceneProfile;
 }
 
 /** 卡牌引用属性存在性条件回显。 */
-const ConditionCardRefAttributeCheckPreview = memo(function ConditionCardRefAttributeCheckPreview({
+const ConditionAttributeCardRefPreview = memo(function ConditionAttributeCardRefPreview({
 	check,
 	sceneProfile,
-}: ConditionCardRefAttributeCheckPreviewProps) {
+}: ConditionAttributeCardRefPreviewProps) {
 	const label = sceneProfile.attributeRecordById[check.attributeId]?.label ?? `属性 #${check.attributeId}`;
 
 	return (
@@ -24,4 +24,4 @@ const ConditionCardRefAttributeCheckPreview = memo(function ConditionCardRefAttr
 	);
 });
 
-export default ConditionCardRefAttributeCheckPreview;
+export default ConditionAttributeCardRefPreview;

@@ -3,15 +3,15 @@ import { memo } from "react";
 import type { BaseNumberCheck, ConditionExpression } from "../../../../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionExpressionView from "../../../../condition_expression_view.tsx";
-import ConditionComparisonsPreview from "../condition_comparisons_preview/condition_comparisons_preview.tsx";
-import { CardRefListMatchMode } from "./condition_card_ref_list_match_mode.ts";
-import type { CardRefListMatchMode as CardRefListMatchModeType } from "./condition_card_ref_list_match_mode.ts";
-import style from "./condition_card_ref_list_attribute_check_preview.module.scss";
+import ConditionAttributeComparisonsPreview from "../condition_attribute_comparisons_preview/condition_attribute_comparisons_preview.tsx";
+import { ConditionAttributeCardRefListMatchMode } from "./condition_attribute_card_ref_list_match_mode.ts";
+import type { ConditionAttributeCardRefListMatchMode as ConditionAttributeCardRefListMatchModeType } from "./condition_attribute_card_ref_list_match_mode.ts";
+import style from "./condition_attribute_card_ref_list_preview.module.scss";
 
 const REFERENCED_CARD_TARGET_DESCRIPTION = "引用列表中的当前引用卡";
 
-interface ConditionCardRefListMatchContentProps {
-	mode: CardRefListMatchModeType;
+interface ConditionAttributeCardRefListMatchContentProps {
+	mode: ConditionAttributeCardRefListMatchModeType;
 	condition?: ConditionExpression;
 	comparisons: BaseNumberCheck[];
 	sceneProfile: GameSceneProfile;
@@ -21,7 +21,7 @@ interface ConditionCardRefListMatchContentProps {
 }
 
 /** 按匹配模式组合卡牌引用列表的内容。 */
-const ConditionCardRefListMatchContent = memo(function ConditionCardRefListMatchContent({
+const ConditionAttributeCardRefListMatchContent = memo(function ConditionAttributeCardRefListMatchContent({
 	mode,
 	condition,
 	comparisons,
@@ -29,9 +29,9 @@ const ConditionCardRefListMatchContent = memo(function ConditionCardRefListMatch
 	onConditionChange,
 	onConditionDelete,
 	onComparisonsChange,
-}: ConditionCardRefListMatchContentProps) {
+}: ConditionAttributeCardRefListMatchContentProps) {
 	switch (mode) {
-		case CardRefListMatchMode.BOTH:
+		case ConditionAttributeCardRefListMatchMode.BOTH:
 			return (
 				<>
 					<span className={style.conditionLeafPreviewCardRefListMatchConditionPrefix}>中符合条件</span>
@@ -43,25 +43,25 @@ const ConditionCardRefListMatchContent = memo(function ConditionCardRefListMatch
 						onDelete={onConditionDelete}
 					/>
 					<span className={style.conditionLeafPreviewCardRefListQuantityPrefix}>的匹配数量是否</span>
-					<ConditionComparisonsPreview
+					<ConditionAttributeComparisonsPreview
 						comparisons={comparisons}
 						sceneProfile={sceneProfile}
 						onChange={onComparisonsChange}
 					/>
 				</>
 			);
-		case CardRefListMatchMode.COMPARISONS_ONLY:
+		case ConditionAttributeCardRefListMatchMode.COMPARISONS_ONLY:
 			return (
 				<>
 					<span className={style.conditionLeafPreviewCardRefListCountPrefix}>的数量是否</span>
-					<ConditionComparisonsPreview
+					<ConditionAttributeComparisonsPreview
 						comparisons={comparisons}
 						sceneProfile={sceneProfile}
 						onChange={onComparisonsChange}
 					/>
 				</>
 			);
-		case CardRefListMatchMode.CONDITION_ONLY:
+		case ConditionAttributeCardRefListMatchMode.CONDITION_ONLY:
 			return (
 				<>
 					<span className={style.conditionLeafPreviewCardRefListConditionOnlyPrefix}>中是否存在符合条件</span>
@@ -82,4 +82,4 @@ const ConditionCardRefListMatchContent = memo(function ConditionCardRefListMatch
 	}
 });
 
-export default ConditionCardRefListMatchContent;
+export default ConditionAttributeCardRefListMatchContent;

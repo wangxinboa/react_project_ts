@@ -4,20 +4,20 @@ import type { BaseNumberCheck, Formula } from "../../../../../../../card_story_g
 import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import { NumberComparatorLabel } from "../../../../condition_expression_meta.ts";
 import FormulaView from "../../../../../formula_view/formula_view.tsx";
-import style from "./condition_comparisons_preview.module.scss";
+import style from "./condition_attribute_comparisons_preview.module.scss";
 
-interface ConditionComparisonsPreviewProps {
+interface ConditionAttributeComparisonsPreviewProps {
 	comparisons: BaseNumberCheck[];
 	sceneProfile: GameSceneProfile;
 	onChange?: (comparisons: BaseNumberCheck[]) => void;
 }
 
 /** 数字比较列表回显。 */
-const ConditionComparisonsPreview = memo(function ConditionComparisonsPreview({
+const ConditionAttributeComparisonsPreview = memo(function ConditionAttributeComparisonsPreview({
 	comparisons,
 	sceneProfile,
 	onChange,
-}: ConditionComparisonsPreviewProps) {
+}: ConditionAttributeComparisonsPreviewProps) {
 	const handleComparisonChange = useCallback(
 		(index: number, value: Formula) => {
 			if (!onChange) return;
@@ -34,7 +34,9 @@ const ConditionComparisonsPreview = memo(function ConditionComparisonsPreview({
 				<Fragment key={index}>
 					{index > 0 ? <span className={style.conditionLeafPreviewComparisonSeparator}>且</span> : null}
 					<span className={style.conditionLeafPreviewComparisonItem}>
-						<span className={style.conditionLeafPreviewComparisonComparator}>{NumberComparatorLabel[comparison.comparator]}</span>
+						<span className={style.conditionLeafPreviewComparisonComparator}>
+							{NumberComparatorLabel[comparison.comparator]}
+						</span>
 						<FormulaView
 							value={comparison.value}
 							sceneProfile={sceneProfile}
@@ -47,4 +49,4 @@ const ConditionComparisonsPreview = memo(function ConditionComparisonsPreview({
 	);
 });
 
-export default ConditionComparisonsPreview;
+export default ConditionAttributeComparisonsPreview;

@@ -6,21 +6,21 @@ import type {
 	DerivedNumberAttributeCheck,
 } from "../../../../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import ConditionComparisonsPreview from "../condition_comparisons_preview/condition_comparisons_preview.tsx";
-import style from "./condition_number_attribute_check_preview.module.scss";
+import ConditionAttributeComparisonsPreview from "../condition_attribute_comparisons_preview/condition_attribute_comparisons_preview.tsx";
+import style from "./condition_attribute_number_preview.module.scss";
 
-interface ConditionNumberAttributeCheckPreviewProps {
+interface ConditionAttributeNumberPreviewProps {
 	check: BaseNumberAttributeCheck | DerivedNumberAttributeCheck;
 	sceneProfile: GameSceneProfile;
 	onChange?: (check: BaseNumberAttributeCheck | DerivedNumberAttributeCheck) => void;
 }
 
 /** 基础 / 派生数值属性条件回显。 */
-const ConditionNumberAttributeCheckPreview = memo(function ConditionNumberAttributeCheckPreview({
+const ConditionAttributeNumberPreview = memo(function ConditionAttributeNumberPreview({
 	check,
 	sceneProfile,
 	onChange,
-}: ConditionNumberAttributeCheckPreviewProps) {
+}: ConditionAttributeNumberPreviewProps) {
 	const label = sceneProfile.attributeRecordById[check.attributeId]?.label ?? `属性 #${check.attributeId}`;
 
 	const handleComparisonsChange = useCallback(
@@ -33,7 +33,7 @@ const ConditionNumberAttributeCheckPreview = memo(function ConditionNumberAttrib
 	return (
 		<span className={style.conditionLeafPreviewNumberAttributeCheck}>
 			<span className={style.conditionLeafPreviewNumberAttributeName}>{label}</span>
-			<ConditionComparisonsPreview
+			<ConditionAttributeComparisonsPreview
 				comparisons={check.comparisons}
 				sceneProfile={sceneProfile}
 				onChange={handleComparisonsChange}
@@ -42,4 +42,4 @@ const ConditionNumberAttributeCheckPreview = memo(function ConditionNumberAttrib
 	);
 });
 
-export default ConditionNumberAttributeCheckPreview;
+export default ConditionAttributeNumberPreview;
