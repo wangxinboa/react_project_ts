@@ -59,7 +59,7 @@ const ConditionExpressionView = memo(function ConditionExpressionView({
 
 	return (
 		<>
-			<span className={`${style.conditionBlock} ${classNames?.root ?? ""}`}>
+			<span className={`${style.conditionExpression} ${classNames?.root ?? ""}`}>
 				<span className={style.conditionKeywordControl} data-condition-control>
 					<span className={`${style.conditionKeyword} ${classNames?.keyword ?? ""}`}>condition</span>
 					{onDelete ? (
