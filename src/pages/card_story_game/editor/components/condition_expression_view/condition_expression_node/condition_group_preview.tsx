@@ -3,13 +3,11 @@ import { Fragment, memo, useCallback } from "react";
 import type { Condition, ConditionExpression, ConditionGroup } from "../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionExpressionNode from "./condition_expression_node.tsx";
-import { ConditionKindLabel } from "../condition_expression_meta.ts";
 import style from "./condition_expression_node.module.scss";
 
 interface ConditionGroupPreviewProps {
 	value: ConditionGroup;
 	sceneProfile: GameSceneProfile;
-	isRoot?: boolean;
 	onChange?: (value: ConditionExpression) => void;
 	onRequestEditLeaf: (condition: Condition, onSave: (condition: Condition) => void) => void;
 	onRequestAddChild: (onSave: (condition: Condition) => void) => void;
@@ -19,13 +17,10 @@ interface ConditionGroupPreviewProps {
 const ConditionGroupPreview = memo(function ConditionGroupPreview({
 	value,
 	sceneProfile,
-	isRoot = false,
 	onChange,
 	onRequestEditLeaf,
 	onRequestAddChild,
 }: ConditionGroupPreviewProps) {
-	const label = ConditionKindLabel[value.kind];
-
 	const handleAddChild = useCallback(() => {
 		onRequestAddChild((child) => {
 			onChange?.({ ...value, items: [...value.items, child] });
@@ -34,7 +29,6 @@ const ConditionGroupPreview = memo(function ConditionGroupPreview({
 
 	return (
 		<span className={style.conditionPreviewLogic}>
-			{isRoot ? null : <span className={style.conditionPreviewLogicKeyword}>{label}</span>}
 			<span className={style.conditionPreviewLogicOpenParen}>(</span>
 
 			<span className={style.conditionPreviewLogicItems}>

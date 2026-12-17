@@ -2,13 +2,12 @@
 	min-width: 0;
 	max-width: 100%;
 
-	> .conditionPreviewLogicKeyword {
-		color: #8a8276;
-		font-weight: bold;
-	}
-
 	> .conditionPreviewLogicOpenParen,
 	> .conditionPreviewLogicCloseParen {
+		position: relative;
+		bottom: 0.01rem;
+		display: inline-block;
+		padding: 0 0.04rem;
 		color: #8a8276;
 		font-weight: bold;
 	}

@@ -2,8 +2,8 @@ import { memo, useCallback, useState } from "react";
 import type { MouseEvent } from "react";
 import { Popover } from "antd";
 
-import { ConditionKindLabel, ConditionKindOptions } from "../condition_expression_meta.ts";
-import type { ConditionKind } from "../condition_expression_meta.ts";
+import { ConditionKindLabel, ConditionKindOptions } from "../../condition_expression_meta.ts";
+import type { ConditionKind } from "../../condition_expression_meta.ts";
 import style from "./condition_expression_type_select.module.scss";
 
 interface ConditionExpressionTypeSelectProps {
@@ -12,7 +12,10 @@ interface ConditionExpressionTypeSelectProps {
 }
 
 /** 点击条件类型标记切换普通 / AND / OR / NOT。 */
-const ConditionExpressionTypeSelect = memo(function ConditionExpressionTypeSelect({ value, onChange }: ConditionExpressionTypeSelectProps) {
+const ConditionExpressionTypeSelect = memo(function ConditionExpressionTypeSelect({
+	value,
+	onChange,
+}: ConditionExpressionTypeSelectProps) {
 	const [open, setOpen] = useState(false);
 
 	const handleOptionClick = useCallback(

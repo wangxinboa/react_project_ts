@@ -8,7 +8,6 @@ import style from "./condition_expression_node.module.scss";
 interface ConditionNotPreviewProps {
 	value: ConditionNot;
 	sceneProfile: GameSceneProfile;
-	isRoot?: boolean;
 	onChange?: (value: ConditionExpression) => void;
 	onRequestEditLeaf: (condition: Condition, onSave: (condition: Condition) => void) => void;
 	onRequestAddChild: (onSave: (condition: Condition) => void) => void;
@@ -18,7 +17,6 @@ interface ConditionNotPreviewProps {
 const ConditionNotPreview = memo(function ConditionNotPreview({
 	value,
 	sceneProfile,
-	isRoot = false,
 	onChange,
 	onRequestEditLeaf,
 	onRequestAddChild,
@@ -32,7 +30,6 @@ const ConditionNotPreview = memo(function ConditionNotPreview({
 
 	return (
 		<span className={style.conditionPreviewLogic}>
-			{isRoot ? null : <span className={style.conditionPreviewLogicKeyword}>NOT</span>}
 			<span className={style.conditionPreviewLogicOpenParen}>(</span>
 			<ConditionExpressionNode
 				value={value.item}

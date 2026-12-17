@@ -1,63 +1,69 @@
-import { memo } from "react";
+import { memo, useCallback } from "react";
+import { App } from "antd";
 
-import { ConditionNotKind, isCondition } from "../../../../card_story_game_types/index.ts";
 import type { Condition, ConditionExpression } from "../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import ConditionGroupPreview from "./condition_group_preview.tsx";
-import ConditionLeafPreview from "./condition_leaf_preview/condition_leaf_preview.tsx";
-import ConditionNotPreview from "./condition_not_preview.tsx";
+import ConditionExpressionNodeContent from "./condition_expression_node_content.tsx";
+import ConditionExpressionTypeSelect from "./condition_expression_type_select/condition_expression_type_select.tsx";
+import { createEmptyConditionExpression, getConditionKind, hasConditionContent } from "../condition_expression_kind.ts";
+import type { ConditionKind } from "../condition_expression_meta.ts";
 
 interface ConditionExpressionNodeProps {
 	value: ConditionExpression;
 	sceneProfile: GameSceneProfile;
-	isRoot?: boolean;
 	onChange?: (value: ConditionExpression) => void;
 	onRequestEditLeaf: (condition: Condition, onSave: (condition: Condition) => void) => void;
 	onRequestAddChild: (onSave: (condition: Condition) => void) => void;
 }
 
-/** 条件表达式节点分发。 */
+/** 条件表达式节点；每个节点都可以切换普通 / AND / OR / NOT。 */
 const ConditionExpressionNode = memo(function ConditionExpressionNode({
 	value,
 	sceneProfile,
-	isRoot = false,
 	onChange,
 	onRequestEditLeaf,
 	onRequestAddChild,
 }: ConditionExpressionNodeProps) {
-	if (isCondition(value)) {
-		return (
-			<ConditionLeafPreview
-				condition={value}
-				sceneProfile={sceneProfile}
-				onChange={onChange}
-				onRequestEditLeaf={onRequestEditLeaf}
-			/>
-		);
-	}
+	const { modal } = App.useApp();
 
-	if (value.kind === ConditionNotKind.NOT) {
-		return (
-			<ConditionNotPreview
+	const applyKind = useCallback(
+		(kind: ConditionKind) => {
+			onChange?.(createEmptyConditionExpression(kind));
+		},
+		[onChange],
+	);
+
+	const handleKindChange = useCallback(
+		(kind: ConditionKind) => {
+			if (getConditionKind(value) === kind) return;
+
+			if (!hasConditionContent(value)) {
+				applyKind(kind);
+				return;
+			}
+
+			modal.confirm({
+				title: "切换条件类型",
+				content: "切换后会清空当前条件内容，是否继续？",
+				okText: "切换",
+				cancelText: "取消",
+				onOk: () => applyKind(kind),
+			});
+		},
+		[applyKind, modal, value],
+	);
+
+	return (
+		<>
+			<ConditionExpressionTypeSelect value={getConditionKind(value)} onChange={handleKindChange} />
+			<ConditionExpressionNodeContent
 				value={value}
 				sceneProfile={sceneProfile}
-				isRoot={isRoot}
 				onChange={onChange}
 				onRequestEditLeaf={onRequestEditLeaf}
 				onRequestAddChild={onRequestAddChild}
 			/>
-		);
-	}
-
-	return (
-		<ConditionGroupPreview
-			value={value}
-			sceneProfile={sceneProfile}
-			isRoot={isRoot}
-			onChange={onChange}
-			onRequestEditLeaf={onRequestEditLeaf}
-			onRequestAddChild={onRequestAddChild}
-		/>
+		</>
 	);
 });
 
