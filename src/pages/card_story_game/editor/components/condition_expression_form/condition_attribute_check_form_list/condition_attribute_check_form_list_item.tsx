@@ -7,19 +7,19 @@ import type { Condition } from "../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import AttributeSelect from "../../attribute_select/attribute_select.tsx";
 import ConditionAttributeCheckCategory from "./condition_attribute_check_categories/condition_attribute_check_category.tsx";
-import style from "./condition_attribute_check_form.module.scss";
+import style from "./condition_attribute_check_form_list_item.module.scss";
 
-interface ConditionAttributeCheckFormProps {
+interface ConditionAttributeCheckFormListItemListItemProps {
 	index: number;
 	sceneProfile: GameSceneProfile;
 	onRemove: () => void;
 }
 
-const ConditionAttributeCheckForm = memo(function ConditionAttributeCheckForm({
+const ConditionAttributeCheckFormListItem = memo(function ConditionAttributeCheckFormListItem({
 	index,
 	sceneProfile,
 	onRemove,
-}: ConditionAttributeCheckFormProps) {
+}: ConditionAttributeCheckFormListItemListItemProps) {
 	const form = Form.useFormInstance<Condition>();
 	const selectedAttributeId = Form.useWatch(["attributes", index, "attributeId"], form);
 	const selectedAttribute = selectedAttributeId ? sceneProfile.attributeRecordById[selectedAttributeId] : undefined;
@@ -77,4 +77,4 @@ const ConditionAttributeCheckForm = memo(function ConditionAttributeCheckForm({
 	);
 });
 
-export default ConditionAttributeCheckForm;
+export default ConditionAttributeCheckFormListItem;
