@@ -8,17 +8,10 @@ import ConditionExpressionDrawer from "../condition_expression_form/condition_ex
 import type { ConditionExpressionDrawerHandle } from "../condition_expression_form/condition_expression_drawer.tsx";
 import style from "./condition_expression_view.module.scss";
 
-export interface ConditionExpressionViewClassNames {
-	root?: string;
-	keyword?: string;
-	paren?: string;
-}
-
 interface ConditionExpressionViewProps {
 	value?: ConditionExpression;
 	onDelete?: () => void;
 	onChange?: (value: ConditionExpression) => void;
-	classNames?: ConditionExpressionViewClassNames;
 	sceneProfile: GameSceneProfile;
 	targetDescription?: string;
 }
@@ -28,7 +21,6 @@ const ConditionExpressionView = memo(function ConditionExpressionView({
 	value,
 	onDelete,
 	onChange,
-	classNames,
 	sceneProfile,
 	targetDescription,
 }: ConditionExpressionViewProps) {
@@ -59,9 +51,9 @@ const ConditionExpressionView = memo(function ConditionExpressionView({
 
 	return (
 		<>
-			<span className={`${style.conditionExpression} ${classNames?.root ?? ""}`}>
-				<span className={style.conditionKeywordControl} data-condition-control>
-					<span className={`${style.conditionKeyword} ${classNames?.keyword ?? ""}`}>condition</span>
+			<span className={style.conditionExpression}>
+				<span className={style.conditionKeywordControl}>
+					<span className={style.conditionKeyword}>condition</span>
 					{onDelete ? (
 						<span className={style.conditionActions}>
 							<button
@@ -75,7 +67,7 @@ const ConditionExpressionView = memo(function ConditionExpressionView({
 							</button>
 						</span>
 					) : null}
-					<span className={`${style.conditionOpenParen} ${classNames?.paren ?? ""}`}>(</span>
+					<span className={style.conditionOpenParen}>(</span>
 				</span>
 				<ConditionExpressionNode
 					value={value}
@@ -84,7 +76,7 @@ const ConditionExpressionView = memo(function ConditionExpressionView({
 					onRequestEditLeaf={handleRequestEditLeaf}
 					onRequestAddChild={handleRequestAddChild}
 				/>
-				<span className={`${style.conditionCloseParen} ${classNames?.paren ?? ""}`}>)</span>
+				<span className={style.conditionCloseParen}>)</span>
 			</span>
 
 			<ConditionExpressionDrawer

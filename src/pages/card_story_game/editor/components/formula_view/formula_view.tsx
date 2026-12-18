@@ -8,12 +8,6 @@ import FormulaViewNode from "./formula_view_node.tsx";
 import { createFormula } from "./formula_op_meta.ts";
 import style from "./formula_view.module.scss";
 
-const CONDITION_CLASS_NAMES = {
-	root: style.formulaCondition,
-	keyword: style.formulaConditionKeyword,
-	paren: style.formulaConditionParen,
-};
-
 interface FormulaViewProps {
 	sceneProfile: GameSceneProfile;
 	value?: Formula;
@@ -77,7 +71,6 @@ const FormulaView = memo(function FormulaView({ sceneProfile, value, onChange, o
 						<ConditionExpressionView
 							value={value.condition}
 							onDelete={handleDeleteCondition}
-							classNames={CONDITION_CLASS_NAMES}
 							sceneProfile={sceneProfile}
 							onChange={handleConditionChange}
 						/>

@@ -2,10 +2,9 @@
 	position: relative;
 
 	> .formulaTypeTrigger {
-		color: var(--formula-type-color, #8a8276);
+		color: #8a8276;
 		cursor: pointer;
 		border-radius: 0.02rem;
-		transition: color 0.15s;
 	}
 
 	> .formulaTypeActions {
@@ -93,16 +92,6 @@
 		font-size: 0.12rem;
 		text-align: left;
 		cursor: pointer;
-
-		&:hover:not(:disabled) {
-			background: #2a251d;
-		}
-
-		&:disabled {
-			color: #6b6459;
-			cursor: not-allowed;
-			opacity: 0.55;
-		}
 
 		> .formulaTypeValue {
 			color: #6b6459;
