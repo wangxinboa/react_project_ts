@@ -8,6 +8,7 @@ import FormulaTypeSelect from "./formula_type_select/formula_type_select.tsx";
 import { FormulaOpLabel } from "./formula_op_meta.ts";
 import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import style from "./formula_view.module.scss";
+import treeStyle from "../../styles/formula_and_condition_positioning.module.scss";
 
 interface FormulaViewNodeProps {
 	sceneProfile: GameSceneProfile;
@@ -55,7 +56,7 @@ const FormulaViewNode = memo(function FormulaViewNode({
 			);
 		default:
 			return (
-				<span className={style.formulaUnsupported}>
+				<span className={`${treeStyle.expressionNode} ${style.formulaUnsupported}`}>
 					<FormulaTypeSelect
 						value={value.op}
 						onChange={onTypeChange}
@@ -63,9 +64,9 @@ const FormulaViewNode = memo(function FormulaViewNode({
 						hasCondition={hasCondition}
 						onConditionClick={onConditionClick}
 					/>
-					<span className={style.formulaUnsupportedText}>(</span>
+					<span className={`${treeStyle.expressionDelimiter} ${style.formulaUnsupportedText}`}>(</span>
 					<span className={style.formulaUnsupportedText}>暂不支持 {FormulaOpLabel[value.op]}</span>
-					<span className={style.formulaUnsupportedText}>)</span>
+					<span className={`${treeStyle.expressionDelimiter} ${style.formulaUnsupportedText}`}>)</span>
 				</span>
 			);
 	}

@@ -7,6 +7,7 @@ import ConditionExpressionNodeContent from "./condition_expression_node_content.
 import ConditionExpressionTypeSelect from "./condition_expression_type_select/condition_expression_type_select.tsx";
 import { createEmptyConditionExpression, getConditionKind, hasConditionContent } from "../condition_expression_kind.ts";
 import type { ConditionKind } from "../condition_expression_meta.ts";
+import treeStyle from "../../../styles/formula_and_condition_positioning.module.scss";
 
 interface ConditionExpressionNodeProps {
 	value: ConditionExpression;
@@ -54,7 +55,7 @@ const ConditionExpressionNode = memo(function ConditionExpressionNode({
 	);
 
 	return (
-		<>
+		<span className={treeStyle.expressionNode}>
 			<ConditionExpressionTypeSelect value={getConditionKind(value)} onChange={handleKindChange} />
 			<ConditionExpressionNodeContent
 				value={value}
@@ -63,7 +64,7 @@ const ConditionExpressionNode = memo(function ConditionExpressionNode({
 				onRequestEditLeaf={onRequestEditLeaf}
 				onRequestAddChild={onRequestAddChild}
 			/>
-		</>
+		</span>
 	);
 });
 

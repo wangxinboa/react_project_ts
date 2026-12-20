@@ -1,0 +1,84 @@
+/*
+ * 公式 / 条件表达式树的 hover 规范。
+ * 每个节点都挂 expressionNode；hover 到任意子节点时，所有祖先节点也会命中 :hover。
+ * 这里只点亮每个节点自己直接包含的结构标记，避免兄弟节点被联动。
+ */
+@mixin expressionDelimiterActive {
+	color: #58c8d8;
+	transform: scale(1.5);
+}
+
+@mixin expressionTypeActive {
+	color: #c9a227;
+}
+
+.expressionDelimiter {
+	transform-origin: center;
+	transition:
+		color 0.15s,
+		transform 0.15s;
+}
+
+.expressionTypeMarker {
+	transition: color 0.15s;
+}
+
+.expressionNode {
+	&:hover {
+		/*
+		 * 当前节点自己的括号：
+		 * - > .expressionDelimiter：节点直接挂的括号（公式节点的 ()、公式视图的 []、条件外框的 ()）
+		 * - > .expressionContent > .expressionDelimiter：AND / OR / NOT 内容区里的 ()
+		 */
+		> .expressionDelimiter,
+		> .expressionContent > .expressionDelimiter {
+			@include expressionDelimiterActive;
+		}
+
+		/*
+		 * 当前节点自己的类型文字和关键字：
+		 * - > .expressionKeywordControl > .expressionTypeMarker：condition 关键字
+		 * - > .expressionTypeControl > .expressionTypeMarker：公式类型（literal / add）、条件类型（普通 / AND / OR / NOT）
+		 */
+		> .expressionKeywordControl > .expressionTypeMarker,
+		> .expressionTypeControl > .expressionTypeMarker {
+			@include expressionTypeActive;
+		}
+	}
+}
+
+/*
+ * 鼠标所在的最内层公式节点，还要高亮它自己的条件入口层。
+ * 祖先公式节点内部有子级 expressionFormulaView:hover，不满足 :not(:has(...))，所以其条件不变。
+ */
+.expressionFormulaView {
+	&:hover:not(:has(.expressionFormulaView:hover)) {
+		> .expressionCondition {
+			> .expressionDelimiter,
+			> .expressionNode > .expressionContent > .expressionDelimiter {
+				@include expressionDelimiterActive;
+			}
+
+			> .expressionKeywordControl > .expressionTypeMarker,
+			> .expressionNode > .expressionTypeControl > .expressionTypeMarker {
+				@include expressionTypeActive;
+			}
+		}
+	}
+}
+
+/*
+ * 悬浮公式自己的条件时，对应公式节点的类型和括号也联动。
+ * 条件必须是当前公式视图的直接子级，避免影响其他层级。
+ */
+.expressionFormulaView:has(> .expressionCondition:hover) {
+	> .expressionNode:not(.expressionCondition) {
+		> .expressionDelimiter {
+			@include expressionDelimiterActive;
+		}
+
+		> .expressionTypeControl > .expressionTypeMarker {
+			@include expressionTypeActive;
+		}
+	}
+}

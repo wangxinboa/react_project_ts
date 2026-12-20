@@ -5,8 +5,9 @@ import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/us
 import { FormulaOp } from "../../../../card_story_game_types/index.ts";
 import FormulaView from "../formula_view.tsx";
 import FormulaTypeSelect from "../formula_type_select/formula_type_select.tsx";
-import formulaStyle from "../formula_view.module.scss";
+import formulaStyle from "./formula_node.module.scss";
 import style from "./formula_add_expression.module.scss";
+import treeStyle from "../../../styles/formula_and_condition_positioning.module.scss";
 
 type AddFormula = Formula & { op: typeof FormulaOp.ADD; args: Formula[] };
 
@@ -61,7 +62,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 	);
 
 	return (
-		<span className={formulaStyle.formulaExpression}>
+		<span className={`${treeStyle.expressionNode} ${formulaStyle.formulaNode}`}>
 			<FormulaTypeSelect
 				value={FormulaOp.ADD}
 				onChange={onTypeChange}
@@ -69,7 +70,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 				hasCondition={hasCondition}
 				onConditionClick={onConditionClick}
 			/>
-			<span className={`${formulaStyle.formulaExpressionParen} ${formulaStyle.formulaExpressionOpenParen}`}>(</span>
+			<span className={`${treeStyle.expressionDelimiter} ${formulaStyle.formulaNodeParen} ${formulaStyle.formulaNodeOpenParen}`}>(</span>
 			{args.map((arg, index) => (
 				<React.Fragment key={index}>
 					<FormulaView
@@ -85,7 +86,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 			<span className={style.formulaAddMore} onClick={addArgument} title="添加参数" aria-label="添加参数">
 				...
 			</span>
-			<span className={formulaStyle.formulaExpressionParen}>)</span>
+			<span className={`${treeStyle.expressionDelimiter} ${formulaStyle.formulaNodeParen}`}>)</span>
 		</span>
 	);
 });

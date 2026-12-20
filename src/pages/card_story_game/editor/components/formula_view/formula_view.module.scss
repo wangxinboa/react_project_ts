@@ -16,31 +16,8 @@
 	}
 }
 
-/*
- * 所有公式节点共用的根容器和括号样式。
- * 新增公式节点时直接复用 formulaExpression / formulaExpressionParen。
- */
-.formulaExpression {
-	min-width: 0;
-}
-
-.formulaExpressionParen {
-	position: relative;
-	bottom: 0.01rem;
-	display: inline-block;
-	padding-right: 0.02rem;
-	color: #8a8276;
-	width: 0.08rem;
-	max-width: 0.08rem;
-	text-align: center;
-}
-
-.formulaExpressionOpenParen {
-	padding-left: 0.01rem;
-}
-
 /* 条件公式节点的外层：公式节点 + 条件表达式 */
-.formulaNode {
+.formulaView {
 	min-width: 0;
 	line-height: 0.34rem;
 	font-weight: bold;
@@ -48,22 +25,20 @@
 	user-select: none;
 
 	/* 条件头部：[ FormulaNode ] condition ( ) */
-	> .formulaConditionHeader {
-		> .formulaNodeOpenBracket,
-		> .formulaNodeCloseBracket {
-			display: inline-block;
-			position: relative;
-			bottom: 0.01rem;
-			color: #8a8276;
-			font-weight: bold;
-		}
+	> .formulaViewOpenBracket,
+	> .formulaViewCloseBracket {
+		display: inline-block;
+		position: relative;
+		bottom: 0.01rem;
+		color: #8a8276;
+		font-weight: bold;
+	}
 
-		> .formulaNodeOpenBracket {
-			padding-right: 0.02rem;
-		}
+	> .formulaViewOpenBracket {
+		padding-right: 0.02rem;
+	}
 
-		> .formulaNodeCloseBracket {
-			padding: 0 0.04rem 0 0.02rem;
-		}
+	> .formulaViewCloseBracket {
+		padding: 0 0.04rem 0 0.02rem;
 	}
 }

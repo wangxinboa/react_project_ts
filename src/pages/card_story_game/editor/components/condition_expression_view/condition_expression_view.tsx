@@ -7,6 +7,7 @@ import ConditionExpressionNode from "./condition_expression_node/condition_expre
 import ConditionExpressionDrawer from "../condition_expression_form/condition_expression_drawer.tsx";
 import type { ConditionExpressionDrawerHandle } from "../condition_expression_form/condition_expression_drawer.tsx";
 import style from "./condition_expression_view.module.scss";
+import treeStyle from "../../styles/formula_and_condition_positioning.module.scss";
 
 interface ConditionExpressionViewProps {
 	value?: ConditionExpression;
@@ -51,9 +52,9 @@ const ConditionExpressionView = memo(function ConditionExpressionView({
 
 	return (
 		<>
-			<span className={style.conditionExpression}>
-				<span className={style.conditionKeywordControl}>
-					<span className={style.conditionKeyword}>condition</span>
+			<span className={`${treeStyle.expressionNode} ${treeStyle.expressionCondition} ${style.conditionExpression}`}>
+				<span className={`${treeStyle.expressionKeywordControl} ${style.conditionKeywordControl}`}>
+					<span className={`${treeStyle.expressionTypeMarker} ${style.conditionKeyword}`}>condition</span>
 					{onDelete ? (
 						<span className={style.conditionActions}>
 							<button
@@ -67,8 +68,8 @@ const ConditionExpressionView = memo(function ConditionExpressionView({
 							</button>
 						</span>
 					) : null}
-					<span className={style.conditionOpenParen}>(</span>
 				</span>
+				<span className={`${treeStyle.expressionDelimiter} ${style.conditionOpenParen}`}>(</span>
 				<ConditionExpressionNode
 					value={value}
 					sceneProfile={sceneProfile}
@@ -76,7 +77,7 @@ const ConditionExpressionView = memo(function ConditionExpressionView({
 					onRequestEditLeaf={handleRequestEditLeaf}
 					onRequestAddChild={handleRequestAddChild}
 				/>
-				<span className={style.conditionCloseParen}>)</span>
+				<span className={`${treeStyle.expressionDelimiter} ${style.conditionCloseParen}`}>)</span>
 			</span>
 
 			<ConditionExpressionDrawer

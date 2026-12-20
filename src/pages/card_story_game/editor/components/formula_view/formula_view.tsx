@@ -7,6 +7,7 @@ import ConditionExpressionView from "../condition_expression_view/condition_expr
 import FormulaViewNode from "./formula_view_node.tsx";
 import { createFormula } from "./formula_op_meta.ts";
 import style from "./formula_view.module.scss";
+import treeStyle from "../../styles/formula_and_condition_positioning.module.scss";
 
 interface FormulaViewProps {
 	sceneProfile: GameSceneProfile;
@@ -55,29 +56,27 @@ const FormulaView = memo(function FormulaView({ sceneProfile, value, onChange, o
 	return (
 		<>
 			{value?.condition ? (
-				<span className={style.formulaNode}>
-					<span className={style.formulaConditionHeader}>
-						<span className={style.formulaNodeOpenBracket}>[</span>
-						<FormulaViewNode
-							sceneProfile={sceneProfile}
-							value={value}
-							onChange={onChange}
-							onDelete={onDelete}
-							hasCondition={hasCondition}
-							onConditionClick={hasCondition ? undefined : handleAddCondition}
-							onTypeChange={handleTypeChange}
-						/>
-						<span className={style.formulaNodeCloseBracket}>]</span>
-						<ConditionExpressionView
-							value={value.condition}
-							onDelete={handleDeleteCondition}
-							sceneProfile={sceneProfile}
-							onChange={handleConditionChange}
-						/>
-					</span>
+				<span className={`${treeStyle.expressionNode} ${treeStyle.expressionFormulaView} ${style.formulaView}`}>
+					<span className={`${treeStyle.expressionDelimiter} ${style.formulaViewOpenBracket}`}>[</span>
+					<FormulaViewNode
+						sceneProfile={sceneProfile}
+						value={value}
+						onChange={onChange}
+						onDelete={onDelete}
+						hasCondition={hasCondition}
+						onConditionClick={hasCondition ? undefined : handleAddCondition}
+						onTypeChange={handleTypeChange}
+					/>
+					<span className={`${treeStyle.expressionDelimiter} ${style.formulaViewCloseBracket}`}>]</span>
+					<ConditionExpressionView
+						value={value.condition}
+						onDelete={handleDeleteCondition}
+						sceneProfile={sceneProfile}
+						onChange={handleConditionChange}
+					/>
 				</span>
 			) : (
-				<span className={style.formulaNode}>
+				<span className={`${treeStyle.expressionFormulaView} ${style.formulaView}`}>
 					<FormulaViewNode
 						sceneProfile={sceneProfile}
 						value={value}

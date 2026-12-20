@@ -4,6 +4,7 @@ import type { Condition, ConditionExpression, ConditionGroup } from "../../../..
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionExpressionNode from "./condition_expression_node.tsx";
 import style from "./condition_expression_node.module.scss";
+import treeStyle from "../../../styles/formula_and_condition_positioning.module.scss";
 
 interface ConditionGroupPreviewProps {
 	value: ConditionGroup;
@@ -28,8 +29,8 @@ const ConditionGroupPreview = memo(function ConditionGroupPreview({
 	}, [onChange, onRequestAddChild, value]);
 
 	return (
-		<span className={style.conditionPreviewLogic}>
-			<span className={style.conditionPreviewLogicOpenParen}>(</span>
+		<span className={`${treeStyle.expressionContent} ${style.conditionPreviewLogic}`}>
+			<span className={`${treeStyle.expressionDelimiter} ${style.conditionPreviewLogicOpenParen}`}>(</span>
 
 			<span className={style.conditionPreviewLogicItems}>
 				{value.items.map((child, index) => (
@@ -55,7 +56,7 @@ const ConditionGroupPreview = memo(function ConditionGroupPreview({
 				</span>
 			</span>
 
-			<span className={style.conditionPreviewLogicCloseParen}>)</span>
+			<span className={`${treeStyle.expressionDelimiter} ${style.conditionPreviewLogicCloseParen}`}>)</span>
 		</span>
 	);
 });

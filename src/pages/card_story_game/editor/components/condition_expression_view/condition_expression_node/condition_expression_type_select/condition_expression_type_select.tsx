@@ -5,6 +5,7 @@ import { Popover } from "antd";
 import { ConditionKindLabel, ConditionKindOptions } from "../../condition_expression_meta.ts";
 import type { ConditionKind } from "../../condition_expression_meta.ts";
 import style from "./condition_expression_type_select.module.scss";
+import treeStyle from "../../../../styles/formula_and_condition_positioning.module.scss";
 
 interface ConditionExpressionTypeSelectProps {
 	value: ConditionKind;
@@ -49,8 +50,8 @@ const ConditionExpressionTypeSelect = memo(function ConditionExpressionTypeSelec
 			}
 			placement="bottomLeft"
 		>
-			<span className={style.conditionTypeControl} title="切换条件类型">
-				<span className={style.conditionTypeTrigger}>{ConditionKindLabel[value]}</span>
+			<span className={`${treeStyle.expressionTypeControl} ${style.conditionTypeControl}`} title="切换条件类型">
+				<span className={`${treeStyle.expressionTypeMarker} ${style.conditionTypeTrigger}`}>{ConditionKindLabel[value]}</span>
 			</span>
 		</Popover>
 	);

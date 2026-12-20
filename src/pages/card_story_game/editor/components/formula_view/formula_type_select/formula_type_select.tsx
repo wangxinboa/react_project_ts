@@ -6,6 +6,7 @@ import { Popover } from "antd";
 import { FormulaOpLabel, FormulaOpOptions } from ".././formula_op_meta.ts";
 import type { FormulaOp } from "../../../../card_story_game_types/index.ts";
 import style from "./formula_type_select.module.scss";
+import treeStyle from "../../../styles/formula_and_condition_positioning.module.scss";
 
 interface FormulaTypeSelectProps {
 	value: FormulaOp;
@@ -72,8 +73,8 @@ const FormulaTypeSelect = memo(function FormulaTypeSelect({
 			}
 			placement="bottomLeft"
 		>
-			<span className={style.formulaTypeControl}>
-				<span className={style.formulaTypeTrigger} title={FormulaOpLabel[value]}>
+			<span className={`${treeStyle.expressionTypeControl} ${style.formulaTypeControl}`}>
+				<span className={`${treeStyle.expressionTypeMarker} ${style.formulaTypeTrigger}`} title={FormulaOpLabel[value]}>
 					{value}
 				</span>
 				{(onConditionClick || onDelete) && (

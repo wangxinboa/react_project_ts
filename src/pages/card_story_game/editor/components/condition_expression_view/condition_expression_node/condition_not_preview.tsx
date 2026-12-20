@@ -4,6 +4,7 @@ import type { Condition, ConditionExpression, ConditionNot } from "../../../../c
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionExpressionNode from "./condition_expression_node.tsx";
 import style from "./condition_expression_node.module.scss";
+import treeStyle from "../../../styles/formula_and_condition_positioning.module.scss";
 
 interface ConditionNotPreviewProps {
 	value: ConditionNot;
@@ -29,8 +30,8 @@ const ConditionNotPreview = memo(function ConditionNotPreview({
 	);
 
 	return (
-		<span className={style.conditionPreviewLogic}>
-			<span className={style.conditionPreviewLogicOpenParen}>(</span>
+		<span className={`${treeStyle.expressionContent} ${style.conditionPreviewLogic}`}>
+			<span className={`${treeStyle.expressionDelimiter} ${style.conditionPreviewLogicOpenParen}`}>(</span>
 			<ConditionExpressionNode
 				value={value.item}
 				sceneProfile={sceneProfile}
@@ -38,7 +39,7 @@ const ConditionNotPreview = memo(function ConditionNotPreview({
 				onRequestEditLeaf={onRequestEditLeaf}
 				onRequestAddChild={onRequestAddChild}
 			/>
-			<span className={style.conditionPreviewLogicCloseParen}>)</span>
+			<span className={`${treeStyle.expressionDelimiter} ${style.conditionPreviewLogicCloseParen}`}>)</span>
 		</span>
 	);
 });
