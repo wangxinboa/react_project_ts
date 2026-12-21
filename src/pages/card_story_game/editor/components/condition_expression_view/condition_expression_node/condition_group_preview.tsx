@@ -2,7 +2,7 @@ import { Fragment, memo, useCallback } from "react";
 
 import type { Condition, ConditionExpression, ConditionGroup } from "../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import ConditionExpressionNode from "./condition_expression_node.tsx";
+import { ConditionExpressionNodeWrapper } from "./condition_expression_node.tsx";
 import style from "./condition_expression_node.module.scss";
 import treeStyle from "../../../styles/formula_and_condition_positioning.module.scss";
 
@@ -36,7 +36,7 @@ const ConditionGroupPreview = memo(function ConditionGroupPreview({
 				{value.items.map((child, index) => (
 					<Fragment key={index}>
 						{index > 0 ? <span className={style.conditionPreviewLogicSeparator}>,</span> : null}
-						<ConditionExpressionNode
+						<ConditionExpressionNodeWrapper
 							value={child}
 							sceneProfile={sceneProfile}
 							onChange={(nextChild) => {

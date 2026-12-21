@@ -1,11 +1,7 @@
 /*
- * 所有公式节点共用的根容器和括号样式。
- * 新增公式节点时直接复用 formulaNode / formulaNodeParen。
+ * 所有公式节点共用的括号样式。
+ * 公式节点本身由外层 FormulaView 提供 expressionNode。
  */
-.formulaNode {
-	min-width: 0;
-}
-
 .formulaNodeParen {
 	position: relative;
 	bottom: 0.01rem;

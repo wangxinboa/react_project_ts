@@ -56,18 +56,20 @@ const FormulaView = memo(function FormulaView({ sceneProfile, value, onChange, o
 	return (
 		<>
 			{value?.condition ? (
-				<span className={`${treeStyle.expressionNode} ${treeStyle.expressionFormulaView} ${style.formulaView}`}>
-					<span className={`${treeStyle.expressionDelimiter} ${style.formulaViewOpenBracket}`}>[</span>
-					<FormulaViewNode
-						sceneProfile={sceneProfile}
-						value={value}
-						onChange={onChange}
-						onDelete={onDelete}
-						hasCondition={hasCondition}
-						onConditionClick={hasCondition ? undefined : handleAddCondition}
-						onTypeChange={handleTypeChange}
-					/>
-					<span className={`${treeStyle.expressionDelimiter} ${style.formulaViewCloseBracket}`}>]</span>
+				<span className={`${treeStyle.expressionFormulaPair} ${style.formulaViewWithCondition}`}>
+					<span className={`${treeStyle.expressionNode} ${treeStyle.expressionFormulaView} ${style.formulaView}`}>
+						<span className={`${treeStyle.expressionDelimiter} ${style.formulaViewOpenBracket}`}>[</span>
+						<FormulaViewNode
+							sceneProfile={sceneProfile}
+							value={value}
+							onChange={onChange}
+							onDelete={onDelete}
+							hasCondition={hasCondition}
+							onConditionClick={hasCondition ? undefined : handleAddCondition}
+							onTypeChange={handleTypeChange}
+						/>
+						<span className={`${treeStyle.expressionDelimiter} ${style.formulaViewCloseBracket}`}>]</span>
+					</span>
 					<ConditionExpressionView
 						value={value.condition}
 						onDelete={handleDeleteCondition}
@@ -76,7 +78,7 @@ const FormulaView = memo(function FormulaView({ sceneProfile, value, onChange, o
 					/>
 				</span>
 			) : (
-				<span className={`${treeStyle.expressionFormulaView} ${style.formulaView}`}>
+				<span className={`${treeStyle.expressionNode} ${treeStyle.expressionFormulaView} ${style.formulaView}`}>
 					<FormulaViewNode
 						sceneProfile={sceneProfile}
 						value={value}

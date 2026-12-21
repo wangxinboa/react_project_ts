@@ -62,7 +62,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 	);
 
 	return (
-		<span className={`${treeStyle.expressionNode} ${formulaStyle.formulaNode}`}>
+		<>
 			<FormulaTypeSelect
 				value={FormulaOp.ADD}
 				onChange={onTypeChange}
@@ -87,7 +87,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 				...
 			</span>
 			<span className={`${treeStyle.expressionDelimiter} ${formulaStyle.formulaNodeParen}`}>)</span>
-		</span>
+		</>
 	);
 });
 

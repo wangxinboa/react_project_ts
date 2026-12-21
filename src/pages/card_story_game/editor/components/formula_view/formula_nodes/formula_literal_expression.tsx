@@ -38,7 +38,7 @@ const FormulaLiteralExpression = memo(function FormulaLiteralExpression({
 	);
 
 	return (
-		<span className={`${treeStyle.expressionNode} ${formulaStyle.formulaNode}`}>
+		<>
 			<FormulaTypeSelect
 				value={FormulaOp.LITERAL}
 				onChange={onTypeChange}
@@ -56,7 +56,7 @@ const FormulaLiteralExpression = memo(function FormulaLiteralExpression({
 				onChange={handleChange}
 			/>
 			<span className={`${treeStyle.expressionDelimiter} ${formulaStyle.formulaNodeParen}`}>)</span>
-		</span>
+		</>
 	);
 });
 

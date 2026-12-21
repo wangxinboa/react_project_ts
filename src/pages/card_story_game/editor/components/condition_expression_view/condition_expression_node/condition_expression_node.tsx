@@ -55,7 +55,7 @@ const ConditionExpressionNode = memo(function ConditionExpressionNode({
 	);
 
 	return (
-		<span className={treeStyle.expressionNode}>
+		<>
 			<ConditionExpressionTypeSelect value={getConditionKind(value)} onChange={handleKindChange} />
 			<ConditionExpressionNodeContent
 				value={value}
@@ -64,8 +64,20 @@ const ConditionExpressionNode = memo(function ConditionExpressionNode({
 				onRequestEditLeaf={onRequestEditLeaf}
 				onRequestAddChild={onRequestAddChild}
 			/>
+		</>
+	);
+});
+
+/** 给条件子节点补一层 expressionNode，保证子节点仍有独立的 hover 层级。 */
+const ConditionExpressionNodeWrapper = memo(function ConditionExpressionNodeWrapper(
+	props: ConditionExpressionNodeProps,
+) {
+	return (
+		<span className={treeStyle.expressionNode}>
+			<ConditionExpressionNode {...props} />
 		</span>
 	);
 });
 
+export { ConditionExpressionNodeWrapper };
 export default ConditionExpressionNode;

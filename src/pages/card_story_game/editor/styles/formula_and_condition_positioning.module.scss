@@ -1,7 +1,17 @@
 /*
- * 公式 / 条件表达式树的 hover 规范。
- * 每个节点都挂 expressionNode；hover 到任意子节点时，所有祖先节点也会命中 :hover。
- * 这里只点亮每个节点自己直接包含的结构标记，避免兄弟节点被联动。
+ * 公式 / 条件树的 hover 定位规范。
+ *
+ * 颜色约定：
+ * - 当前节点类型/关键字：金色 #c9a227
+ * - 父/祖先节点类型/关键字：青色 #58c8d8
+ * - 结构括号：青色 #58c8d8，并放大
+ *
+ * 每个树节点都挂 expressionNode。鼠标在子节点上时，祖先节点也会自动命中 :hover。
+ * 有条件的公式外面还有一个 expressionFormulaPair，公式节点和条件节点是它的两个直接子级（兄弟关系）。
+ *
+ * 这里的“当前节点”指鼠标所在的最内层 expressionNode；
+ * “祖先节点”指内部还有更深节点正在 hover 的节点。
+ * 下面只处理每个节点自己直接包含的标记，不会顺手把兄弟节点也点亮。
  */
 @mixin expressionDelimiterActive {
 	color: #58c8d8;
@@ -10,6 +20,10 @@
 
 @mixin expressionTypeActive {
 	color: #c9a227;
+}
+
+@mixin expressionTypeParent {
+	color: #58c8d8;
 }
 
 .expressionDelimiter {
@@ -24,61 +38,97 @@
 }
 
 .expressionNode {
+	/*
+	 * 每个被 hover 的节点，只高亮它自己的括号：
+	 * - 公式节点的 ()
+	 * - 公式视图的 []
+	 * - 条件外框的 ()
+	 * - AND / OR / NOT 内容区里的 ()
+	 */
 	&:hover {
-		/*
-		 * 当前节点自己的括号：
-		 * - > .expressionDelimiter：节点直接挂的括号（公式节点的 ()、公式视图的 []、条件外框的 ()）
-		 * - > .expressionContent > .expressionDelimiter：AND / OR / NOT 内容区里的 ()
-		 */
 		> .expressionDelimiter,
 		> .expressionContent > .expressionDelimiter {
 			@include expressionDelimiterActive;
 		}
+	}
 
-		/*
-		 * 当前节点自己的类型文字和关键字：
-		 * - > .expressionKeywordControl > .expressionTypeMarker：condition 关键字
-		 * - > .expressionTypeControl > .expressionTypeMarker：公式类型（literal / add）、条件类型（普通 / AND / OR / NOT）
-		 */
+	/*
+	 * 鼠标还没进入当前节点的子节点：
+	 * 当前节点自己的类型文字和 condition 关键字用金色。
+	 * 条件根节点的类型和关键字属于同一个 conditionExpression 节点。
+	 */
+	&:hover:not(:has(.expressionNode:hover)) {
 		> .expressionKeywordControl > .expressionTypeMarker,
 		> .expressionTypeControl > .expressionTypeMarker {
 			@include expressionTypeActive;
 		}
 	}
-}
 
-/*
- * 鼠标所在的最内层公式节点，还要高亮它自己的条件入口层。
- * 祖先公式节点内部有子级 expressionFormulaView:hover，不满足 :not(:has(...))，所以其条件不变。
- */
-.expressionFormulaView {
-	&:hover:not(:has(.expressionFormulaView:hover)) {
-		> .expressionCondition {
-			> .expressionDelimiter,
-			> .expressionNode > .expressionContent > .expressionDelimiter {
-				@include expressionDelimiterActive;
-			}
-
-			> .expressionKeywordControl > .expressionTypeMarker,
-			> .expressionNode > .expressionTypeControl > .expressionTypeMarker {
-				@include expressionTypeActive;
-			}
+	/*
+	 * 鼠标已经进入当前节点内部的子节点：
+	 * 这个节点变成父/祖先节点，类型文字和 condition 关键字用青色。
+	 */
+	&:hover:has(.expressionNode:hover) {
+		> .expressionKeywordControl > .expressionTypeMarker,
+		> .expressionTypeControl > .expressionTypeMarker {
+			@include expressionTypeParent;
 		}
 	}
 }
 
 /*
- * 悬浮公式自己的条件时，对应公式节点的类型和括号也联动。
- * 条件必须是当前公式视图的直接子级，避免影响其他层级。
+ * 有条件的公式：公式节点后面紧跟着它自己的条件节点。
+ * 悬浮公式时，条件入口的括号始终高亮；条件头部类型颜色再按当前/祖先区分。
  */
-.expressionFormulaView:has(> .expressionCondition:hover) {
-	> .expressionNode:not(.expressionCondition) {
-		> .expressionDelimiter {
+.expressionFormulaPair > .expressionFormulaView:hover {
+	& + .expressionCondition {
+		/* 公式节点自己的条件入口括号 */
+		> .expressionDelimiter,
+		> .expressionContent > .expressionDelimiter {
 			@include expressionDelimiterActive;
 		}
+	}
 
+	&:not(:has(.expressionNode:hover)) + .expressionCondition {
+		/* 当前公式内部没有更深的节点：条件头部用当前节点的金色 */
+		> .expressionKeywordControl > .expressionTypeMarker,
 		> .expressionTypeControl > .expressionTypeMarker {
 			@include expressionTypeActive;
 		}
+	}
+
+	&:has(.expressionNode:hover) + .expressionCondition {
+		/* 祖先公式内部有更深的节点：条件头部用祖先节点的青色 */
+		> .expressionKeywordControl > .expressionTypeMarker,
+		> .expressionTypeControl > .expressionTypeMarker {
+			@include expressionTypeParent;
+		}
+	}
+}
+
+/*
+ * 悬浮条件时，对应的公式节点和条件节点是兄弟：
+ * - 公式自己的方括号和公式括号保持结构高亮；
+ * - 条件头部还没进入更深节点时，所属公式类型与条件头部同为当前节点的金色。
+ */
+.expressionFormulaPair:has(> .expressionCondition:hover) {
+	> .expressionFormulaView > .expressionDelimiter {
+		@include expressionDelimiterActive;
+	}
+
+	&:not(:has(> .expressionCondition .expressionNode:hover)) {
+		> .expressionFormulaView > .expressionTypeControl > .expressionTypeMarker {
+			@include expressionTypeActive;
+		}
+	}
+}
+
+/*
+ * 条件内部有更深节点被悬浮时：
+ * 所属公式类型和条件头部都作为祖先，使用青色。
+ */
+.expressionFormulaPair:has(> .expressionCondition .expressionNode:hover) {
+	> .expressionFormulaView > .expressionTypeControl > .expressionTypeMarker {
+		@include expressionTypeParent;
 	}
 }

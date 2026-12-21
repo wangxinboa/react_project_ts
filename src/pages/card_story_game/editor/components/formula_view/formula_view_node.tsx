@@ -56,7 +56,7 @@ const FormulaViewNode = memo(function FormulaViewNode({
 			);
 		default:
 			return (
-				<span className={`${treeStyle.expressionNode} ${style.formulaUnsupported}`}>
+				<>
 					<FormulaTypeSelect
 						value={value.op}
 						onChange={onTypeChange}
@@ -67,7 +67,7 @@ const FormulaViewNode = memo(function FormulaViewNode({
 					<span className={`${treeStyle.expressionDelimiter} ${style.formulaUnsupportedText}`}>(</span>
 					<span className={style.formulaUnsupportedText}>暂不支持 {FormulaOpLabel[value.op]}</span>
 					<span className={`${treeStyle.expressionDelimiter} ${style.formulaUnsupportedText}`}>)</span>
-				</span>
+				</>
 			);
 	}
 });

@@ -1,6 +1,6 @@
 /*
- * 公式表达式的条件展示样式。
- * 带条件的节点结构： [ FormulaNode ] condition ( ... )
+ * 公式表达式样式。
+ * 带条件时，公式主体和条件是同一个外层容器下的兄弟节点。
  */
 .formulaEmpty {
 	min-width: 0;
@@ -8,15 +8,20 @@
 }
 
 /* 未实现公式类型的占位展示 */
-.formulaUnsupported {
-	min-width: 0;
-
-	> .formulaUnsupportedText {
-		color: #8a8276;
-	}
+.formulaUnsupportedText {
+	color: #8a8276;
 }
 
-/* 条件公式节点的外层：公式节点 + 条件表达式 */
+/* 有条件的公式：公式节点和条件是兄弟 */
+.formulaViewWithCondition {
+	min-width: 0;
+	line-height: 0.34rem;
+	font-weight: bold;
+	font-size: 0.12rem;
+	user-select: none;
+}
+
+/* 公式主体：公式节点自己的类型、括号和参数 */
 .formulaView {
 	min-width: 0;
 	line-height: 0.34rem;
