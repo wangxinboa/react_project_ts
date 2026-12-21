@@ -9,7 +9,6 @@ export {
 export { AttributeCheckType } from "./condition_expression_types/attribute_check_types.ts";
 export type {
 	AttributeCheck,
-	AttributeExistenceFields,
 	BaseNumberAttributeCheck,
 	CardRefAttributeCheck,
 	CardRefListAttributeCheck,
@@ -19,6 +18,7 @@ export type {
 } from "./condition_expression_types/attribute_check_types.ts";
 export { NumberComparator } from "./condition_expression_types/base_number_check_types.ts";
 export type { BaseNumberCheck } from "./condition_expression_types/base_number_check_types.ts";
+export type { AttributeExistenceFields } from "./condition_expression_types/attribute_existence_types.ts";
 export type { Condition } from "./condition_expression_types/condition_expression_types.ts";
 export type {
 	ConditionExpression,

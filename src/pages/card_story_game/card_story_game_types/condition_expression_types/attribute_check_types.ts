@@ -19,32 +19,22 @@ export const AttributeCheckType = {
 
 export type AttributeCheckType = (typeof AttributeCheckType)[keyof typeof AttributeCheckType];
 
-/** 所有属性检查共有的存在性判断。 */
-export interface AttributeExistenceFields {
-	/** 该卡是否拥有该属性；只判断存在，不判断数值 */
-	hasAttribute?: number;
-	/** 该卡是否同时拥有这些属性 */
-	hasAttributes?: number[];
-	/** 该卡是否至少拥有其中一个属性 */
-	hasAnyAttribute?: number[];
-}
-
 /** 卡牌基础数值属性比较。 */
-export type BaseNumberAttributeCheck = AttributeExistenceFields & {
+export type BaseNumberAttributeCheck = {
 	type: typeof AttributeCheckType.BASE_NUMBER;
 	attributeId: number;
 	comparisons: BaseNumberCheck[];
 };
 
 /** 卡牌派生数值属性比较。 */
-export type DerivedNumberAttributeCheck = AttributeExistenceFields & {
+export type DerivedNumberAttributeCheck = {
 	type: typeof AttributeCheckType.DERIVED_NUMBER;
 	attributeId: number;
 	comparisons: BaseNumberCheck[];
 };
 
 /** 关系边数值属性比较。 */
-export type RelationshipNumberAttributeCheck = AttributeExistenceFields & {
+export type RelationshipNumberAttributeCheck = {
 	type: typeof AttributeCheckType.RELATIONSHIP_NUMBER;
 	attributeId: number;
 	relationship: RelationshipRef;
@@ -52,14 +42,14 @@ export type RelationshipNumberAttributeCheck = AttributeExistenceFields & {
 };
 
 /** 卡牌引用属性存在性比较。 */
-export type CardRefAttributeCheck = AttributeExistenceFields & {
+export type CardRefAttributeCheck = {
 	type: typeof AttributeCheckType.CARD_REF;
 	attributeId: number;
 	refValueExists: boolean;
 };
 
 /** 卡牌引用列表匹配。 */
-export type CardRefListAttributeCheck = AttributeExistenceFields & {
+export type CardRefListAttributeCheck = {
 	type: typeof AttributeCheckType.CARD_REF_LIST;
 	attributeId: number;
 	/** cardRefList 引用卡匹配；condition 内用 referencedCard 指向当前引用卡 */
@@ -70,7 +60,7 @@ export type CardRefListAttributeCheck = AttributeExistenceFields & {
 	};
 };
 
-/** 属性检查；值判断和存在性判断统一放在同一数组内。 */
+/** 属性检查；判断具体属性的数值或引用关系。 */
 export type AttributeCheck =
 	| BaseNumberAttributeCheck
 	| DerivedNumberAttributeCheck

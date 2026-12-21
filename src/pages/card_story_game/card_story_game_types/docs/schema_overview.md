@@ -19,7 +19,7 @@
 
 - `card.values` 中存在 key 表示属性存在。
 - derived 属性用值为 0 的 key 表示存在，具体数值由 `deriveCard` 计算。
-- `AttributeCheck.hasAttribute / hasAttributes / hasAnyAttribute` 是每个检查类型都有的可选存在性判断。
+- `Condition.attributeExistence`（`AttributeExistenceFields`）用 `hasAttribute / hasAttributes / hasAnyAttribute` 判断目标卡的属性存在性。
 - `addAttribute` effect 用 `attributes` 初始化卡牌属性存在性。
 
 ## 数字表达式
@@ -71,7 +71,7 @@ interface TargetRef {
   - `relationshipNumber`：`attributeId` + `relationship`；
   - `cardRef`：`attributeId` + `refValueExists`；
   - `cardRefList`：`attributeId` + `refListsMatch`。
-- `attributes` 数组统一承载值判断和存在性判断；存在性字段可单独使用，也可与数值判断组合。
+- `attributes` 数组承载具体属性的值判断和引用判断；属性存在性判断由 `Condition.attributeExistence` 单独承载。
 - 详细说明见 [TargetRef 上下文说明](./target_ref_contexts.md)。
 
 ## Effect

@@ -2790,17 +2790,19 @@
 				"target": {
 					"card": "host"
 				},
+				"attributeExistence": {
+					"hasAttributes": [
+						301,
+						304,
+						305,
+						306
+					]
+				},
 				"attributes": [
 					{
 						"gte": 6,
 						"type": "baseNumber",
-						"attributeId": 3,
-						"hasAttributes": [
-							301,
-							304,
-							305,
-							306
-						]
+						"attributeId": 3
 					},
 					{
 						"gte": 6,
@@ -2917,17 +2919,19 @@
 				"target": {
 					"card": "host"
 				},
+				"attributeExistence": {
+					"hasAttributes": [
+						301,
+						304,
+						305,
+						306
+					]
+				},
 				"attributes": [
 					{
 						"gte": 6,
 						"type": "baseNumber",
-						"attributeId": 3,
-						"hasAttributes": [
-							301,
-							304,
-							305,
-							306
-						]
+						"attributeId": 3
 					},
 					{
 						"gte": 6,

@@ -5,6 +5,7 @@ import type { BaseNumberAttributeChangeCheck } from "./attribute_change_check_ty
 import type { DialogueCheck } from "./dialogue_check_types.ts";
 import type { AgreementCheck } from "./agreement_check_types.ts";
 import type { BaseNumberCheck } from "./base_number_check_types.ts";
+import type { AttributeExistenceFields } from "./attribute_existence_types.ts";
 
 /**
  * 条件判断对象。
@@ -18,7 +19,9 @@ export interface Condition {
 	worldTime?: BaseNumberCheck[];
 	/** 卡牌判定对象；纯 worldTime 条件可为空 */
 	target?: TargetRef;
-	/** 属性条件列表 */
+	/** 目标卡的属性存在性判断 */
+	attributeExistence?: AttributeExistenceFields;
+	/** 属性值 / 引用检查列表 */
 	attributes?: AttributeCheck[];
 	/** 反应上下文中的属性变化；只在 CardReactionDefinition 条件中有值 */
 	attributeChanges?: BaseNumberAttributeChangeCheck[];
