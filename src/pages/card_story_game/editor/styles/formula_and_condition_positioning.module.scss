@@ -2,9 +2,9 @@
  * 公式 / 条件树的 hover 定位规范。
  *
  * 颜色约定：
- * - 当前节点类型/关键字：金色 #c9a227
- * - 父/祖先节点类型/关键字：青色 #58c8d8
- * - 结构括号：青色 #58c8d8，并放大
+ * - 当前节点类型/关键字/括号：金色 #c9a227
+ * - 父/祖先节点类型/关键字/括号：青色 #58c8d8
+ * - 括号统一放大
  *
  * 每个树节点都挂 expressionNode。鼠标在子节点上时，祖先节点也会自动命中 :hover。
  * 有条件的公式外面还有一个 expressionFormulaPair，公式节点和条件节点是它的两个直接子级（兄弟关系）。
@@ -14,6 +14,11 @@
  * 下面只处理每个节点自己直接包含的标记，不会顺手把兄弟节点也点亮。
  */
 @mixin expressionDelimiterActive {
+	color: #c9a227;
+	transform: scale(1.5);
+}
+
+@mixin expressionDelimiterParent {
 	color: #58c8d8;
 	transform: scale(1.5);
 }
@@ -39,25 +44,15 @@
 
 .expressionNode {
 	/*
-	 * 每个被 hover 的节点，只高亮它自己的括号：
-	 * - 公式节点的 ()
-	 * - 公式视图的 []
-	 * - 条件外框的 ()
-	 * - AND / OR / NOT 内容区里的 ()
+	 * 鼠标还没进入当前节点的子节点：
+	 * 当前节点自己的类型、condition 关键字和括号用金色。
 	 */
-	&:hover {
+	&:hover:not(:has(.expressionNode:hover)) {
 		> .expressionDelimiter,
 		> .expressionContent > .expressionDelimiter {
 			@include expressionDelimiterActive;
 		}
-	}
 
-	/*
-	 * 鼠标还没进入当前节点的子节点：
-	 * 当前节点自己的类型文字和 condition 关键字用金色。
-	 * 条件根节点的类型和关键字属于同一个 conditionExpression 节点。
-	 */
-	&:hover:not(:has(.expressionNode:hover)) {
 		> .expressionKeywordControl > .expressionTypeMarker,
 		> .expressionTypeControl > .expressionTypeMarker {
 			@include expressionTypeActive;
@@ -66,9 +61,14 @@
 
 	/*
 	 * 鼠标已经进入当前节点内部的子节点：
-	 * 这个节点变成父/祖先节点，类型文字和 condition 关键字用青色。
+	 * 这个节点变成父/祖先节点，类型、condition 关键字和括号用青色。
 	 */
 	&:hover:has(.expressionNode:hover) {
+		> .expressionDelimiter,
+		> .expressionContent > .expressionDelimiter {
+			@include expressionDelimiterParent;
+		}
+
 		> .expressionKeywordControl > .expressionTypeMarker,
 		> .expressionTypeControl > .expressionTypeMarker {
 			@include expressionTypeParent;
@@ -78,19 +78,16 @@
 
 /*
  * 有条件的公式：公式节点后面紧跟着它自己的条件节点。
- * 悬浮公式时，条件入口的括号始终高亮；条件头部类型颜色再按当前/祖先区分。
+ * 悬浮公式时，条件入口的括号和类型颜色按当前/祖先状态区分。
  */
 .expressionFormulaPair > .expressionFormulaView:hover {
-	& + .expressionCondition {
-		/* 公式节点自己的条件入口括号 */
+	&:not(:has(.expressionNode:hover)) + .expressionCondition {
+		/* 当前公式内部没有更深的节点：条件入口用当前节点的金色 */
 		> .expressionDelimiter,
 		> .expressionContent > .expressionDelimiter {
 			@include expressionDelimiterActive;
 		}
-	}
 
-	&:not(:has(.expressionNode:hover)) + .expressionCondition {
-		/* 当前公式内部没有更深的节点：条件头部用当前节点的金色 */
 		> .expressionKeywordControl > .expressionTypeMarker,
 		> .expressionTypeControl > .expressionTypeMarker {
 			@include expressionTypeActive;
@@ -98,7 +95,12 @@
 	}
 
 	&:has(.expressionNode:hover) + .expressionCondition {
-		/* 祖先公式内部有更深的节点：条件头部用祖先节点的青色 */
+		/* 祖先公式内部有更深的节点：条件入口用祖先节点的青色 */
+		> .expressionDelimiter,
+		> .expressionContent > .expressionDelimiter {
+			@include expressionDelimiterParent;
+		}
+
 		> .expressionKeywordControl > .expressionTypeMarker,
 		> .expressionTypeControl > .expressionTypeMarker {
 			@include expressionTypeParent;
@@ -108,22 +110,25 @@
 
 /*
  * 悬浮条件时，对应的公式节点和条件节点是兄弟：
- * - 公式自己的方括号和公式括号保持结构高亮；
- * - 条件头部还没进入更深节点时，所属公式类型与条件头部同为当前节点的金色；
- * - 条件内部有更深节点时，所属公式类型作为祖先使用青色。
+ * - 条件头部还没进入更深节点时，公式的括号和类型与条件头部同为当前节点的金色；
+ * - 条件内部有更深节点时，公式的括号和类型作为祖先使用青色。
  */
 .expressionFormulaPair:has(> .expressionCondition:hover) {
-	> .expressionFormulaView > .expressionDelimiter {
-		@include expressionDelimiterActive;
-	}
-
 	&:not(:has(> .expressionCondition .expressionNode:hover)) {
+		> .expressionFormulaView > .expressionDelimiter {
+			@include expressionDelimiterActive;
+		}
+
 		> .expressionFormulaView > .expressionTypeControl > .expressionTypeMarker {
 			@include expressionTypeActive;
 		}
 	}
 
 	&:has(> .expressionCondition .expressionNode:hover) {
+		> .expressionFormulaView > .expressionDelimiter {
+			@include expressionDelimiterParent;
+		}
+
 		> .expressionFormulaView > .expressionTypeControl > .expressionTypeMarker {
 			@include expressionTypeParent;
 		}
