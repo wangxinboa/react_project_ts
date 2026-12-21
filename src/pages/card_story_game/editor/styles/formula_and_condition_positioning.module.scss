@@ -109,7 +109,8 @@
 /*
  * 悬浮条件时，对应的公式节点和条件节点是兄弟：
  * - 公式自己的方括号和公式括号保持结构高亮；
- * - 条件头部还没进入更深节点时，所属公式类型与条件头部同为当前节点的金色。
+ * - 条件头部还没进入更深节点时，所属公式类型与条件头部同为当前节点的金色；
+ * - 条件内部有更深节点时，所属公式类型作为祖先使用青色。
  */
 .expressionFormulaPair:has(> .expressionCondition:hover) {
 	> .expressionFormulaView > .expressionDelimiter {
@@ -121,14 +122,10 @@
 			@include expressionTypeActive;
 		}
 	}
-}
 
-/*
- * 条件内部有更深节点被悬浮时：
- * 所属公式类型和条件头部都作为祖先，使用青色。
- */
-.expressionFormulaPair:has(> .expressionCondition .expressionNode:hover) {
-	> .expressionFormulaView > .expressionTypeControl > .expressionTypeMarker {
-		@include expressionTypeParent;
+	&:has(> .expressionCondition .expressionNode:hover) {
+		> .expressionFormulaView > .expressionTypeControl > .expressionTypeMarker {
+			@include expressionTypeParent;
+		}
 	}
 }
