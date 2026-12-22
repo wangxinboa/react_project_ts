@@ -5,7 +5,7 @@ import { Popover } from "antd";
 import { ConditionKindLabel, ConditionKindOptions } from "../../condition_expression_meta.ts";
 import type { ConditionKind } from "../../condition_expression_meta.ts";
 import style from "./condition_expression_type_select.module.scss";
-import treeStyle from "../../../../styles/formula_and_condition_positioning.module.scss";
+import treeStyle from "../../../../styles/formula_and_condition/positioning.module.scss";
 
 interface ConditionExpressionTypeSelectProps {
 	value: ConditionKind;

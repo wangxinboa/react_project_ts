@@ -8,7 +8,7 @@ import FormulaTypeSelect from "./formula_type_select/formula_type_select.tsx";
 import { FormulaOpLabel } from "./formula_op_meta.ts";
 import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import style from "./formula_view.module.scss";
-import treeStyle from "../../styles/formula_and_condition_positioning.module.scss";
+import treeStyle from "../../styles/formula_and_condition/positioning.module.scss";
 
 interface FormulaViewNodeProps {
 	sceneProfile: GameSceneProfile;

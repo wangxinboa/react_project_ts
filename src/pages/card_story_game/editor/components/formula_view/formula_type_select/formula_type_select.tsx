@@ -6,7 +6,7 @@ import { Popover } from "antd";
 import { FormulaOpLabel, FormulaOpOptions } from ".././formula_op_meta.ts";
 import type { FormulaOp } from "../../../../card_story_game_types/index.ts";
 import style from "./formula_type_select.module.scss";
-import treeStyle from "../../../styles/formula_and_condition_positioning.module.scss";
+import treeStyle from "../../../styles/formula_and_condition/positioning.module.scss";
 
 interface FormulaTypeSelectProps {
 	value: FormulaOp;

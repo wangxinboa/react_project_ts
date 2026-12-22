@@ -7,8 +7,8 @@ import ConditionExpressionNode from "./condition_expression_node/condition_expre
 import ConditionExpressionDrawer from "../condition_expression_form/condition_expression_drawer.tsx";
 import type { ConditionExpressionDrawerHandle } from "../condition_expression_form/condition_expression_drawer.tsx";
 import style from "./condition_expression_view.module.scss";
-import treeStyle from "../../styles/formula_and_condition_positioning.module.scss";
-import spacingStyle from "../../styles/formula_and_condition_spacing.module.scss";
+import treeStyle from "../../styles/formula_and_condition/positioning.module.scss";
+import spacingStyle from "../../styles/formula_and_condition/spacing.module.scss";
 
 interface ConditionExpressionViewProps {
 	value?: ConditionExpression;

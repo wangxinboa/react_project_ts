@@ -7,7 +7,7 @@ import FormulaView from "../formula_view.tsx";
 import FormulaTypeSelect from "../formula_type_select/formula_type_select.tsx";
 import formulaStyle from "./formula_node.module.scss";
 import style from "./formula_add_expression.module.scss";
-import treeStyle from "../../../styles/formula_and_condition_positioning.module.scss";
+import treeStyle from "../../../styles/formula_and_condition/positioning.module.scss";
 
 type AddFormula = Formula & { op: typeof FormulaOp.ADD; args: Formula[] };
 

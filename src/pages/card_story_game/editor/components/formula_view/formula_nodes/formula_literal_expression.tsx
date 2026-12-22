@@ -6,7 +6,7 @@ import { FormulaOp } from "../../../../card_story_game_types/index.ts";
 import FormulaTypeSelect from "../formula_type_select/formula_type_select.tsx";
 import formulaStyle from "./formula_node.module.scss";
 import style from "./formula_literal_expression.module.scss";
-import treeStyle from "../../../styles/formula_and_condition_positioning.module.scss";
+import treeStyle from "../../../styles/formula_and_condition/positioning.module.scss";
 
 type LiteralFormula = Extract<Formula, { op: typeof FormulaOp.LITERAL }>;
 

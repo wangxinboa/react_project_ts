@@ -5,7 +5,7 @@ import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_pr
 import { NumberComparatorLabel } from "../../../../condition_expression_meta.ts";
 import FormulaView from "../../../../../formula_view/formula_view.tsx";
 import style from "./condition_attribute_comparisons_preview.module.scss";
-import spacingStyle from "../../../../../../styles/formula_and_condition_spacing.module.scss";
+import spacingStyle from "../../../../../../styles/formula_and_condition/spacing.module.scss";
 
 interface ConditionAttributeComparisonsPreviewProps {
 	comparisons: BaseNumberCheck[];

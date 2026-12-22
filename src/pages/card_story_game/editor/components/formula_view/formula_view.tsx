@@ -7,8 +7,8 @@ import ConditionExpressionView from "../condition_expression_view/condition_expr
 import FormulaViewNode from "./formula_view_node.tsx";
 import { createFormula } from "./formula_op_meta.ts";
 import style from "./formula_view.module.scss";
-import treeStyle from "../../styles/formula_and_condition_positioning.module.scss";
-import spacingStyle from "../../styles/formula_and_condition_spacing.module.scss";
+import treeStyle from "../../styles/formula_and_condition/positioning.module.scss";
+import spacingStyle from "../../styles/formula_and_condition/spacing.module.scss";
 
 interface FormulaViewProps {
 	sceneProfile: GameSceneProfile;

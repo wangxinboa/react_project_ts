@@ -9,7 +9,7 @@ import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_pr
 import ConditionAttributeCardRefListMatchContent from "./condition_attribute_card_ref_list_match_content.tsx";
 import { getConditionAttributeCardRefListMatchMode } from "./condition_attribute_card_ref_list_match_mode.ts";
 import style from "./condition_attribute_card_ref_list_preview.module.scss";
-import spacingStyle from "../../../../../../styles/formula_and_condition_spacing.module.scss";
+import spacingStyle from "../../../../../../styles/formula_and_condition/spacing.module.scss";
 
 interface ConditionAttributeCardRefListPreviewProps {
 	check: CardRefListAttributeCheck;

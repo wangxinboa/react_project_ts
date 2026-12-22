@@ -7,8 +7,8 @@ import ConditionExpressionNodeContent from "./condition_expression_node_content.
 import ConditionExpressionTypeSelect from "./condition_expression_type_select/condition_expression_type_select.tsx";
 import { createEmptyConditionExpression, getConditionKind, hasConditionContent } from "../condition_expression_kind.ts";
 import type { ConditionKind } from "../condition_expression_meta.ts";
-import treeStyle from "../../../styles/formula_and_condition_positioning.module.scss";
-import spacingStyle from "../../../styles/formula_and_condition_spacing.module.scss";
+import treeStyle from "../../../styles/formula_and_condition/positioning.module.scss";
+import spacingStyle from "../../../styles/formula_and_condition/spacing.module.scss";
 
 interface ConditionExpressionNodeProps {
 	value: ConditionExpression;
