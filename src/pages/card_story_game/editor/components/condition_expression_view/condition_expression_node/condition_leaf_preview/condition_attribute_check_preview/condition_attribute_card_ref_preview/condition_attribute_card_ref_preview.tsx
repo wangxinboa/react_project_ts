@@ -3,6 +3,7 @@ import { memo } from "react";
 import type { CardRefAttributeCheck } from "../../../../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import style from "./condition_attribute_card_ref_preview.module.scss";
+import spacingStyle from "../../../../../../styles/formula_and_condition_spacing.module.scss";
 
 interface ConditionAttributeCardRefPreviewProps {
 	check: CardRefAttributeCheck;
@@ -17,7 +18,7 @@ const ConditionAttributeCardRefPreview = memo(function ConditionAttributeCardRef
 	const label = sceneProfile.attributeRecordById[check.attributeId]?.label ?? `属性 #${check.attributeId}`;
 
 	return (
-		<span className={style.conditionAttributeCardRefPreview}>
+		<span className={`${style.conditionAttributeCardRefPreview} ${spacingStyle.expressionInlineFlow}`}>
 			<span className={style.conditionAttributeCardRefPreviewName}>{label}</span>
 			<span className={style.conditionAttributeCardRefPreviewValue}>{check.refValueExists ? "存在" : "不存在"}</span>
 		</span>

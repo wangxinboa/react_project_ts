@@ -8,6 +8,7 @@ import type {
 import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionAttributeComparisonsPreview from "../condition_attribute_comparisons_preview/condition_attribute_comparisons_preview.tsx";
 import style from "./condition_attribute_number_preview.module.scss";
+import spacingStyle from "../../../../../../styles/formula_and_condition_spacing.module.scss";
 
 interface ConditionAttributeNumberPreviewProps {
 	check: BaseNumberAttributeCheck | DerivedNumberAttributeCheck;
@@ -31,7 +32,7 @@ const ConditionAttributeNumberPreview = memo(function ConditionAttributeNumberPr
 	);
 
 	return (
-		<span className={style.conditionAttributeNumberPreview}>
+		<span className={`${style.conditionAttributeNumberPreview} ${spacingStyle.expressionInlineFlow}`}>
 			<span className={style.conditionAttributeNumberPreviewName}>{label}</span>
 			<ConditionAttributeComparisonsPreview
 				comparisons={check.comparisons}

@@ -8,6 +8,7 @@ import ConditionExpressionDrawer from "../condition_expression_form/condition_ex
 import type { ConditionExpressionDrawerHandle } from "../condition_expression_form/condition_expression_drawer.tsx";
 import style from "./condition_expression_view.module.scss";
 import treeStyle from "../../styles/formula_and_condition_positioning.module.scss";
+import spacingStyle from "../../styles/formula_and_condition_spacing.module.scss";
 
 interface ConditionExpressionViewProps {
 	value?: ConditionExpression;
@@ -52,7 +53,9 @@ const ConditionExpressionView = memo(function ConditionExpressionView({
 
 	return (
 		<>
-			<span className={`${treeStyle.expressionNode} ${treeStyle.expressionCondition} ${style.conditionExpression}`}>
+			<span
+				className={`${treeStyle.expressionNode} ${treeStyle.expressionCondition} ${style.conditionExpression} ${spacingStyle.expressionInlineFlow}`}
+			>
 				<span className={`${treeStyle.expressionKeywordControl} ${style.conditionKeywordControl}`}>
 					<span className={`${treeStyle.expressionTypeMarker} ${style.conditionKeyword}`}>condition</span>
 					{onDelete ? (

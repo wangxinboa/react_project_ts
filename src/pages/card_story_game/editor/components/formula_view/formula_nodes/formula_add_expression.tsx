@@ -70,7 +70,7 @@ const FormulaAddExpression = memo(function FormulaAddExpression({
 				hasCondition={hasCondition}
 				onConditionClick={onConditionClick}
 			/>
-			<span className={`${treeStyle.expressionDelimiter} ${formulaStyle.formulaNodeParen} ${formulaStyle.formulaNodeOpenParen}`}>(</span>
+			<span className={`${treeStyle.expressionDelimiter} ${formulaStyle.formulaNodeParen}`}>(</span>
 			{args.map((arg, index) => (
 				<React.Fragment key={index}>
 					<FormulaView

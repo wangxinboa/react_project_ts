@@ -5,6 +5,7 @@ import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/us
 import { ConditionExpressionNodeWrapper } from "./condition_expression_node.tsx";
 import style from "./condition_expression_node.module.scss";
 import treeStyle from "../../../styles/formula_and_condition_positioning.module.scss";
+import spacingStyle from "../../../styles/formula_and_condition_spacing.module.scss";
 
 interface ConditionNotPreviewProps {
 	value: ConditionNot;
@@ -30,7 +31,9 @@ const ConditionNotPreview = memo(function ConditionNotPreview({
 	);
 
 	return (
-		<span className={`${treeStyle.expressionContent} ${style.conditionPreviewLogic}`}>
+		<span
+			className={`${treeStyle.expressionContent} ${style.conditionPreviewLogic} ${spacingStyle.expressionInlineFlow}`}
+		>
 			<span className={`${treeStyle.expressionDelimiter} ${style.conditionPreviewLogicOpenParen}`}>(</span>
 			<ConditionExpressionNodeWrapper
 				value={value.item}

@@ -8,6 +8,7 @@ import FormulaViewNode from "./formula_view_node.tsx";
 import { createFormula } from "./formula_op_meta.ts";
 import style from "./formula_view.module.scss";
 import treeStyle from "../../styles/formula_and_condition_positioning.module.scss";
+import spacingStyle from "../../styles/formula_and_condition_spacing.module.scss";
 
 interface FormulaViewProps {
 	sceneProfile: GameSceneProfile;
@@ -56,8 +57,12 @@ const FormulaView = memo(function FormulaView({ sceneProfile, value, onChange, o
 	return (
 		<>
 			{value?.condition ? (
-				<span className={`${treeStyle.expressionFormulaPair} ${style.formulaViewWithCondition}`}>
-					<span className={`${treeStyle.expressionNode} ${treeStyle.expressionFormulaView} ${style.formulaView}`}>
+				<span
+					className={`${treeStyle.expressionFormulaPair} ${style.formulaViewWithCondition} ${spacingStyle.expressionInlineFlow}`}
+				>
+					<span
+						className={`${treeStyle.expressionNode} ${treeStyle.expressionFormulaView} ${style.formulaView} ${spacingStyle.expressionInlineFlow}`}
+					>
 						<span className={`${treeStyle.expressionDelimiter} ${style.formulaViewOpenBracket}`}>[</span>
 						<FormulaViewNode
 							sceneProfile={sceneProfile}
@@ -78,7 +83,9 @@ const FormulaView = memo(function FormulaView({ sceneProfile, value, onChange, o
 					/>
 				</span>
 			) : (
-				<span className={`${treeStyle.expressionNode} ${treeStyle.expressionFormulaView} ${style.formulaView}`}>
+				<span
+					className={`${treeStyle.expressionNode} ${treeStyle.expressionFormulaView} ${style.formulaView} ${spacingStyle.expressionInlineFlow}`}
+				>
 					<FormulaViewNode
 						sceneProfile={sceneProfile}
 						value={value}

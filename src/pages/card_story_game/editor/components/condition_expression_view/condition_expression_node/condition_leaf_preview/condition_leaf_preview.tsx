@@ -6,6 +6,7 @@ import type { GameSceneProfile } from "../../../../hooks/use_game_scene_profiles
 import ConditionAttributeCheckPreview from "./condition_attribute_check_preview/condition_attribute_check_preview.tsx";
 import ConditionDescPreview from "./condition_desc_preview/condition_desc_preview.tsx";
 import style from "./condition_leaf_preview.module.scss";
+import spacingStyle from "../../../../styles/formula_and_condition_spacing.module.scss";
 
 interface ConditionLeafPreviewProps {
 	condition: Condition;
@@ -47,10 +48,10 @@ const ConditionLeafPreview = memo(function ConditionLeafPreview({
 					{condition.desc ? <ConditionDescPreview desc={condition.desc} /> : null}
 
 					{hasAttributes ? (
-						<span className={style.conditionLeafPreviewAttributeList}>
+						<span className={`${style.conditionLeafPreviewAttributeList} ${spacingStyle.expressionInlineFlow}`}>
 							{condition.attributes?.map((check, index) => (
 								<Fragment key={`${check.type}-${check.attributeId}-${index}`}>
-									{index > 0 ? <span className={style.separator}>；</span> : null}
+									{index > 0 ? <span className={style.separator}>;</span> : null}
 									<ConditionAttributeCheckPreview
 										check={check}
 										sceneProfile={sceneProfile}

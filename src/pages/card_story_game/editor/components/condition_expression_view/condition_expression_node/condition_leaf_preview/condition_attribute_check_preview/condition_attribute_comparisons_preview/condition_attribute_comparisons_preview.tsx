@@ -5,6 +5,7 @@ import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_pr
 import { NumberComparatorLabel } from "../../../../condition_expression_meta.ts";
 import FormulaView from "../../../../../formula_view/formula_view.tsx";
 import style from "./condition_attribute_comparisons_preview.module.scss";
+import spacingStyle from "../../../../../../styles/formula_and_condition_spacing.module.scss";
 
 interface ConditionAttributeComparisonsPreviewProps {
 	comparisons: BaseNumberCheck[];
@@ -29,11 +30,15 @@ const ConditionAttributeComparisonsPreview = memo(function ConditionAttributeCom
 	);
 
 	return (
-		<span className={style.conditionAttributeComparisonsPreviewList}>
+		<span
+			className={`${style.conditionAttributeComparisonsPreviewList} ${spacingStyle.expressionInlineFlow}`}
+		>
 			{comparisons.map((comparison, index) => (
 				<Fragment key={index}>
 					{index > 0 ? <span className={style.conditionAttributeComparisonsPreviewSeparator}>且</span> : null}
-					<span className={style.conditionAttributeComparisonsPreviewItem}>
+					<span
+						className={`${style.conditionAttributeComparisonsPreviewItem} ${spacingStyle.expressionInlineFlow}`}
+					>
 						<span className={style.conditionAttributeComparisonsPreviewComparator}>
 							{NumberComparatorLabel[comparison.comparator]}
 						</span>

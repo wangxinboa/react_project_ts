@@ -8,6 +8,7 @@ import ConditionExpressionTypeSelect from "./condition_expression_type_select/co
 import { createEmptyConditionExpression, getConditionKind, hasConditionContent } from "../condition_expression_kind.ts";
 import type { ConditionKind } from "../condition_expression_meta.ts";
 import treeStyle from "../../../styles/formula_and_condition_positioning.module.scss";
+import spacingStyle from "../../../styles/formula_and_condition_spacing.module.scss";
 
 interface ConditionExpressionNodeProps {
 	value: ConditionExpression;
@@ -73,7 +74,7 @@ const ConditionExpressionNodeWrapper = memo(function ConditionExpressionNodeWrap
 	props: ConditionExpressionNodeProps,
 ) {
 	return (
-		<span className={treeStyle.expressionNode}>
+		<span className={`${treeStyle.expressionNode} ${spacingStyle.expressionInlineFlow}`}>
 			<ConditionExpressionNode {...props} />
 		</span>
 	);

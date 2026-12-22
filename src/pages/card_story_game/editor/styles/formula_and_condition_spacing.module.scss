@@ -1,0 +1,21 @@
+/*
+ * 公式 / 条件树 / 条件属性回显的 inline 间距规范。
+ *
+ * 只由 flow 容器负责直接子元素之间的横向 4px 间距：
+ * - 容器里的直接子元素从左到右排列；
+ * - 除最后一个子元素外，右侧留 4px；
+ * - 节点包装层本身不加 margin，内部元素也不在首尾额外补间距，避免嵌套后叠加。
+ *
+ * 当前直接子元素只有 span 和 div（antd InputNumber 根节点），
+ * 因此只匹配这两种标签，缩小选择范围；新增其他标签的直接子元素时需要同步调整。
+ *
+ * 这里不使用 flex，仍然保持普通的 inline / inline-block 排版。
+ */
+$expressionInlineGap: 0.04rem;
+
+.expressionInlineFlow {
+	> div:not(:last-child),
+	> span:not(:last-child) {
+		margin-right: $expressionInlineGap;
+	}
+}
