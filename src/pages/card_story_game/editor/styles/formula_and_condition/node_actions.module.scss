@@ -1,0 +1,62 @@
+/*
+ * 公式 / 条件节点的悬浮操作区。
+ *
+ * 统一操作区布局、按钮尺寸和颜色，以及操作区相对节点的纵向位置。
+ * 各组件只保留自己的局部类作为父级 hover 的挂点。
+ */
+$expressionNodeActionsTop: -0.08rem;
+
+.expressionNodeActions {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 0.04rem;
+	min-width: 100%;
+	position: absolute;
+	top: $expressionNodeActionsTop;
+	left: 0;
+	z-index: 2;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.15s;
+}
+
+.expressionActionButton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 0.18rem;
+	height: 0.18rem;
+	padding: 0;
+	border: 0.01rem solid rgba(88, 200, 216, 0.35);
+	border-radius: 0.02rem;
+	background: #17282b;
+	color: #58c8d8;
+	cursor: pointer;
+	transition:
+		background 0.15s,
+		border-color 0.15s,
+		color 0.15s;
+
+	&:hover {
+		border-color: #58c8d8;
+		background: #1d3438;
+	}
+}
+
+.expressionActionDanger {
+	border-color: rgba(248, 113, 113, 0.35);
+	background: #2a1b1b;
+	color: #f87171;
+
+	&:hover {
+		border-color: #f87171;
+		background: #3a2020;
+	}
+}
+
+.expressionActionActive {
+	border-color: #58c8d8;
+	background: #1d3438;
+}

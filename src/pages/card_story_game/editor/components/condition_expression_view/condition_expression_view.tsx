@@ -9,6 +9,7 @@ import type { ConditionExpressionDrawerHandle } from "../condition_expression_fo
 import style from "./condition_expression_view.module.scss";
 import treeStyle from "../../styles/formula_and_condition/positioning.module.scss";
 import spacingStyle from "../../styles/formula_and_condition/spacing.module.scss";
+import actionsStyle from "../../styles/formula_and_condition/node_actions.module.scss";
 
 interface ConditionExpressionViewProps {
 	value?: ConditionExpression;
@@ -59,10 +60,10 @@ const ConditionExpressionView = memo(function ConditionExpressionView({
 				<span className={`${treeStyle.expressionKeywordControl} ${style.conditionKeywordControl}`}>
 					<span className={`${treeStyle.expressionTypeMarker} ${style.conditionKeyword}`}>condition</span>
 					{onDelete ? (
-						<span className={style.conditionActions}>
+						<span className={`${actionsStyle.expressionNodeActions} ${style.conditionActions}`}>
 							<button
 								type="button"
-								className={style.conditionDelete}
+								className={`${actionsStyle.expressionActionButton} ${actionsStyle.expressionActionDanger}`}
 								onClick={onDelete}
 								title="删除条件"
 								aria-label="删除条件"

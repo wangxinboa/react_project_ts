@@ -7,6 +7,7 @@ import { ConditionKindLabel, ConditionKindOptions } from "../../condition_expres
 import type { ConditionKind } from "../../condition_expression_meta.ts";
 import style from "./condition_expression_type_select.module.scss";
 import treeStyle from "../../../../styles/formula_and_condition/positioning.module.scss";
+import actionsStyle from "../../../../styles/formula_and_condition/node_actions.module.scss";
 
 interface ConditionExpressionTypeSelectProps {
 	value: ConditionKind;
@@ -74,11 +75,11 @@ const ConditionExpressionTypeSelect = memo(function ConditionExpressionTypeSelec
 			<span className={`${treeStyle.expressionTypeControl} ${style.conditionTypeControl}`} title="切换条件类型">
 				<span className={`${treeStyle.expressionTypeMarker} ${style.conditionTypeTrigger}`}>{ConditionKindLabel[value]}</span>
 				{onEdit || onDelete ? (
-					<span className={style.conditionTypeActions}>
+					<span className={`${actionsStyle.expressionNodeActions} ${style.conditionTypeActions}`}>
 						{onEdit ? (
 							<button
 								type="button"
-								className={style.conditionTypeEdit}
+								className={actionsStyle.expressionActionButton}
 								onClick={handleEditClick}
 								title="编辑条件"
 								aria-label="编辑条件"
@@ -89,7 +90,7 @@ const ConditionExpressionTypeSelect = memo(function ConditionExpressionTypeSelec
 						{onDelete ? (
 							<button
 								type="button"
-								className={style.conditionTypeDelete}
+								className={`${actionsStyle.expressionActionButton} ${actionsStyle.expressionActionDanger}`}
 								onClick={handleDeleteClick}
 								title="删除条件"
 								aria-label="删除条件"

@@ -7,6 +7,7 @@ import { FormulaOpLabel, FormulaOpOptions } from ".././formula_op_meta.ts";
 import type { FormulaOp } from "../../../../card_story_game_types/index.ts";
 import style from "./formula_type_select.module.scss";
 import treeStyle from "../../../styles/formula_and_condition/positioning.module.scss";
+import actionsStyle from "../../../styles/formula_and_condition/node_actions.module.scss";
 
 interface FormulaTypeSelectProps {
 	value: FormulaOp;
@@ -78,11 +79,11 @@ const FormulaTypeSelect = memo(function FormulaTypeSelect({
 					{value}
 				</span>
 				{(onConditionClick || onDelete) && (
-					<span className={style.formulaTypeActions}>
+					<span className={`${actionsStyle.expressionNodeActions} ${style.formulaTypeActions}`}>
 						{onConditionClick && (
 							<button
 								type="button"
-								className={hasCondition ? style.formulaTypeConditionActive : style.formulaTypeCondition}
+								className={`${actionsStyle.expressionActionButton} ${hasCondition ? actionsStyle.expressionActionActive : ""}`}
 								onClick={handleConditionClick}
 								title={hasCondition ? "编辑条件" : "添加条件"}
 								aria-label={hasCondition ? "编辑条件" : "添加条件"}
@@ -93,7 +94,7 @@ const FormulaTypeSelect = memo(function FormulaTypeSelect({
 						{onDelete && (
 							<button
 								type="button"
-								className={style.formulaTypeDelete}
+								className={`${actionsStyle.expressionActionButton} ${actionsStyle.expressionActionDanger}`}
 								onClick={handleDelete}
 								title="删除此参数"
 								aria-label="删除此参数"
