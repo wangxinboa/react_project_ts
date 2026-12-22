@@ -1,5 +1,6 @@
 import { memo, useCallback, useState } from "react";
 import type { MouseEvent } from "react";
+import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { Popover } from "antd";
 
 import { ConditionKindLabel, ConditionKindOptions } from "../../condition_expression_meta.ts";
@@ -10,12 +11,16 @@ import treeStyle from "../../../../styles/formula_and_condition/positioning.modu
 interface ConditionExpressionTypeSelectProps {
 	value: ConditionKind;
 	onChange: (value: ConditionKind) => void;
+	onEdit?: () => void;
+	onDelete?: () => void;
 }
 
-/** 点击条件类型标记切换普通 / AND / OR / NOT。 */
+/** 条件节点类型；切换标记，并提供节点级编辑/删除操作入口。 */
 const ConditionExpressionTypeSelect = memo(function ConditionExpressionTypeSelect({
 	value,
 	onChange,
+	onEdit,
+	onDelete,
 }: ConditionExpressionTypeSelectProps) {
 	const [open, setOpen] = useState(false);
 
@@ -25,6 +30,22 @@ const ConditionExpressionTypeSelect = memo(function ConditionExpressionTypeSelec
 			setOpen(false);
 		},
 		[onChange],
+	);
+
+	const handleEditClick = useCallback(
+		(event: MouseEvent<HTMLButtonElement>) => {
+			event.stopPropagation();
+			onEdit?.();
+		},
+		[onEdit],
+	);
+
+	const handleDeleteClick = useCallback(
+		(event: MouseEvent<HTMLButtonElement>) => {
+			event.stopPropagation();
+			onDelete?.();
+		},
+		[onDelete],
 	);
 
 	return (
@@ -52,6 +73,32 @@ const ConditionExpressionTypeSelect = memo(function ConditionExpressionTypeSelec
 		>
 			<span className={`${treeStyle.expressionTypeControl} ${style.conditionTypeControl}`} title="切换条件类型">
 				<span className={`${treeStyle.expressionTypeMarker} ${style.conditionTypeTrigger}`}>{ConditionKindLabel[value]}</span>
+				{onEdit || onDelete ? (
+					<span className={style.conditionTypeActions}>
+						{onEdit ? (
+							<button
+								type="button"
+								className={style.conditionTypeEdit}
+								onClick={handleEditClick}
+								title="编辑条件"
+								aria-label="编辑条件"
+							>
+								<EditOutlined />
+							</button>
+						) : null}
+						{onDelete ? (
+							<button
+								type="button"
+								className={style.conditionTypeDelete}
+								onClick={handleDeleteClick}
+								title="删除条件"
+								aria-label="删除条件"
+							>
+								<DeleteOutlined />
+							</button>
+						) : null}
+					</span>
+				) : null}
 			</span>
 		</Popover>
 	);

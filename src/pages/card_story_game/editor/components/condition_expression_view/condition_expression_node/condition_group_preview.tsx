@@ -29,6 +29,24 @@ const ConditionGroupPreview = memo(function ConditionGroupPreview({
 		});
 	}, [onChange, onRequestAddChild, value]);
 
+	const handleChildChange = useCallback(
+		(index: number, nextChild: ConditionExpression) => {
+			const items = [...value.items];
+			items[index] = nextChild;
+			onChange?.({ ...value, items });
+		},
+		[onChange, value],
+	);
+
+	const handleChildDelete = useCallback(
+		(index: number) => {
+			const items = [...value.items];
+			items.splice(index, 1);
+			onChange?.({ ...value, items });
+		},
+		[onChange, value],
+	);
+
 	return (
 		<span
 			className={`${treeStyle.expressionContent} ${style.conditionPreviewLogic} ${spacingStyle.expressionInlineFlow}`}
@@ -42,13 +60,10 @@ const ConditionGroupPreview = memo(function ConditionGroupPreview({
 						<ConditionExpressionNodeWrapper
 							value={child}
 							sceneProfile={sceneProfile}
-							onChange={(nextChild) => {
-								const items = [...value.items];
-								items[index] = nextChild;
-								onChange?.({ ...value, items });
-							}}
+							onChange={(nextChild) => handleChildChange(index, nextChild)}
 							onRequestEditLeaf={onRequestEditLeaf}
 							onRequestAddChild={onRequestAddChild}
+							onDelete={onChange ? () => handleChildDelete(index) : undefined}
 						/>
 					</Fragment>
 				))}

@@ -1,5 +1,4 @@
 import { Fragment, memo, useCallback } from "react";
-import { EditOutlined } from "@ant-design/icons";
 
 import type { AttributeCheck, Condition } from "../../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
@@ -12,7 +11,6 @@ interface ConditionLeafPreviewProps {
 	condition: Condition;
 	sceneProfile: GameSceneProfile;
 	onChange?: (condition: Condition) => void;
-	onRequestEditLeaf?: (condition: Condition, onSave: (condition: Condition) => void) => void;
 }
 
 /** 叶子条件内容；desc 和属性判断分行组合。 */
@@ -20,7 +18,6 @@ const ConditionLeafPreview = memo(function ConditionLeafPreview({
 	condition,
 	sceneProfile,
 	onChange,
-	onRequestEditLeaf,
 }: ConditionLeafPreviewProps) {
 	const handleAttributeChange = useCallback(
 		(index: number, nextCheck: AttributeCheck) => {
@@ -31,10 +28,6 @@ const ConditionLeafPreview = memo(function ConditionLeafPreview({
 		},
 		[condition, onChange],
 	);
-
-	const handleRequestEdit = useCallback(() => {
-		onRequestEditLeaf?.(condition, (nextCondition) => onChange?.(nextCondition));
-	}, [condition, onChange, onRequestEditLeaf]);
 
 	const hasAttributes = Boolean(condition.attributes?.length);
 	const isEmpty = !condition.desc && !hasAttributes;
@@ -63,20 +56,6 @@ const ConditionLeafPreview = memo(function ConditionLeafPreview({
 					) : null}
 				</>
 			)}
-
-			{onRequestEditLeaf ? (
-				<span className={style.conditionLeafPreviewActions}>
-					<button
-						type="button"
-						className={style.conditionLeafPreviewEdit}
-						onClick={handleRequestEdit}
-						title="编辑条件"
-						aria-label="编辑条件"
-					>
-						<EditOutlined />
-					</button>
-				</span>
-			) : null}
 		</span>
 	);
 });

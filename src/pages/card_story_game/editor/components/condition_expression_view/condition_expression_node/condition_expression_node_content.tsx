@@ -29,7 +29,6 @@ const ConditionExpressionNodeContent = memo(function ConditionExpressionNodeCont
 				condition={value}
 				sceneProfile={sceneProfile}
 				onChange={onChange}
-				onRequestEditLeaf={onRequestEditLeaf}
 			/>
 		);
 	}

@@ -1,6 +1,7 @@
 import { memo, useCallback } from "react";
 import { App } from "antd";
 
+import { isCondition } from "../../../../card_story_game_types/index.ts";
 import type { Condition, ConditionExpression } from "../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionExpressionNodeContent from "./condition_expression_node_content.tsx";
@@ -16,6 +17,7 @@ interface ConditionExpressionNodeProps {
 	onChange?: (value: ConditionExpression) => void;
 	onRequestEditLeaf: (condition: Condition, onSave: (condition: Condition) => void) => void;
 	onRequestAddChild: (onSave: (condition: Condition) => void) => void;
+	onDelete?: () => void;
 }
 
 /** 条件表达式节点；每个节点都可以切换普通 / AND / OR / NOT。 */
@@ -25,6 +27,7 @@ const ConditionExpressionNode = memo(function ConditionExpressionNode({
 	onChange,
 	onRequestEditLeaf,
 	onRequestAddChild,
+	onDelete,
 }: ConditionExpressionNodeProps) {
 	const { modal } = App.useApp();
 
@@ -55,9 +58,19 @@ const ConditionExpressionNode = memo(function ConditionExpressionNode({
 		[applyKind, modal, value],
 	);
 
+	const handleEdit = useCallback(() => {
+		if (!isCondition(value)) return;
+		onRequestEditLeaf(value, (nextCondition) => onChange?.(nextCondition));
+	}, [onChange, onRequestEditLeaf, value]);
+
 	return (
 		<>
-			<ConditionExpressionTypeSelect value={getConditionKind(value)} onChange={handleKindChange} />
+			<ConditionExpressionTypeSelect
+				value={getConditionKind(value)}
+				onChange={handleKindChange}
+				onEdit={isCondition(value) ? handleEdit : undefined}
+				onDelete={onDelete}
+			/>
 			<ConditionExpressionNodeContent
 				value={value}
 				sceneProfile={sceneProfile}
