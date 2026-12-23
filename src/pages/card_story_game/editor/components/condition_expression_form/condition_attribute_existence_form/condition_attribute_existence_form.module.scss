@@ -1,0 +1,21 @@
+.attributeExistence {
+	display: flex;
+	flex-direction: column;
+	gap: 0.06rem;
+
+	> .attributeExistenceRow {
+		display: grid;
+		grid-template-columns: 1.05rem minmax(0, 1fr);
+		gap: 0.06rem;
+
+		> .attributeExistenceLabel {
+			color: #8a8276;
+			font-size: 0.12rem;
+			line-height: 0.34rem;
+		}
+
+		> .attributeExistenceSelect {
+			width: 100%;
+		}
+	}
+}

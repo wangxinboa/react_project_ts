@@ -3,6 +3,7 @@ import { Fragment, memo, useCallback } from "react";
 import type { AttributeCheck, Condition } from "../../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionAttributeCheckPreview from "./condition_attribute_check_preview/condition_attribute_check_preview.tsx";
+import ConditionAttributeExistencePreview from "./condition_attribute_existence_preview/condition_attribute_existence_preview.tsx";
 import ConditionDescPreview from "./condition_desc_preview/condition_desc_preview.tsx";
 import style from "./condition_leaf_preview.module.scss";
 import spacingStyle from "../../../../styles/formula_and_condition/spacing.module.scss";
@@ -13,7 +14,7 @@ interface ConditionLeafPreviewProps {
 	onChange?: (condition: Condition) => void;
 }
 
-/** 叶子条件内容；desc 和属性判断分行组合。 */
+/** 叶子条件内容；desc 在上，属性存在性和属性判断在下方的 inline flow 中平铺。 */
 const ConditionLeafPreview = memo(function ConditionLeafPreview({
 	condition,
 	sceneProfile,
@@ -29,8 +30,15 @@ const ConditionLeafPreview = memo(function ConditionLeafPreview({
 		[condition, onChange],
 	);
 
-	const hasAttributes = Boolean(condition.attributes?.length);
-	const isEmpty = !condition.desc && !hasAttributes;
+	const hasAttributeChecks = Boolean(condition.attributes?.length);
+	const hasAttributeExistence = Boolean(
+		condition.attributeExistence &&
+			(condition.attributeExistence.hasAttribute !== undefined ||
+				condition.attributeExistence.hasAttributes?.length ||
+				condition.attributeExistence.hasAnyAttribute?.length),
+	);
+	const hasInlineContent = hasAttributeExistence || hasAttributeChecks;
+	const isEmpty = !condition.desc && !hasInlineContent;
 
 	return (
 		<span className={style.conditionLeafPreview}>
@@ -40,8 +48,15 @@ const ConditionLeafPreview = memo(function ConditionLeafPreview({
 				<>
 					{condition.desc ? <ConditionDescPreview desc={condition.desc} /> : null}
 
-					{hasAttributes ? (
+					{hasInlineContent ? (
 						<span className={`${style.conditionLeafPreviewAttributeList} ${spacingStyle.expressionInlineFlow}`}>
+							{hasAttributeExistence && condition.attributeExistence ? (
+								<ConditionAttributeExistencePreview
+									value={condition.attributeExistence}
+									sceneProfile={sceneProfile}
+								/>
+							) : null}
+							{hasAttributeExistence && hasAttributeChecks ? <span className={style.separator}>;</span> : null}
 							{condition.attributes?.map((check, index) => (
 								<Fragment key={`${check.type}-${check.attributeId}-${index}`}>
 									{index > 0 ? <span className={style.separator}>;</span> : null}

@@ -9,11 +9,6 @@
 		display: inline-flex;
 		align-items: center;
 
-		&:hover > .conditionActions {
-			opacity: 1;
-			pointer-events: auto;
-		}
-
 		> .conditionKeyword {
 			color: #8a8276;
 			font-weight: bold;

@@ -8,11 +8,6 @@
 		font-weight: bold;
 		cursor: pointer;
 	}
-
-	&:hover > .conditionTypeActions {
-		opacity: 1;
-		pointer-events: auto;
-	}
 }
 
 .conditionTypeMenu {

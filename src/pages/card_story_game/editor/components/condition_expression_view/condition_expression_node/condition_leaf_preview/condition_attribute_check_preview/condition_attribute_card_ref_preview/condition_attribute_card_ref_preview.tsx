@@ -1,6 +1,7 @@
 import { memo } from "react";
 
 import type { CardRefAttributeCheck } from "../../../../../../../card_story_game_types/index.ts";
+import { getAttributeLabel } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import style from "./condition_attribute_card_ref_preview.module.scss";
 import spacingStyle from "../../../../../../styles/formula_and_condition/spacing.module.scss";
@@ -15,7 +16,7 @@ const ConditionAttributeCardRefPreview = memo(function ConditionAttributeCardRef
 	check,
 	sceneProfile,
 }: ConditionAttributeCardRefPreviewProps) {
-	const label = sceneProfile.attributeRecordById[check.attributeId]?.label ?? `属性 #${check.attributeId}`;
+	const label = getAttributeLabel(sceneProfile, check.attributeId);
 
 	return (
 		<span className={`${style.conditionAttributeCardRefPreview} ${spacingStyle.expressionInlineFlow}`}>

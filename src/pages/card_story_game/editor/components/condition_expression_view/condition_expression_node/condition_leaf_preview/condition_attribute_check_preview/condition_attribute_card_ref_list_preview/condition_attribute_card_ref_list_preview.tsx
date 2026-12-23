@@ -5,6 +5,7 @@ import type {
 	CardRefListAttributeCheck,
 	ConditionExpression,
 } from "../../../../../../../card_story_game_types/index.ts";
+import { getAttributeLabel } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionAttributeCardRefListMatchContent from "./condition_attribute_card_ref_list_match_content.tsx";
 import { getConditionAttributeCardRefListMatchMode } from "./condition_attribute_card_ref_list_match_mode.ts";
@@ -23,7 +24,7 @@ const ConditionAttributeCardRefListPreview = memo(function ConditionAttributeCar
 	sceneProfile,
 	onChange,
 }: ConditionAttributeCardRefListPreviewProps) {
-	const label = sceneProfile.attributeRecordById[check.attributeId]?.label ?? `属性 #${check.attributeId}`;
+	const label = getAttributeLabel(sceneProfile, check.attributeId);
 	const comparisons = check.refListsMatch?.comparisons ?? [];
 	const condition = check.refListsMatch?.condition;
 	const mode = getConditionAttributeCardRefListMatchMode(condition, comparisons);

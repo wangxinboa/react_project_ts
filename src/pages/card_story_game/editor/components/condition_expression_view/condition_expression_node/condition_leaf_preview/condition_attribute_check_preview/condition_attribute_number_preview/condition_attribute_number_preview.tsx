@@ -5,6 +5,7 @@ import type {
 	BaseNumberCheck,
 	DerivedNumberAttributeCheck,
 } from "../../../../../../../card_story_game_types/index.ts";
+import { getAttributeLabel } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionAttributeComparisonsPreview from "../condition_attribute_comparisons_preview/condition_attribute_comparisons_preview.tsx";
 import style from "./condition_attribute_number_preview.module.scss";
@@ -22,7 +23,7 @@ const ConditionAttributeNumberPreview = memo(function ConditionAttributeNumberPr
 	sceneProfile,
 	onChange,
 }: ConditionAttributeNumberPreviewProps) {
-	const label = sceneProfile.attributeRecordById[check.attributeId]?.label ?? `属性 #${check.attributeId}`;
+	const label = getAttributeLabel(sceneProfile, check.attributeId);
 
 	const handleComparisonsChange = useCallback(
 		(comparisons: BaseNumberCheck[]) => {

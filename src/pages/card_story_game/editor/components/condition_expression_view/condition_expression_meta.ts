@@ -38,3 +38,19 @@ export const ConditionKindOptions = [
 	{ value: ConditionKind.OR, label: ConditionKindLabel[ConditionKind.OR] },
 	{ value: ConditionKind.NOT, label: ConditionKindLabel[ConditionKind.NOT] },
 ] as const;
+
+/** 目标卡属性存在性判断字段。 */
+export const AttributeExistenceKey = {
+	HAS_ATTRIBUTE: "hasAttribute",
+	HAS_ATTRIBUTES: "hasAttributes",
+	HAS_ANY_ATTRIBUTE: "hasAnyAttribute",
+} as const;
+
+export type AttributeExistenceKey =
+	(typeof AttributeExistenceKey)[keyof typeof AttributeExistenceKey];
+
+export const AttributeExistenceLabel: Record<AttributeExistenceKey, string> = {
+	[AttributeExistenceKey.HAS_ATTRIBUTE]: "拥有属性",
+	[AttributeExistenceKey.HAS_ATTRIBUTES]: "同时拥有",
+	[AttributeExistenceKey.HAS_ANY_ATTRIBUTE]: "至少拥有其中之一",
+};

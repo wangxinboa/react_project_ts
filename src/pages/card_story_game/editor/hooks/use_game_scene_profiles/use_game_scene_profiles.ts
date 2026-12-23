@@ -14,6 +14,20 @@ export interface GameSceneProfile {
 	targetDescription?: string;
 }
 
+/** 取属性展示名；属性表里没有记录时回退为属性 id。 */
+export function getAttributeLabel(sceneProfile: GameSceneProfile, attributeId: number): string {
+	return sceneProfile.attributeRecordById[attributeId]?.label ?? `属性 #${attributeId}`;
+}
+
+/** 把多个属性 id 展示成用顿号分隔的属性名。 */
+export function getAttributeLabels(sceneProfile: GameSceneProfile, attributeIds: number[]): string {
+	const labels: string[] = [];
+	for (let i = 0; i < attributeIds.length; i++) {
+		labels.push(getAttributeLabel(sceneProfile, attributeIds[i]));
+	}
+	return labels.join("、");
+}
+
 /** 当前已实现的场景配置；后续补齐场景时逐步添加 key。 */
 export type GameSceneProfileMap = Partial<Record<GameScene, GameSceneProfile>> & {
 	[GameScene.DERIVED_ATTRIBUTE]: GameSceneProfile;

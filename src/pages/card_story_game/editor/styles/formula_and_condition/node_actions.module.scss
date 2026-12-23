@@ -2,7 +2,8 @@
  * 公式 / 条件节点的悬浮操作区。
  *
  * 统一操作区布局、按钮尺寸和颜色，以及操作区相对节点的纵向位置。
- * 各组件只保留自己的局部类作为父级 hover 的挂点。
+ * 悬浮整个节点即可显示自己的操作区；节点内有嵌套节点时只显示最内层节点的操作区。
+ * 有条件的公式与条件是同一层级的一对：悬浮当前公式或当前条件时，两侧操作区一起显示。
  */
 $expressionNodeActionsTop: -0.08rem;
 
@@ -59,4 +60,18 @@ $expressionNodeActionsTop: -0.08rem;
 .expressionActionActive {
 	border-color: #58c8d8;
 	background: #1d3438;
+}
+
+.expressionNodeActionsScope:hover:not(:has(.expressionNodeActionsScope:hover)) {
+	> .expressionNodeActionGroup > .expressionNodeActions {
+		opacity: 1;
+		pointer-events: auto;
+	}
+}
+
+.expressionNodeActionsPair:hover:not(:has(.expressionNodeActionsScope .expressionNodeActionsScope:hover)) {
+	> .expressionNodeActionsScope > .expressionNodeActionGroup > .expressionNodeActions {
+		opacity: 1;
+		pointer-events: auto;
+	}
 }

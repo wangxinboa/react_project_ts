@@ -74,12 +74,14 @@ const FormulaTypeSelect = memo(function FormulaTypeSelect({
 			}
 			placement="bottomLeft"
 		>
-			<span className={`${treeStyle.expressionTypeControl} ${style.formulaTypeControl}`}>
+			<span
+				className={`${treeStyle.expressionTypeControl} ${style.formulaTypeControl} ${actionsStyle.expressionNodeActionGroup}`}
+			>
 				<span className={`${treeStyle.expressionTypeMarker} ${style.formulaTypeTrigger}`} title={FormulaOpLabel[value]}>
 					{value}
 				</span>
 				{(onConditionClick || onDelete) && (
-					<span className={`${actionsStyle.expressionNodeActions} ${style.formulaTypeActions}`}>
+					<span className={actionsStyle.expressionNodeActions}>
 						{onConditionClick && (
 							<button
 								type="button"

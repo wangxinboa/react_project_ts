@@ -55,12 +55,14 @@ const ConditionExpressionView = memo(function ConditionExpressionView({
 	return (
 		<>
 			<span
-				className={`${treeStyle.expressionNode} ${treeStyle.expressionCondition} ${style.conditionExpression} ${spacingStyle.expressionInlineFlow}`}
+				className={`${treeStyle.expressionNode} ${treeStyle.expressionCondition} ${style.conditionExpression} ${spacingStyle.expressionInlineFlow} ${actionsStyle.expressionNodeActionsScope}`}
 			>
-				<span className={`${treeStyle.expressionKeywordControl} ${style.conditionKeywordControl}`}>
+				<span
+					className={`${treeStyle.expressionKeywordControl} ${style.conditionKeywordControl} ${actionsStyle.expressionNodeActionGroup}`}
+				>
 					<span className={`${treeStyle.expressionTypeMarker} ${style.conditionKeyword}`}>condition</span>
 					{onDelete ? (
-						<span className={`${actionsStyle.expressionNodeActions} ${style.conditionActions}`}>
+						<span className={actionsStyle.expressionNodeActions}>
 							<button
 								type="button"
 								className={`${actionsStyle.expressionActionButton} ${actionsStyle.expressionActionDanger}`}

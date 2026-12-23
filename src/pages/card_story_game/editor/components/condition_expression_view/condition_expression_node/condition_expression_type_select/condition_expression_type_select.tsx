@@ -72,10 +72,15 @@ const ConditionExpressionTypeSelect = memo(function ConditionExpressionTypeSelec
 			}
 			placement="bottomLeft"
 		>
-			<span className={`${treeStyle.expressionTypeControl} ${style.conditionTypeControl}`} title="切换条件类型">
-				<span className={`${treeStyle.expressionTypeMarker} ${style.conditionTypeTrigger}`}>{ConditionKindLabel[value]}</span>
+			<span
+				className={`${treeStyle.expressionTypeControl} ${style.conditionTypeControl} ${actionsStyle.expressionNodeActionGroup}`}
+				title="切换条件类型"
+			>
+				<span className={`${treeStyle.expressionTypeMarker} ${style.conditionTypeTrigger}`}>
+					{ConditionKindLabel[value]}
+				</span>
 				{onEdit || onDelete ? (
-					<span className={`${actionsStyle.expressionNodeActions} ${style.conditionTypeActions}`}>
+					<span className={actionsStyle.expressionNodeActions}>
 						{onEdit ? (
 							<button
 								type="button"
