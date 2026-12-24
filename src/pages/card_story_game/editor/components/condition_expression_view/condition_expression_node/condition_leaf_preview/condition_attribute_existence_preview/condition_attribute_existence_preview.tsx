@@ -28,6 +28,7 @@ const ConditionAttributeExistencePreview = memo(function ConditionAttributeExist
 	const clauses = useMemo<AttributeExistenceClause[]>(() => {
 		const nextClauses: AttributeExistenceClause[] = [];
 
+		// hasAttribute：必须拥有指定属性
 		if (value.hasAttribute !== undefined) {
 			nextClauses.push({
 				key: AttributeExistenceKey.HAS_ATTRIBUTE,
@@ -35,6 +36,7 @@ const ConditionAttributeExistencePreview = memo(function ConditionAttributeExist
 			});
 		}
 
+		// hasAttributes：必须同时拥有这些属性
 		if (value.hasAttributes?.length) {
 			nextClauses.push({
 				key: AttributeExistenceKey.HAS_ATTRIBUTES,
@@ -42,6 +44,7 @@ const ConditionAttributeExistencePreview = memo(function ConditionAttributeExist
 			});
 		}
 
+		// hasAnyAttribute：至少拥有其中一个属性
 		if (value.hasAnyAttribute?.length) {
 			nextClauses.push({
 				key: AttributeExistenceKey.HAS_ANY_ATTRIBUTE,

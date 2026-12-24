@@ -23,6 +23,7 @@
               "items": [
                 {
                   "desc": "测试且条件",
+                  "isCardType": "being",
                   "attributes": [
                     {
                       "type": "baseNumber",
@@ -63,6 +64,10 @@
                 },
                 {
                   "desc": "测试且条件1",
+                  "isAnyCardType": [
+                    "place",
+                    "passage"
+                  ],
                   "attributes": [
                     {
                       "type": "derivedNumber",
@@ -108,6 +113,14 @@
                         "comparisons": []
                       }
                     }
+                  ]
+                },
+                {
+                  "desc": "卡牌类型测试",
+                  "isCardType": "item",
+                  "isAnyCardType": [
+                    "item",
+                    "place"
                   ]
                 }
               ]
@@ -162,6 +175,7 @@
         ],
         "condition": {
           "desc": "测试属性条件",
+          "isCardType": "being",
           "attributes": [
             {
               "type": "baseNumber",
@@ -187,6 +201,10 @@
               "refListsMatch": {
                 "condition": {
                   "desc": "引用卡自身条件",
+                  "isAnyCardType": [
+                    "being",
+                    "item"
+                  ],
                   "attributes": [
                     {
                       "type": "baseNumber",

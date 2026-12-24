@@ -1,0 +1,9 @@
+.conditionCardTypePreview {
+	min-width: 0;
+	max-width: 100%;
+
+	> .conditionCardTypePreviewSeparator,
+	> .conditionCardTypePreviewItem {
+		color: #8a8276;
+	}
+}

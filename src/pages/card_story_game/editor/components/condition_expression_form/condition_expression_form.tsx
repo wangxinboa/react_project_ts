@@ -7,6 +7,7 @@ import type { GameSceneProfile } from "../../hooks/use_game_scene_profiles/use_g
 import CustomTextArea from "../../../../../components/custom_text_area/custom_text_area.tsx";
 import ConditionAttributeCheckFormList from "./condition_attribute_check_form_list/condition_attribute_check_form_list.tsx";
 import ConditionAttributeExistenceForm from "./condition_attribute_existence_form/condition_attribute_existence_form.tsx";
+import ConditionCardTypeForm from "./condition_card_type_form/condition_card_type_form.tsx";
 import style from "./condition_expression_form.module.scss";
 
 interface ConditionExpressionFormProps {
@@ -15,7 +16,7 @@ interface ConditionExpressionFormProps {
 	targetDescription?: string;
 }
 
-/** 叶子条件表单；编辑描述、属性存在性和属性条件。 */
+/** 叶子条件表单；编辑描述、卡牌类型、属性存在性和属性条件。 */
 const ConditionExpressionForm = memo(function ConditionExpressionForm({
 	form,
 	sceneProfile,
@@ -40,6 +41,10 @@ const ConditionExpressionForm = memo(function ConditionExpressionForm({
 					<span className={style.targetPlaceholder}>{targetDescription ?? sceneProfile.targetDescription}</span>
 				</Form.Item>
 			) : null}
+
+			<Form.Item label="卡牌类型">
+				<ConditionCardTypeForm />
+			</Form.Item>
 
 			<Form.Item label="属性存在性">
 				<ConditionAttributeExistenceForm sceneProfile={sceneProfile} />

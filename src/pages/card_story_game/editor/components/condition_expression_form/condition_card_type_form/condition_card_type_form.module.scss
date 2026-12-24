@@ -1,0 +1,22 @@
+.cardType {
+	display: flex;
+	flex-direction: column;
+	gap: 0.06rem;
+
+	> .cardTypeRow {
+		display: grid;
+		grid-template-columns: 1.05rem minmax(0, 1fr);
+		align-items: center;
+		gap: 0.06rem;
+
+		> .cardTypeLabel {
+			color: #8a8276;
+			font-size: 0.12rem;
+			line-height: 0.34rem;
+		}
+
+		> .cardTypeSelect {
+			width: 100%;
+		}
+	}
+}

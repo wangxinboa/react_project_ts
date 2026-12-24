@@ -33,10 +33,10 @@ function parseAttributeId(searchParams: URLSearchParams): number | null {
 export function useAttributeDrawer({ form, attributeInfo, nextId }: UseAttributeDrawerOptions) {
 	const [searchParams, setSearchParams] = useSearchParams();
 	const requestedMode = searchParams.get(ATTRIBUTE_DRAWER_QUERY_KEY);
-	const mode = isFormMode(requestedMode) ? requestedMode : FormMode.CREATE;
+	const openAttributeDrawer = isFormMode(requestedMode);
+	const mode = openAttributeDrawer ? requestedMode : FormMode.CREATE;
 	const attributeId = parseAttributeId(searchParams);
 	const attribute = attributeId === null ? null : (attributeInfo.attributeRecordById[attributeId] ?? null);
-	const openAttributeDrawer = isFormMode(requestedMode);
 	// 抽屉只在首次从 URL 打开时初始化一次；后续 create/edit/copy 由操作函数初始化
 	const hasInitializedDrawerRef = useRef(false);
 
@@ -98,6 +98,7 @@ export function useAttributeDrawer({ form, attributeInfo, nextId }: UseAttribute
 		form.resetFields();
 	}, [clearDrawerParams, form]);
 
+	// 首次挂载时读取初始 URL 状态；后续打开由 startCreate / startEdit / startCopy 显式初始化。
 	useEffect(() => {
 		if (hasInitializedDrawerRef.current || !openAttributeDrawer) return;
 
@@ -116,7 +117,9 @@ export function useAttributeDrawer({ form, attributeInfo, nextId }: UseAttribute
 
 		form.resetFields();
 		form.setFieldsValue(mode === FormMode.COPY ? { ...attribute, id: nextId } : { ...attribute });
-	}, [attribute, closeAttributeDrawer, form, mode, nextId, openAttributeDrawer]);
+		// 空依赖是有意的：只在挂载时读取一次初始 URL 状态，不响应后续 URL 变化。
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
 
 	return {
 		openAttributeDrawer,

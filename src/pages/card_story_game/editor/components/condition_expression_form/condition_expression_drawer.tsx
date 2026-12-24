@@ -63,9 +63,9 @@ const ConditionExpressionDrawer = memo(
 					setOpen(true);
 				},
 				edit(condition) {
-					form.setFieldsValue(condition);
 					setMode(FormMode.EDIT);
 					setOpen(true);
+					form.setFieldsValue(condition);
 				},
 				close() {
 					handleClose();
