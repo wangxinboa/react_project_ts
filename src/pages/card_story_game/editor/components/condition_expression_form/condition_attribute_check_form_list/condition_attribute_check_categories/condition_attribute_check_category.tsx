@@ -4,7 +4,7 @@ import { AttributeType } from "../../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionAttributeCardRefForm from "./condition_attribute_card_ref_form/condition_attribute_card_ref_form.tsx";
 import ConditionAttributeCardRefListForm from "./condition_attribute_card_ref_list_form/condition_attribute_card_ref_list_form.tsx";
-import ConditionAttributeComparisonsFormList from "./condition_attribute_comparisons_form_list/condition_attribute_comparisons_form_list.tsx";
+import ConditionNumberComparisonsFormList from "../../condition_number_comparisons_form_list/condition_number_comparisons_form_list.tsx";
 import ConditionAttributePlaceholder from "./condition_attribute_placeholder/condition_attribute_placeholder.tsx";
 
 interface ConditionAttributeCheckCategoryProps {
@@ -27,7 +27,7 @@ const ConditionAttributeCheckCategory = memo(function ConditionAttributeCheckCat
 		case AttributeType.BASE_NUMBER:
 		case AttributeType.DERIVED_NUMBER:
 		case undefined:
-			return <ConditionAttributeComparisonsFormList namePrefix={[index]} sceneProfile={sceneProfile} />;
+			return <ConditionNumberComparisonsFormList name={[index, "comparisons"]} sceneProfile={sceneProfile} />;
 		default:
 			return <ConditionAttributePlaceholder />;
 	}

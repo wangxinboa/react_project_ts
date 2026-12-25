@@ -3,7 +3,7 @@ import { memo } from "react";
 import type { BaseNumberCheck, ConditionExpression } from "../../../../../../../card_story_game_types/index.ts";
 import type { GameSceneProfile } from "../../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionExpressionView from "../../../../condition_expression_view.tsx";
-import ConditionAttributeComparisonsPreview from "../condition_attribute_comparisons_preview/condition_attribute_comparisons_preview.tsx";
+import ConditionNumberComparisonsPreview from "../../condition_number_comparisons_preview/condition_number_comparisons_preview.tsx";
 import { ConditionAttributeCardRefListMatchMode } from "./condition_attribute_card_ref_list_match_mode.ts";
 import type { ConditionAttributeCardRefListMatchMode as ConditionAttributeCardRefListMatchModeType } from "./condition_attribute_card_ref_list_match_mode.ts";
 import style from "./condition_attribute_card_ref_list_preview.module.scss";
@@ -43,7 +43,7 @@ const ConditionAttributeCardRefListMatchContent = memo(function ConditionAttribu
 						onDelete={onConditionDelete}
 					/>
 					<span className={style.conditionAttributeCardRefListPreviewQuantityPrefix}>的匹配数量是否</span>
-					<ConditionAttributeComparisonsPreview
+					<ConditionNumberComparisonsPreview
 						comparisons={comparisons}
 						sceneProfile={sceneProfile}
 						onChange={onComparisonsChange}
@@ -54,7 +54,7 @@ const ConditionAttributeCardRefListMatchContent = memo(function ConditionAttribu
 			return (
 				<>
 					<span className={style.conditionAttributeCardRefListPreviewCountPrefix}>的数量是否</span>
-					<ConditionAttributeComparisonsPreview
+					<ConditionNumberComparisonsPreview
 						comparisons={comparisons}
 						sceneProfile={sceneProfile}
 						onChange={onComparisonsChange}

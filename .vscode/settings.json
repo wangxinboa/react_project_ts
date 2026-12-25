@@ -2,6 +2,7 @@
 	"workbench.colorTheme": "Dark Modern",
 	"git.decorations.enabled": false,
 	"git.confirmSync": false,
+	"git.similarityThreshold": 40,
 	"explorer.confirmDelete": false,
 	"explorer.confirmDragAndDrop": false,
 	"js/ts.suggest.autoImports": true,

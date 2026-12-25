@@ -122,6 +122,25 @@
                     "item",
                     "place"
                   ]
+                },
+                {
+                  "desc": "世界时间测试",
+                  "worldTime": [
+                    {
+                      "comparator": "gte",
+                      "value": {
+                        "op": "literal",
+                        "value": 60
+                      }
+                    },
+                    {
+                      "comparator": "lt",
+                      "value": {
+                        "op": "literal",
+                        "value": 120
+                      }
+                    }
+                  ]
                 }
               ]
             }

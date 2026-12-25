@@ -2,32 +2,32 @@ import { memo } from "react";
 import { DeleteOutlined } from "@ant-design/icons";
 import { Button, Form, Select } from "antd";
 
-import type { BaseNumberCheck } from "../../../../../../card_story_game_types/index.ts";
-import FormulaView from "../../../../formula_view/formula_view.tsx";
-import type { GameSceneProfile } from "../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import { NumberComparatorOptions } from "../../../../condition_expression_view/condition_expression_meta.ts";
+import type { BaseNumberCheck } from "../../../../card_story_game_types/index.ts";
+import FormulaView from "../../formula_view/formula_view.tsx";
+import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
+import { NumberComparatorOptions } from "../../condition_expression_view/condition_expression_meta.ts";
 import AddComparisonButton from "./add_comparison_button.tsx";
 import { validateComparisons } from "./validate_comparisons.ts";
-import style from "./condition_attribute_comparisons_form_list.module.scss";
+import style from "./condition_number_comparisons_form_list.module.scss";
 
-interface ConditionAttributeComparisonsFormListProps {
-	namePrefix: (string | number)[];
+interface ConditionNumberComparisonsFormListProps {
+	name: (string | number)[];
 	sceneProfile: GameSceneProfile;
 	/**
 	 * 是否要求至少存在一条比较。
-	 * 基础/派生数值属性必须至少一条；引用列表的匹配数量允许为空。
+	 * 基础/派生数值属性和世界时间必须至少一条；引用列表的匹配数量允许为空。
 	 */
 	required?: boolean;
 }
 
-const ConditionAttributeComparisonsFormList = memo(function ConditionAttributeComparisonsFormList({
-	namePrefix,
+const ConditionNumberComparisonsFormList = memo(function ConditionNumberComparisonsFormList({
+	name,
 	sceneProfile,
 	required = true,
-}: ConditionAttributeComparisonsFormListProps) {
+}: ConditionNumberComparisonsFormListProps) {
 	return (
 		<Form.List
-			name={[...namePrefix, "comparisons"]}
+			name={name}
 			rules={[
 				{
 					validator: (_, value: BaseNumberCheck[] | undefined) => validateComparisons(value, required),
@@ -52,7 +52,7 @@ const ConditionAttributeComparisonsFormList = memo(function ConditionAttributeCo
 							>
 								<FormulaView sceneProfile={sceneProfile} />
 							</Form.Item>
-							{fields.length > 1 ? (
+							{fields.length > 1 || !required ? (
 								<Button
 									type="text"
 									danger
@@ -81,4 +81,4 @@ const ConditionAttributeComparisonsFormList = memo(function ConditionAttributeCo
 	);
 });
 
-export default ConditionAttributeComparisonsFormList;
+export default ConditionNumberComparisonsFormList;

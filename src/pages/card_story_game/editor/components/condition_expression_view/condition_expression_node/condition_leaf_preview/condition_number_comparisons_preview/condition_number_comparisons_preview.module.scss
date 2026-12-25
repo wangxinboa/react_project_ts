@@ -1,0 +1,13 @@
+.conditionNumberComparisonsPreviewList {
+	min-width: 0;
+
+	> .conditionNumberComparisonsPreviewSeparator {
+		color: #8a8276;
+	}
+
+	> .conditionNumberComparisonsPreviewItem {
+		> .conditionNumberComparisonsPreviewComparator {
+			color: #8a8276;
+		}
+	}
+}

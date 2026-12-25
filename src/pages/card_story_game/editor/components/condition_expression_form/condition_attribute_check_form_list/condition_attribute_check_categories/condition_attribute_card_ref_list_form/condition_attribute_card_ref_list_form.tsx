@@ -2,7 +2,7 @@ import { memo } from "react";
 import { Form } from "antd";
 
 import type { GameSceneProfile } from "../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import ConditionAttributeComparisonsFormList from "../condition_attribute_comparisons_form_list/condition_attribute_comparisons_form_list.tsx";
+import ConditionNumberComparisonsFormList from "../../../condition_number_comparisons_form_list/condition_number_comparisons_form_list.tsx";
 import ConditionAttributeCardRefListMatchConditionField from "./condition_attribute_card_ref_list_match_condition_field.tsx";
 import style from "./condition_attribute_card_ref_list_form.module.scss";
 
@@ -25,8 +25,8 @@ const ConditionAttributeCardRefListForm = memo(function ConditionAttributeCardRe
 			<div className={style.quantityField}>
 				<span className={style.quantityLabel}>匹配数量</span>
 				{/* 匹配数量可选；为空表示不限制匹配数量 */}
-				<ConditionAttributeComparisonsFormList
-					namePrefix={[index, "refListsMatch"]}
+				<ConditionNumberComparisonsFormList
+					name={[index, "refListsMatch", "comparisons"]}
 					sceneProfile={sceneProfile}
 					required={false}
 				/>
