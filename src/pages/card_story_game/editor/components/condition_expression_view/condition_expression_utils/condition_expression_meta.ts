@@ -1,4 +1,4 @@
-import { CardType, ConditionGroupKind, ConditionNotKind, NumberComparator } from "../../../card_story_game_types/index.ts";
+import { CardType, ConditionGroupKind, ConditionNotKind, NumberComparator } from "../../../../card_story_game_types/index.ts";
 
 export const NumberComparatorLabel: Record<NumberComparator, string> = {
 	[NumberComparator.GT]: ">",

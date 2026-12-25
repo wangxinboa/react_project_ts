@@ -3,8 +3,8 @@ import type { MouseEvent } from "react";
 import { DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { Popover } from "antd";
 
-import { ConditionKindLabel, ConditionKindOptions } from "../../condition_expression_meta.ts";
-import type { ConditionKind } from "../../condition_expression_meta.ts";
+import { ConditionKindLabel, ConditionKindOptions } from "../../condition_expression_utils/condition_expression_meta.ts";
+import type { ConditionKind } from "../../condition_expression_utils/condition_expression_meta.ts";
 import style from "./condition_expression_type_select.module.scss";
 import treeStyle from "../../../../styles/formula_and_condition/positioning.module.scss";
 import actionsStyle from "../../../../styles/formula_and_condition/node_actions.module.scss";

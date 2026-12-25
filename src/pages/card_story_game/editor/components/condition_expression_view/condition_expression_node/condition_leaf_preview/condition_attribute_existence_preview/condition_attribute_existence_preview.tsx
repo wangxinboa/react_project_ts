@@ -6,7 +6,7 @@ import {
 	getAttributeLabels,
 } from "../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import type { GameSceneProfile } from "../../../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import { AttributeExistenceKey, AttributeExistenceLabel } from "../../../condition_expression_meta.ts";
+import { AttributeExistenceKey, AttributeExistenceLabel } from "../../../condition_expression_utils/condition_expression_meta.ts";
 import spacingStyle from "../../../../../styles/formula_and_condition/spacing.module.scss";
 import style from "./condition_attribute_existence_preview.module.scss";
 

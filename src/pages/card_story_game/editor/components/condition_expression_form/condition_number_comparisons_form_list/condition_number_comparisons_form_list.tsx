@@ -5,7 +5,7 @@ import { Button, Form, Select } from "antd";
 import type { BaseNumberCheck } from "../../../../card_story_game_types/index.ts";
 import FormulaView from "../../formula_view/formula_view.tsx";
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import { NumberComparatorOptions } from "../../condition_expression_view/condition_expression_meta.ts";
+import { NumberComparatorOptions } from "../../condition_expression_view/condition_expression_utils/condition_expression_meta.ts";
 import AddComparisonButton from "./add_comparison_button.tsx";
 import { validateComparisons } from "./validate_comparisons.ts";
 import style from "./condition_number_comparisons_form_list.module.scss";

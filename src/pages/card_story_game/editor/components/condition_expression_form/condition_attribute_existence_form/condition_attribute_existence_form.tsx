@@ -2,7 +2,7 @@ import { memo } from "react";
 import { Form } from "antd";
 
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import { AttributeExistenceKey, AttributeExistenceLabel } from "../../condition_expression_view/condition_expression_meta.ts";
+import { AttributeExistenceKey, AttributeExistenceLabel } from "../../condition_expression_view/condition_expression_utils/condition_expression_meta.ts";
 import AttributeSelect from "../../attribute_select/attribute_select.tsx";
 import style from "./condition_attribute_existence_form.module.scss";
 

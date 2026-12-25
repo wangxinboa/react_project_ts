@@ -1,7 +1,7 @@
 import { Fragment, memo, useMemo } from "react";
 
 import type { CardType, Condition } from "../../../../../../card_story_game_types/index.ts";
-import { CardTypeConditionKey, CardTypeConditionLabel, CardTypeLabel } from "../../../condition_expression_meta.ts";
+import { CardTypeConditionKey, CardTypeConditionLabel, CardTypeLabel } from "../../../condition_expression_utils/condition_expression_meta.ts";
 import spacingStyle from "../../../../../styles/formula_and_condition/spacing.module.scss";
 import style from "./condition_card_type_preview.module.scss";
 

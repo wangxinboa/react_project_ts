@@ -1,5 +1,5 @@
-import { ConditionNotKind, isCondition } from "../../../card_story_game_types/index.ts";
-import type { ConditionExpression } from "../../../card_story_game_types/index.ts";
+import { ConditionNotKind, isCondition } from "../../../../card_story_game_types/index.ts";
+import type { ConditionExpression } from "../../../../card_story_game_types/index.ts";
 import { ConditionKind } from "./condition_expression_meta.ts";
 import type { ConditionKind as ConditionKindType } from "./condition_expression_meta.ts";
 

@@ -6,8 +6,8 @@ import type { Condition, ConditionExpression } from "../../../../card_story_game
 import type { GameSceneProfile } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import ConditionExpressionNodeContent from "./condition_expression_node_content.tsx";
 import ConditionExpressionTypeSelect from "./condition_expression_type_select/condition_expression_type_select.tsx";
-import { createEmptyConditionExpression, getConditionKind, hasConditionContent } from "../condition_expression_kind.ts";
-import type { ConditionKind } from "../condition_expression_meta.ts";
+import { createEmptyConditionExpression, getConditionKind, hasConditionContent } from "../condition_expression_utils/condition_expression_kind.ts";
+import type { ConditionKind } from "../condition_expression_utils/condition_expression_meta.ts";
 import treeStyle from "../../../styles/formula_and_condition/positioning.module.scss";
 import spacingStyle from "../../../styles/formula_and_condition/spacing.module.scss";
 import actionsStyle from "../../../styles/formula_and_condition/node_actions.module.scss";

@@ -4,7 +4,7 @@ import { Form, Select } from "antd";
 import {
 	CardTypeConditionKey,
 	CardTypeOptions,
-} from "../../condition_expression_view/condition_expression_meta.ts";
+} from "../../condition_expression_view/condition_expression_utils/condition_expression_meta.ts";
 import style from "./condition_card_type_form.module.scss";
 
 /** 条件的卡牌类型字段；两个字段同时填写时都生效。 */
