@@ -28,7 +28,7 @@ export interface TagItem {
 	desc: string;
 	/** Editor 旧数据/UI 排序使用，运行时标签可以不存 */
 	createdAt?: number;
-	kind?: TagKind;
+	kind: TagKind;
 	/** derived 标签的判定条件 */
 	condition?: ConditionExpression;
 	/** state 标签自身的属性绑定 */

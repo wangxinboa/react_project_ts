@@ -1,8 +1,9 @@
 import { memo } from "react";
 
-import type { AttributeDefinition, GameConfig } from "../../../card_story_game_types/index.ts";
+import type { AttributeDefinition, GameConfig, TagItem } from "../../../card_story_game_types/index.ts";
 import { EditorMenuKey } from "../../components/editor_menu/editor_menu_meta.ts";
 import AttributePage from "../attribute_page/attribute_page.tsx";
+import TagPage from "../tag_page/tag_page.tsx";
 import type { EditorAttributeInfo } from "../../hooks/use_editor_attribute_info.ts";
 import type { GameSceneProfileMap } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import style from "./editor_section.module.scss";
@@ -28,6 +29,7 @@ interface EditorSectionProps {
 	attributeInfo: EditorAttributeInfo;
 	sceneProfiles: GameSceneProfileMap;
 	onAttributesChange: (updater: (prev: AttributeDefinition[]) => AttributeDefinition[]) => void;
+	onTagsChange: (updater: (prev: TagItem[]) => TagItem[]) => void;
 }
 
 /** 编辑器内容区：按菜单 key 集中选择页面。 */
@@ -38,10 +40,12 @@ const EditorSection = memo(function EditorSection({
 	attributeInfo,
 	sceneProfiles,
 	onAttributesChange,
+	onTagsChange,
 }: EditorSectionProps) {
+	if (!config) return <EmptySection title="配置未加载" />;
+
 	switch (activeKey) {
 		case EditorMenuKey.ATTRIBUTES:
-			if (!config) return <EmptySection title="配置未加载" />;
 			return (
 				<AttributePage
 					attributeInfo={attributeInfo}
@@ -49,6 +53,8 @@ const EditorSection = memo(function EditorSection({
 					onAttributesChange={onAttributesChange}
 				/>
 			);
+		case EditorMenuKey.TAGS:
+			return <TagPage tags={config.allTags} onTagsChange={onTagsChange} />;
 		default:
 			return <EmptySection title={`${pageTitle}模块尚未接入`} />;
 	}

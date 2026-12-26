@@ -1,4 +1,64 @@
 {
+  "allTags": [
+    {
+      "id": 1,
+      "key": "食物",
+      "desc": "可以作为食物",
+      "kind": "state"
+    },
+    {
+      "id": 2,
+      "key": "重物",
+      "desc": "沉重、可搬运",
+      "kind": "state"
+    },
+    {
+      "id": 3,
+      "key": "饥饿",
+      "desc": "饱食度过低",
+      "kind": "derived",
+      "condition": {
+        "attributes": [
+          {
+            "type": "baseNumber",
+            "attributeId": 1,
+            "comparisons": [
+              {
+                "comparator": "lte",
+                "value": {
+                  "op": "literal",
+                  "value": 20
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "key": "虚弱",
+      "desc": "体力过低",
+      "kind": "derived",
+      "condition": {
+        "attributes": [
+          {
+            "type": "baseNumber",
+            "attributeId": 1,
+            "comparisons": [
+              {
+                "comparator": "lte",
+                "value": {
+                  "op": "literal",
+                  "value": 10
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
   "allAttributes": [
     {
       "id": 1,

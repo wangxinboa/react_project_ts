@@ -3,7 +3,7 @@ import { memo, useCallback, useEffect, useState } from "react";
 import EditorHeader from "./editor_header/editor_header.tsx";
 import EditorMenu from "./components/editor_menu/editor_menu.tsx";
 import { useEditorMenu } from "./components/editor_menu/use_editor_menu.ts";
-import type { AttributeDefinition, GameConfig } from "../card_story_game_types/index.ts";
+import type { AttributeDefinition, GameConfig, TagItem } from "../card_story_game_types/index.ts";
 import EditorSection from "./sections/editor_section/editor_section.tsx";
 import { serviceLoadEditorDefaultConfig } from "../../../services/editor_config.ts";
 import { useEditorAttributeInfo } from "./hooks/use_editor_attribute_info.ts";
@@ -20,6 +20,10 @@ const Editor = memo(function Editor() {
 
 	const handleAttributesChange = useCallback((updater: (prev: AttributeDefinition[]) => AttributeDefinition[]) => {
 		setConfig((prev) => (prev ? { ...prev, allAttributes: updater(prev.allAttributes) } : prev));
+	}, []);
+
+	const handleTagsChange = useCallback((updater: (prev: TagItem[]) => TagItem[]) => {
+		setConfig((prev) => (prev ? { ...prev, allTags: updater(prev.allTags) } : prev));
 	}, []);
 
 	const handleExportAttributes = useCallback(() => {
@@ -71,6 +75,7 @@ const Editor = memo(function Editor() {
 						attributeInfo={attributeInfo}
 						sceneProfiles={sceneProfiles}
 						onAttributesChange={handleAttributesChange}
+						onTagsChange={handleTagsChange}
 					/>
 				</main>
 			</div>
