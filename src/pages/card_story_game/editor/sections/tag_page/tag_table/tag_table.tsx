@@ -1,13 +1,12 @@
-import { memo, useCallback, useMemo } from "react";
-import { Button, Pagination, Popconfirm, Space, Table, Tag } from "antd";
+import { memo, useMemo } from "react";
+import { Tag } from "antd";
 import type { TableColumnsType } from "antd";
-import { CopyOutlined, DeleteOutlined, EditOutlined } from "@ant-design/icons";
 
 import { TagKind } from "../../../../card_story_game_types/index.ts";
 import type { TagItem } from "../../../../card_story_game_types/index.ts";
-import { PAGE_SIZE_OPTIONS } from "../../../../../../hooks/use_client_pagination.ts";
+import PaginationTable from "../../../../../../components/pagination_table/pagination_table.tsx";
+import { createRowActionsColumn } from "../../../../../../components/pagination_table/row_actions_column.tsx";
 import { TagKindLabel } from "../tag_kind_meta.ts";
-import style from "./tag_table.module.scss";
 
 interface TagTableProps {
 	tags: TagItem[];
@@ -31,8 +30,6 @@ const TagTable = memo(function TagTable({
 	onCopy,
 	onDelete,
 }: TagTableProps) {
-	const showTotal = useCallback((totalCount: number) => `共 ${totalCount} 条`, []);
-
 	const columns = useMemo<TableColumnsType<TagItem>>(
 		() => [
 			{
@@ -57,63 +54,26 @@ const TagTable = memo(function TagTable({
 				width: 100,
 				render: (kind?: TagKind) => (kind ? <Tag>{TagKindLabel[kind]}</Tag> : "—"),
 			},
-			{
-				title: "操作",
-				key: "actions",
-				width: 220,
-				fixed: "right",
-				render: (_, tag) => (
-					<Space size={0}>
-						<Button type="link" size="small" icon={<EditOutlined />} onClick={() => onEdit(tag)}>
-							编辑
-						</Button>
-						<Button type="link" size="small" icon={<CopyOutlined />} onClick={() => onCopy(tag)}>
-							复制
-						</Button>
-						<Popconfirm
-							title="确认删除这个标签？"
-							description={tag.key}
-							okText="删除"
-							cancelText="取消"
-							onConfirm={() => onDelete(tag)}
-						>
-							<Button type="link" danger size="small" icon={<DeleteOutlined />}>
-								删除
-							</Button>
-						</Popconfirm>
-					</Space>
-				),
-			},
+			createRowActionsColumn<TagItem>({
+				entityName: "标签",
+				onEdit,
+				onCopy,
+				onDelete,
+			}),
 		],
 		[onCopy, onDelete, onEdit],
 	);
 
 	return (
-		<div className={style.tableCard}>
-			<div className={style.tableWrap}>
-				<Table<TagItem>
-					rowKey="id"
-					size="small"
-					columns={columns}
-					dataSource={tags}
-					pagination={false}
-					scroll={{ x: "max-content" }}
-					locale={{ emptyText: "暂无标签" }}
-				/>
-			</div>
-
-			<div className={style.paginationRow}>
-				<Pagination
-					current={currentPage}
-					pageSize={pageSize}
-					total={total}
-					showSizeChanger
-					pageSizeOptions={PAGE_SIZE_OPTIONS}
-					showTotal={showTotal}
-					onChange={onPageChange}
-				/>
-			</div>
-		</div>
+		<PaginationTable<TagItem>
+			columns={columns}
+			dataSource={tags}
+			total={total}
+			currentPage={currentPage}
+			pageSize={pageSize}
+			onPageChange={onPageChange}
+			emptyText="暂无标签"
+		/>
 	);
 });
 

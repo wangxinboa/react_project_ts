@@ -5,6 +5,7 @@ import type { TagItem } from "../../../../card_story_game_types/index.ts";
 import { FormMode } from "../../../../../../utils/form_mode.ts";
 import CustomInput from "../../../../../../components/custom_input/custom_input.tsx";
 import CustomTextArea from "../../../../../../components/custom_text_area/custom_text_area.tsx";
+import type { EditorTagInfo } from "../../../hooks/use_editor_tag_info.ts";
 import { TagKindOptions } from "../tag_kind_meta.ts";
 import { useTagDrawer } from "./use_tag_drawer.ts";
 import style from "./tag_drawer.module.scss";
@@ -18,7 +19,7 @@ export interface TagDrawerHandle {
 
 interface TagDrawerProps {
 	nextId: number;
-	tags: TagItem[];
+	tagInfo: EditorTagInfo;
 	finishCreate: (values: TagItem) => boolean;
 	finishCopy: (values: TagItem, tag: TagItem) => boolean;
 	finishEdit: (values: TagItem, tag: TagItem) => boolean;
@@ -27,10 +28,11 @@ interface TagDrawerProps {
 /** 新建 / 编辑 / 复制标签抽屉。 */
 const TagDrawer = memo(
 	forwardRef<TagDrawerHandle, TagDrawerProps>(function TagDrawer(
-		{ nextId, tags, finishCreate, finishCopy, finishEdit },
+		{ nextId, tagInfo, finishCreate, finishCopy, finishEdit },
 		ref,
 	) {
 		const [form] = Form.useForm<TagItem>();
+		const tags = tagInfo.tags;
 		const {
 			openTagDrawer,
 			closeTagDrawer,
@@ -39,7 +41,7 @@ const TagDrawer = memo(
 			startCreateTag,
 			startEditTag,
 			startCopyTag,
-		} = useTagDrawer({ form, tags, nextId });
+		} = useTagDrawer({ form, tagInfo, nextId });
 
 		const existingKeys = useMemo(() => {
 			const keys: string[] = [];

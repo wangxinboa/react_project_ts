@@ -2,10 +2,10 @@ import { useCallback, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import type { FormInstance } from "antd";
 
-import { FormMode, isFormMode } from "../../../../../../utils/form_mode.ts";
-import { registerSearchParamKey } from "../../../../../../utils/search_params.ts";
 import type { AttributeDefinition } from "../../../../card_story_game_types/index.ts";
 import type { EditorAttributeInfo } from "../../../hooks/use_editor_attribute_info.ts";
+import { FormMode, isFormMode } from "../../../../../../utils/form_mode.ts";
+import { registerSearchParamKey } from "../../../../../../utils/search_params.ts";
 
 const ATTRIBUTE_DRAWER_QUERY_KEY = "editorAttributeDrawer";
 const ATTRIBUTE_DRAWER_ID_QUERY_KEY = "editorAttributeId";

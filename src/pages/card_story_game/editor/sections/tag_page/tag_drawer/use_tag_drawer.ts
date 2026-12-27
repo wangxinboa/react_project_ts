@@ -4,6 +4,7 @@ import type { FormInstance } from "antd";
 
 import { TagKind } from "../../../../card_story_game_types/index.ts";
 import type { TagItem } from "../../../../card_story_game_types/index.ts";
+import type { EditorTagInfo } from "../../../hooks/use_editor_tag_info.ts";
 import { FormMode, isFormMode } from "../../../../../../utils/form_mode.ts";
 import { registerSearchParamKey } from "../../../../../../utils/search_params.ts";
 
@@ -15,7 +16,7 @@ registerSearchParamKey(TAG_DRAWER_ID_QUERY_KEY);
 
 interface UseTagDrawerOptions {
 	form: FormInstance<TagItem>;
-	tags: TagItem[];
+	tagInfo: EditorTagInfo;
 	nextId: number;
 }
 
@@ -29,24 +30,14 @@ function parseTagId(searchParams: URLSearchParams): number | null {
 	return id;
 }
 
-function findTagById(tags: TagItem[], tagId: number | null): TagItem | null {
-	if (tagId === null) return null;
-
-	for (let i = 0; i < tags.length; i++) {
-		if (tags[i].id === tagId) return tags[i];
-	}
-
-	return null;
-}
-
 /** 标签 Drawer 的 URL 状态、表单初始化与操作。 */
-export function useTagDrawer({ form, tags, nextId }: UseTagDrawerOptions) {
+export function useTagDrawer({ form, tagInfo, nextId }: UseTagDrawerOptions) {
 	const [searchParams, setSearchParams] = useSearchParams();
 	const requestedMode = searchParams.get(TAG_DRAWER_QUERY_KEY);
 	const openTagDrawer = isFormMode(requestedMode);
 	const mode = openTagDrawer ? requestedMode : FormMode.CREATE;
 	const tagId = parseTagId(searchParams);
-	const tag = findTagById(tags, tagId);
+	const tag = tagId === null ? null : (tagInfo.tagRecordById[tagId] ?? null);
 	// 抽屉只在首次从 URL 打开时初始化一次；后续 create/edit/copy 由操作函数初始化
 	const hasInitializedDrawerRef = useRef(false);
 

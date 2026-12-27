@@ -5,6 +5,7 @@ import { EditorMenuKey } from "../../components/editor_menu/editor_menu_meta.ts"
 import AttributePage from "../attribute_page/attribute_page.tsx";
 import TagPage from "../tag_page/tag_page.tsx";
 import type { EditorAttributeInfo } from "../../hooks/use_editor_attribute_info.ts";
+import type { EditorTagInfo } from "../../hooks/use_editor_tag_info.ts";
 import type { GameSceneProfileMap } from "../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
 import style from "./editor_section.module.scss";
 
@@ -27,6 +28,7 @@ interface EditorSectionProps {
 	pageTitle: string;
 	config: GameConfig | null;
 	attributeInfo: EditorAttributeInfo;
+	tagInfo: EditorTagInfo;
 	sceneProfiles: GameSceneProfileMap;
 	onAttributesChange: (updater: (prev: AttributeDefinition[]) => AttributeDefinition[]) => void;
 	onTagsChange: (updater: (prev: TagItem[]) => TagItem[]) => void;
@@ -38,6 +40,7 @@ const EditorSection = memo(function EditorSection({
 	pageTitle,
 	config,
 	attributeInfo,
+	tagInfo,
 	sceneProfiles,
 	onAttributesChange,
 	onTagsChange,
@@ -54,7 +57,7 @@ const EditorSection = memo(function EditorSection({
 				/>
 			);
 		case EditorMenuKey.TAGS:
-			return <TagPage tags={config.allTags} onTagsChange={onTagsChange} />;
+			return <TagPage tagInfo={tagInfo} onTagsChange={onTagsChange} />;
 		default:
 			return <EmptySection title={`${pageTitle}模块尚未接入`} />;
 	}
