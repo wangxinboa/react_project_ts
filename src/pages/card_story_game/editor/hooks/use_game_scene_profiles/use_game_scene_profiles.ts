@@ -9,7 +9,7 @@ export interface GameSceneProfile {
 	/** 当前场景能编辑的属性条件 */
 	attributes: AttributeDefinition[];
 	/** 当前场景属性的 id 索引 */
-	attributeRecordById: Record<number, AttributeDefinition>;
+	attributeRecordById: Record<AttributeDefinition["id"], AttributeDefinition>;
 	/** 不需要选择 target 时，给编辑者的目标说明 */
 	targetDescription?: string;
 }
@@ -43,7 +43,7 @@ export function useGameSceneProfiles(attributeInfo: EditorAttributeInfo): GameSc
 			...attributeInfo.cardRefListAttributes,
 		];
 
-		const attributeRecordById: Record<number, AttributeDefinition> = {};
+		const attributeRecordById: Record<AttributeDefinition["id"], AttributeDefinition> = Object.create(null);
 		for (let i = 0; i < sceneAttributes.length; i++) {
 			const attribute = sceneAttributes[i];
 			attributeRecordById[attribute.id] = attribute;

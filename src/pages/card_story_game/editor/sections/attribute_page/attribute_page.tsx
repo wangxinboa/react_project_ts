@@ -17,15 +17,6 @@ interface AttributePageProps {
 	onAttributesChange: (updater: (prev: AttributeDefinition[]) => AttributeDefinition[]) => void;
 }
 
-function getNextId(attributes: AttributeDefinition[]): number {
-	let maxId = 0;
-	for (let i = 0; i < attributes.length; i++) {
-		const attribute = attributes[i];
-		if (attribute.id > maxId) maxId = attribute.id;
-	}
-	return maxId + 1;
-}
-
 /** 属性定义列表与编辑入口。 */
 const AttributePage = memo(function AttributePage({
 	attributeInfo,
@@ -49,11 +40,11 @@ const AttributePage = memo(function AttributePage({
 	}, []);
 
 	const handleStartEdit = useCallback((attribute: AttributeDefinition) => {
-		drawerRef.current?.edit(attribute);
+		drawerRef.current?.edit(attribute.id);
 	}, []);
 
 	const handleStartCopy = useCallback((attribute: AttributeDefinition) => {
-		drawerRef.current?.copy(attribute);
+		drawerRef.current?.copy(attribute.id);
 	}, []);
 
 	const handleDelete = useCallback(
@@ -74,17 +65,16 @@ const AttributePage = memo(function AttributePage({
 	);
 
 	const handleFinishCreate = useCallback(
-		(values: AttributeDefinition): boolean => {
+		(values: AttributeDefinition) => {
 			onAttributesChange((prev) => [...prev, values]);
 			message.success("属性已创建");
 			resetPage();
-			return true;
 		},
 		[message, onAttributesChange, resetPage],
 	);
 
 	const handleFinishEdit = useCallback(
-		(values: AttributeDefinition): boolean => {
+		(values: AttributeDefinition) => {
 			onAttributesChange((prev) => {
 				const next: AttributeDefinition[] = [];
 
@@ -96,7 +86,6 @@ const AttributePage = memo(function AttributePage({
 				return next;
 			});
 			message.success("属性已保存");
-			return true;
 		},
 		[message, onAttributesChange],
 	);
@@ -123,7 +112,6 @@ const AttributePage = memo(function AttributePage({
 
 			<AttributeDrawer
 				ref={drawerRef}
-				nextId={getNextId(attributes)}
 				attributeInfo={attributeInfo}
 				sceneProfiles={sceneProfiles}
 				finishCreate={handleFinishCreate}

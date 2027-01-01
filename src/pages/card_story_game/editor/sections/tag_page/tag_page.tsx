@@ -15,15 +15,6 @@ interface TagPageProps {
 	onTagsChange: (updater: (prev: TagItem[]) => TagItem[]) => void;
 }
 
-function getNextId(tags: TagItem[]): number {
-	let maxId = 0;
-	for (let i = 0; i < tags.length; i++) {
-		const tag = tags[i];
-		if (tag.id > maxId) maxId = tag.id;
-	}
-	return maxId + 1;
-}
-
 /** 标签定义列表与编辑入口。 */
 const TagPage = memo(function TagPage({ tagInfo, onTagsChange }: TagPageProps) {
 	const { message } = App.useApp();
@@ -43,11 +34,11 @@ const TagPage = memo(function TagPage({ tagInfo, onTagsChange }: TagPageProps) {
 	}, []);
 
 	const handleStartEdit = useCallback((tag: TagItem) => {
-		drawerRef.current?.edit(tag);
+		drawerRef.current?.edit(tag.id);
 	}, []);
 
 	const handleStartCopy = useCallback((tag: TagItem) => {
-		drawerRef.current?.copy(tag);
+		drawerRef.current?.copy(tag.id);
 	}, []);
 
 	const handleDelete = useCallback(
@@ -68,17 +59,16 @@ const TagPage = memo(function TagPage({ tagInfo, onTagsChange }: TagPageProps) {
 	);
 
 	const handleFinishCreate = useCallback(
-		(values: TagItem): boolean => {
+		(values: TagItem) => {
 			onTagsChange((prev) => [...prev, values]);
 			message.success("标签已创建");
 			resetPage();
-			return true;
 		},
 		[message, onTagsChange, resetPage],
 	);
 
 	const handleFinishEdit = useCallback(
-		(values: TagItem): boolean => {
+		(values: TagItem) => {
 			onTagsChange((prev) => {
 				const next: TagItem[] = [];
 
@@ -90,7 +80,6 @@ const TagPage = memo(function TagPage({ tagInfo, onTagsChange }: TagPageProps) {
 				return next;
 			});
 			message.success("标签已保存");
-			return true;
 		},
 		[message, onTagsChange],
 	);
@@ -117,7 +106,6 @@ const TagPage = memo(function TagPage({ tagInfo, onTagsChange }: TagPageProps) {
 
 			<TagDrawer
 				ref={drawerRef}
-				nextId={getNextId(tags)}
 				tagInfo={tagInfo}
 				finishCreate={handleFinishCreate}
 				finishCopy={handleFinishCreate}

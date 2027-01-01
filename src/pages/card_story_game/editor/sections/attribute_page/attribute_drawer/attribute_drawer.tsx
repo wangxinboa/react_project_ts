@@ -1,190 +1,85 @@
-import { forwardRef, memo, useCallback, useImperativeHandle, useMemo } from "react";
-import { Button, Drawer, Form, Input, Select } from "antd";
+import { memo, useCallback } from "react";
+import type { Ref } from "react";
+import { Form } from "antd";
 
-import { AttributeType, FormulaOp } from "../../../../card_story_game_types/index.ts";
 import type { AttributeDefinition } from "../../../../card_story_game_types/index.ts";
+import SingleFormDrawer from "../../../../../../components/single_form_drawer/single_form_drawer.tsx";
+import type {
+	SingleFormDrawerHandle,
+	SingleFormDrawerProps,
+} from "../../../../../../components/single_form_drawer/single_form_drawer.tsx";
 import { FormMode } from "../../../../../../utils/form_mode.ts";
-import { AttributeTypeOptions } from "../attribute_type_meta.ts";
-import CustomInput from "../../../../../../components/custom_input/custom_input.tsx";
-import CustomTextArea from "../../../../../../components/custom_text_area/custom_text_area.tsx";
-import FormulaView from "../../../components/formula_view/formula_view.tsx";
-import { createFormula } from "../../../components/formula_view/formula_op_meta.ts";
+import { registerSearchParamKey } from "../../../../../../utils/search_params.ts";
 import type { EditorAttributeInfo } from "../../../hooks/use_editor_attribute_info.ts";
-import { GameScene } from "../../../hooks/use_game_scene_profiles/game_scene.ts";
 import type { GameSceneProfileMap } from "../../../hooks/use_game_scene_profiles/use_game_scene_profiles.ts";
-import { useAttributeDrawer } from "./use_attribute_drawer.ts";
-import style from "./attribute_drawer.module.scss";
+import AttributeForm from "./attribute_form.tsx";
 
-export interface AttributeDrawerHandle {
-	create: () => void;
-	edit: (attribute: AttributeDefinition) => void;
-	copy: (attribute: AttributeDefinition) => void;
-	close: () => void;
-}
+const ATTRIBUTE_DRAWER_QUERY_KEY = "editorAttributeDrawer";
+const ATTRIBUTE_DRAWER_ID_QUERY_KEY = "editorAttributeId";
+
+registerSearchParamKey(ATTRIBUTE_DRAWER_QUERY_KEY);
+registerSearchParamKey(ATTRIBUTE_DRAWER_ID_QUERY_KEY);
+
+export type AttributeDrawerHandle = SingleFormDrawerHandle;
 
 interface AttributeDrawerProps {
-	nextId: number;
 	attributeInfo: EditorAttributeInfo;
 	sceneProfiles: GameSceneProfileMap;
-	finishCreate: (values: AttributeDefinition) => boolean;
-	finishCopy: (values: AttributeDefinition, attribute: AttributeDefinition) => boolean;
-	finishEdit: (values: AttributeDefinition, attribute: AttributeDefinition) => boolean;
+	finishCreate: SingleFormDrawerProps<AttributeDefinition>["finishCreate"];
+	finishCopy: SingleFormDrawerProps<AttributeDefinition>["finishCopy"];
+	finishEdit: SingleFormDrawerProps<AttributeDefinition>["finishEdit"];
+	ref?: Ref<AttributeDrawerHandle>;
 }
 
 /** 新建 / 编辑 / 复制属性抽屉。 */
-const AttributeDrawer = memo(
-	forwardRef<AttributeDrawerHandle, AttributeDrawerProps>(function AttributeDrawer(
-		{ nextId, attributeInfo, sceneProfiles, finishCreate, finishCopy, finishEdit },
-		ref,
-	) {
-		const [form] = Form.useForm<AttributeDefinition>();
-		const attributes = attributeInfo.attributes;
-		const attributeType = Form.useWatch("type", form);
-		const {
-			openAttributeDrawer,
-			closeAttributeDrawer,
-			mode,
-			attribute,
-			startCreateAttribute,
-			startEditAttribute,
-			startCopyAttribute,
-		} = useAttributeDrawer({
-			form,
-			attributeInfo,
-			nextId,
-		});
+const AttributeDrawer = memo(function AttributeDrawer({
+	attributeInfo,
+	sceneProfiles,
+	finishCreate,
+	finishCopy,
+	finishEdit,
+	ref,
+}: AttributeDrawerProps) {
+	const [form] = Form.useForm<AttributeDefinition>();
 
-		const existingKeys = useMemo(() => {
-			const keys: string[] = [];
+	const getDataById = useCallback(
+		(id: number, mode: FormMode) => {
+			const data = attributeInfo.attributeRecordById[id] ?? null;
+			if (!data) return null;
+			return mode === FormMode.COPY ? { ...data, id: attributeInfo.nextId } : data;
+		},
+		[attributeInfo.attributeRecordById, attributeInfo.nextId],
+	);
 
-			for (let i = 0; i < attributes.length; i++) {
-				const item = attributes[i];
-				if (mode === FormMode.EDIT && item.id === attribute?.id) continue;
-				keys.push(item.key);
+	const getTitle = useCallback((mode: FormMode, id: number | null) => {
+		if (mode === FormMode.EDIT) {
+			return `编辑属性 #${id ?? ""}`;
+		}
+
+		if (mode === FormMode.COPY) {
+			return `复制属性 #${id ?? ""}`;
+		}
+
+		return "新建属性";
+	}, []);
+
+	return (
+		<SingleFormDrawer<AttributeDefinition>
+			ref={ref}
+			form={form}
+			formComponent={
+				<AttributeForm form={form} attributeInfo={attributeInfo} sceneProfiles={sceneProfiles} />
 			}
-
-			return keys;
-		}, [attributes, attribute, mode]);
-
-		const title = useMemo(() => {
-			if (mode === FormMode.EDIT) {
-				return `编辑属性 #${attribute?.id ?? ""}`;
-			}
-
-			if (mode === FormMode.COPY) {
-				return `复制属性 #${attribute?.id ?? ""}`;
-			}
-
-			return "新建属性";
-		}, [attribute, mode]);
-
-		const handleTypeChange = useCallback(
-			(type: AttributeType) => {
-				if (type !== AttributeType.DERIVED_NUMBER) return;
-				if (!form.getFieldValue("formula")) {
-					form.setFieldValue("formula", createFormula(FormulaOp.ADD));
-				}
-			},
-			[form],
-		);
-
-		const handleConfirm = useCallback(async () => {
-			try {
-				const values = await form.validateFields();
-				let accepted = false;
-
-				if (mode === FormMode.CREATE) {
-					accepted = finishCreate(values);
-				} else if (mode === FormMode.EDIT && attribute) {
-					accepted = finishEdit(values, attribute);
-				} else if (mode === FormMode.COPY && attribute) {
-					accepted = finishCopy(values, attribute);
-				}
-
-				if (accepted) closeAttributeDrawer();
-			} catch {
-				// 字段错误由 Form.Item 展示，Drawer 保持打开
-			}
-		}, [attribute, closeAttributeDrawer, finishCopy, finishCreate, finishEdit, form, mode]);
-
-		useImperativeHandle(
-			ref,
-			() => ({
-				create: startCreateAttribute,
-				edit: startEditAttribute,
-				copy: startCopyAttribute,
-				close: closeAttributeDrawer,
-			}),
-			[closeAttributeDrawer, startCopyAttribute, startCreateAttribute, startEditAttribute],
-		);
-
-		return (
-			<Drawer
-				title={title}
-				open={openAttributeDrawer}
-				onClose={closeAttributeDrawer}
-				size={780}
-				footer={
-					<div className={style.footer}>
-						<Button onClick={closeAttributeDrawer}>取消</Button>
-						<Button type="primary" onClick={handleConfirm}>
-							保存
-						</Button>
-					</div>
-				}
-			>
-				<Form<AttributeDefinition>
-					form={form}
-					initialValues={{ id: nextId }}
-					layout="horizontal"
-					labelAlign="left"
-					labelCol={{ flex: "72px" }}
-					wrapperCol={{ flex: 1 }}
-					colon={false}
-				>
-					<Form.Item name="id" label="ID">
-						<Input disabled />
-					</Form.Item>
-
-					<Form.Item
-						name="key"
-						label="key"
-						rules={[
-							{ required: true, message: "请输入 key" },
-							{
-								validator: (_, value: string) => {
-									if (!value || !existingKeys.includes(value)) {
-										return Promise.resolve();
-									}
-									return Promise.reject(new Error("key 已存在"));
-								},
-							},
-						]}
-					>
-						<CustomInput placeholder="例如 satiety" />
-					</Form.Item>
-
-					<Form.Item name="type" label="type" rules={[{ required: true }]}>
-						<Select options={AttributeTypeOptions} onChange={handleTypeChange} />
-					</Form.Item>
-
-					{attributeType === AttributeType.DERIVED_NUMBER && (
-						<Form.Item name="formula" label="formula" rules={[{ required: true, message: "派生属性必须提供 formula" }]}>
-							<FormulaView sceneProfile={sceneProfiles[GameScene.DERIVED_ATTRIBUTE]} />
-						</Form.Item>
-					)}
-
-					<Form.Item name="label" label="label" rules={[{ required: true, message: "请输入 label" }]}>
-						<CustomInput placeholder="例如 饱食" />
-					</Form.Item>
-
-					<Form.Item name="desc" label="desc">
-						<CustomTextArea rows={3} placeholder="给编辑者看的说明" />
-					</Form.Item>
-				</Form>
-			</Drawer>
-		);
-	}),
-);
+			modeKey={ATTRIBUTE_DRAWER_QUERY_KEY}
+			idKey={ATTRIBUTE_DRAWER_ID_QUERY_KEY}
+			getDataById={getDataById}
+			getTitle={getTitle}
+			finishCreate={finishCreate}
+			finishEdit={finishEdit}
+			finishCopy={finishCopy}
+			size={780}
+		/>
+	);
+});
 
 export default AttributeDrawer;
